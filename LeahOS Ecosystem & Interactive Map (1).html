@@ -1,0 +1,3972 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#3c214e" />
+  <title>Leah — LeahOS Ecosystem, Business Suite, Exploration Map &amp; Burrow Dash</title>
+  <style>
+    /* =========================================================================
+       DESIGN TOKENS & PALETTE
+       Deep Plum (#3c214e / #4a2a5e), Medium Plum (#654d86),
+       Soft Lavender (#eee5ff / #f6f0ff), Mint (#cfead8), Emerald (#28724d)
+       ========================================================================= */
+    :root {
+      --plum-deep: #3c214e;
+      --plum-rich: #4a2a5e;
+      --plum-med: #654d86;
+      --plum-muted: #7a6894;
+      --lav-bg: #f6f0ff;
+      --lav-soft: #eee5ff;
+      --lav-border: #dfd1f5;
+      --mint-bg: #e7f6ec;
+      --mint-soft: #cfead8;
+      --emerald: #28724d;
+      --emerald-dark: #1e573a;
+      --cream: #fffdf9;
+      --card: #ffffff;
+      --ink: #2b1a38;
+      --shadow-sm: 0 4px 14px rgba(60, 33, 78, 0.06);
+      --shadow-md: 0 10px 28px rgba(60, 33, 78, 0.1);
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --radius-pill: 999px;
+      --font-sans: ui-rounded, "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-serif: Georgia, "Times New Roman", serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      margin: 0;
+      background: linear-gradient(180deg, var(--lav-soft) 0%, var(--lav-bg) 280px, #faf7ff 100%);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.65;
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    :where(button, a, input, textarea, select, [tabindex]):focus-visible {
+      outline: 3px solid var(--emerald);
+      outline-offset: 2px;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: var(--font-serif);
+      color: var(--plum-deep);
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    p {
+      margin: 0 0 1rem;
+    }
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* =========================================================================
+       BUTTONS & INTERACTIVE PILLS
+       ========================================================================= */
+    button, .btn {
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: 0;
+      border-radius: var(--radius-md);
+      padding: 0.72rem 1.15rem;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      text-decoration: none;
+      touch-action: manipulation;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
+    }
+
+    button:hover, .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    button:active, .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-plum {
+      background: var(--plum-deep);
+      color: #ffffff;
+      box-shadow: 0 4px 0 #261233;
+    }
+    .btn-plum:hover {
+      background: var(--plum-rich);
+      box-shadow: 0 6px 0 #261233;
+    }
+
+    .btn-emerald {
+      background: var(--emerald);
+      color: #ffffff;
+      box-shadow: 0 4px 0 var(--emerald-dark);
+    }
+    .btn-emerald:hover {
+      background: #2f8359;
+      box-shadow: 0 6px 0 var(--emerald-dark);
+    }
+
+    .btn-mint {
+      background: var(--mint-soft);
+      color: var(--emerald-dark);
+      box-shadow: 0 3px 0 #b3d8c0;
+    }
+    .btn-mint:hover {
+      background: #bfe3cc;
+    }
+
+    .btn-soft {
+      background: var(--lav-soft);
+      color: var(--plum-deep);
+      border: 1px solid var(--lav-border);
+      box-shadow: 0 3px 0 #dfd0f5;
+    }
+    .btn-soft:hover {
+      background: #e4d6ff;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--plum-med);
+      padding: 0.55rem 0.85rem;
+    }
+    .btn-ghost:hover {
+      background: var(--lav-soft);
+      color: var(--plum-deep);
+    }
+
+    /* =========================================================================
+       STICKY TOP HEADER & LOGO SLOT
+       ========================================================================= */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(246, 240, 255, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--lav-border);
+    }
+
+    .header-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0.75rem 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .brand-cluster {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      cursor: pointer;
+    }
+
+    .logo-slot {
+      width: 50px;
+      height: 50px;
+      border-radius: 16px;
+      background: var(--plum-deep);
+      border: 2px dashed #9d82c4;
+      color: var(--lav-soft);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 4px;
+      flex-shrink: 0;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .logo-slot:hover {
+      transform: rotate(-3deg) scale(1.04);
+      border-color: var(--mint-soft);
+    }
+
+    .logo-slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .logo-slot-placeholder {
+      font-size: 0.62rem;
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: var(--mint-soft);
+    }
+
+    .brand-title-wrap {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-name-row {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .brand-name {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--plum-deep);
+      margin: 0;
+      line-height: 1.1;
+    }
+
+    .ecosystem-pill {
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 0.2rem 0.65rem;
+      border-radius: var(--radius-pill);
+      background: var(--mint-soft);
+      color: var(--emerald-dark);
+      letter-spacing: 0.02em;
+    }
+
+    .brand-sub {
+      font-size: 0.82rem;
+      color: var(--plum-muted);
+      margin: 0.1rem 0 0;
+    }
+
+    /* Primary Navigation Tabs */
+    .main-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      background: var(--lav-soft);
+      padding: 0.35rem;
+      border-radius: 18px;
+      border: 1px solid var(--lav-border);
+    }
+
+    .nav-tab {
+      background: transparent;
+      color: var(--plum-rich);
+      font-size: 0.86rem;
+      padding: 0.52rem 0.85rem;
+      min-height: 40px;
+      border-radius: 13px;
+      box-shadow: none;
+    }
+
+    .nav-tab:hover {
+      background: rgba(255, 255, 255, 0.7);
+      transform: none;
+    }
+
+    .nav-tab.active {
+      background: var(--plum-deep);
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(60, 33, 78, 0.2);
+    }
+
+    .nav-tab.nav-business.active {
+      background: var(--emerald);
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(40, 114, 77, 0.25);
+    }
+
+    /* =========================================================================
+       LAYOUT CONTAINER & SECTION VIEWS
+       ========================================================================= */
+    .page-wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 1.4rem 1rem 4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .view-section {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      animation: fadeSlideIn 0.3s ease both;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* =========================================================================
+       CLEAN HOMEPAGE HERO (WELCOME + TWO PRIMARY BUTTONS ONLY)
+       ========================================================================= */
+    .clean-hero-wrap {
+      min-height: calc(100vh - 210px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem 0;
+    }
+
+    .clean-hero-card {
+      width: 100%;
+      max-width: 740px;
+      background: linear-gradient(160deg, #ffffff 0%, var(--lav-bg) 60%, var(--mint-bg) 100%);
+      border: 1px solid var(--lav-border);
+      border-radius: 32px;
+      padding: clamp(2.25rem, 6vw, 4rem) clamp(1.5rem, 5vw, 3.25rem);
+      box-shadow: var(--shadow-md);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.15rem;
+    }
+
+    .clean-hero-title {
+      font-size: clamp(2.1rem, 4.8vw, 3.05rem);
+      margin: 0;
+      color: var(--plum-deep);
+    }
+
+    .clean-hero-subtitle {
+      font-size: clamp(1.05rem, 2.2vw, 1.22rem);
+      color: var(--plum-rich);
+      max-width: 540px;
+      margin: 0;
+      line-height: 1.6;
+    }
+
+    .clean-hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.9rem;
+      margin-top: 0.85rem;
+      width: 100%;
+    }
+
+    .hero-cta-btn {
+      font-size: 1.05rem;
+      padding: 0.95rem 1.65rem;
+      min-height: 54px;
+      border-radius: 18px;
+    }
+
+    /* =========================================================================
+       DAVE & MR PLUSHIE INTERACTIVE TOUR GUIDE BAR
+       (Mounted ONLY in Personal / Ecosystem, Map, Maze, & Blog — NEVER in Home or Business Suite)
+       ========================================================================= */
+    .guide-bar {
+      background: linear-gradient(135deg, #3b1e4a 0%, var(--plum-rich) 62%, #593b75 100%);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 1.25rem 1.35rem;
+      box-shadow: var(--shadow-md);
+      border: 2px solid rgba(255, 255, 255, 0.18);
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .guide-duo-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+      align-items: stretch;
+    }
+
+    .character-pod {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 20px;
+      padding: 0.9rem 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.95rem;
+      position: relative;
+    }
+
+    .character-pod.plushie-pod {
+      background: linear-gradient(145deg, rgba(207, 234, 216, 0.16), rgba(255, 255, 255, 0.08));
+      border-color: rgba(207, 234, 216, 0.38);
+    }
+
+    /* Dave's circular tail-chasing arena */
+    .dave-arena {
+      position: relative;
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(207, 234, 216, 0.22) 0%, rgba(255, 255, 255, 0.05) 70%);
+      border: 2px dashed rgba(207, 234, 216, 0.45);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .dave-orbit {
+      position: relative;
+      width: 56px;
+      height: 56px;
+      transform: rotate(0deg);
+    }
+
+    .dave-arena.chasing-tail .dave-orbit {
+      animation: chaseTailSpin 0.72s linear infinite;
+    }
+
+    .dave-runner {
+      position: absolute;
+      top: -6px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 2rem;
+      line-height: 1;
+      filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.25));
+    }
+
+    .dave-arena.chasing-tail .dave-runner {
+      animation: runnerSquash 0.36s ease-in-out infinite alternate;
+    }
+
+    .dave-tail-target {
+      position: absolute;
+      bottom: -4px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 1.05rem;
+      line-height: 1;
+      opacity: 0.65;
+    }
+
+    .dave-dust {
+      position: absolute;
+      bottom: 4px;
+      right: 4px;
+      font-size: 0.95rem;
+      pointer-events: none;
+      opacity: 0;
+    }
+
+    .dave-arena.chasing-tail .dave-dust {
+      opacity: 1;
+      animation: dustPuff 0.7s ease-in-out infinite;
+    }
+
+    @keyframes chaseTailSpin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    @keyframes runnerSquash {
+      0% { transform: translateX(-50%) scale(1, 1); }
+      100% { transform: translateX(-50%) scale(1.15, 0.86); }
+    }
+
+    @keyframes dustPuff {
+      0%, 100% { opacity: 0.4; transform: scale(0.85); }
+      50% { opacity: 1; transform: scale(1.22) translate(-2px, -3px); }
+    }
+
+    /* Mr Plushie 🧸🎀 with bow, warm aura & cuddle pulse */
+    .plushie-arena {
+      position: relative;
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(207, 234, 216, 0.35) 0%, rgba(238, 229, 255, 0.14) 72%);
+      box-shadow: 0 0 18px rgba(207, 234, 216, 0.28);
+      border: 2px solid rgba(207, 234, 216, 0.5);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      animation: cuddlePulse 2.8s ease-in-out infinite;
+    }
+
+    .plushie-arena.cuddle-burst {
+      animation: cuddleSquishBurst 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .plushie-bear {
+      font-size: 2.35rem;
+      line-height: 1;
+      filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.22));
+    }
+
+    .plushie-bow {
+      position: absolute;
+      top: 6px;
+      right: 9px;
+      font-size: 1.2rem;
+      line-height: 1;
+      transform: rotate(14deg);
+    }
+
+    .plushie-aura-heart {
+      position: absolute;
+      bottom: 5px;
+      left: 8px;
+      font-size: 0.95rem;
+      animation: dustPuff 2.1s ease-in-out infinite;
+    }
+
+    @keyframes cuddlePulse {
+      0%, 100% { transform: scale(1) rotate(-2deg); box-shadow: 0 0 14px rgba(207, 234, 216, 0.24); }
+      50% { transform: scale(1.06) rotate(2deg); box-shadow: 0 0 22px rgba(207, 234, 216, 0.45); }
+    }
+
+    @keyframes cuddleSquishBurst {
+      0% { transform: scale(1); }
+      40% { transform: scale(1.26, 0.86); }
+      75% { transform: scale(0.94, 1.12); }
+      100% { transform: scale(1); }
+    }
+
+    .speech-col {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .speaker-tag {
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--mint-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem;
+    }
+
+    .live-speech-bubble {
+      position: relative;
+      background: #ffffff;
+      color: var(--plum-deep);
+      border-radius: 16px;
+      padding: 0.65rem 0.85rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      line-height: 1.45;
+      box-shadow: 0 4px 12px rgba(25, 10, 36, 0.18);
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .live-speech-bubble::before {
+      content: "";
+      position: absolute;
+      left: -8px;
+      top: 18px;
+      border-width: 7px 8px 7px 0;
+      border-style: solid;
+      border-color: transparent #ffffff transparent transparent;
+    }
+
+    .bubble-pop {
+      animation: bubblePopIn 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes bubblePopIn {
+      0% { transform: scale(0.94); opacity: 0.7; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .guide-controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      padding-top: 0.25rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .guide-buttons-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .guide-buttons-group button {
+      font-size: 0.84rem;
+      padding: 0.5rem 0.85rem;
+      min-height: 40px;
+      border-radius: 12px;
+    }
+
+    .floating-cuddle-particle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      font-size: 1.75rem;
+      user-select: none;
+      animation: floatUpCuddle 2.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes floatUpCuddle {
+      0% {
+        opacity: 0;
+        transform: translateY(0) scale(0.5) rotate(-12deg);
+      }
+      18% {
+        opacity: 1;
+        transform: translateY(-28px) scale(1.15) rotate(8deg);
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(-240px) scale(0.9) rotate(-15deg);
+      }
+    }
+
+    /* =========================================================================
+       CARDS, APP GRIDS & SUITE LAYOUTS
+       ========================================================================= */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--lav-border);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--emerald);
+      background: var(--mint-bg);
+      padding: 0.28rem 0.75rem;
+      border-radius: var(--radius-pill);
+      margin-bottom: 0.65rem;
+    }
+
+    .eyebrow-plum {
+      color: var(--plum-deep);
+      background: var(--lav-soft);
+    }
+
+    .section-header-block {
+      margin-bottom: 1.25rem;
+    }
+
+    .section-header-block h1,
+    .section-header-block h2 {
+      font-size: clamp(1.65rem, 3.5vw, 2.2rem);
+      margin: 0 0 0.4rem;
+    }
+
+    .section-subcopy {
+      font-size: 1.05rem;
+      color: var(--plum-rich);
+      max-width: 680px;
+      margin: 0;
+    }
+
+    .three-card-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.15rem;
+    }
+
+    .app-tile {
+      background: var(--card);
+      border: 1px solid var(--lav-border);
+      border-radius: 22px;
+      padding: 1.4rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.1rem;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .app-tile:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .app-tile.personal-tile {
+      background: linear-gradient(170deg, #ffffff 0%, var(--lav-bg) 100%);
+      border-top: 4px solid var(--plum-med);
+    }
+
+    .app-tile.business-tile {
+      background: linear-gradient(170deg, #ffffff 0%, var(--mint-bg) 100%);
+      border-top: 4px solid var(--emerald);
+    }
+
+    .tile-category {
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--plum-muted);
+      margin-bottom: 0.35rem;
+      display: block;
+    }
+
+    .business-tile .tile-category {
+      color: var(--emerald);
+    }
+
+    .app-tile h3 {
+      font-size: 1.35rem;
+      margin: 0 0 0.55rem;
+    }
+
+    .app-tile p {
+      font-size: 0.96rem;
+      color: var(--ink);
+      line-height: 1.6;
+    }
+
+    .tile-action-row {
+      padding-top: 0.35rem;
+    }
+
+    /* Business Suite Dedicated Banner (Clean, Companion-Free) */
+    .business-suite-hero {
+      background: linear-gradient(145deg, #ffffff 0%, var(--mint-bg) 100%);
+      border: 1px solid var(--mint-soft);
+      border-left: 6px solid var(--emerald);
+      border-radius: var(--radius-lg);
+      padding: 1.65rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    /* =========================================================================
+       CONTACT SECTION (SHARED CLEANLY IN ECOSYSTEM & BUSINESS VIEWS)
+       ========================================================================= */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    .contact-box {
+      background: var(--lav-bg);
+      border: 1px solid var(--lav-border);
+      border-radius: 20px;
+      padding: 1.2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .business-contact-box {
+      background: var(--mint-bg);
+      border-color: var(--mint-soft);
+    }
+
+    .email-copy-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      background: #ffffff;
+      padding: 0.6rem 0.85rem;
+      border-radius: 14px;
+      border: 1px solid var(--lav-border);
+    }
+
+    .email-text {
+      font-weight: 700;
+      color: var(--plum-deep);
+      font-size: 0.92rem;
+      word-break: break-all;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      margin-bottom: 0.9rem;
+    }
+
+    label {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--plum-deep);
+    }
+
+    input[type="text"],
+    input[type="password"],
+    select,
+    textarea {
+      width: 100%;
+      font-family: inherit;
+      font-size: 0.96rem;
+      padding: 0.7rem 0.9rem;
+      border-radius: 14px;
+      border: 1px solid var(--lav-border);
+      background: var(--cream);
+      color: var(--ink);
+      min-height: 44px;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 96px;
+    }
+
+    .status-banner {
+      margin-top: 0.8rem;
+      padding: 0.8rem 1rem;
+      border-radius: 14px;
+      background: var(--mint-bg);
+      border: 1px solid var(--mint-soft);
+      color: var(--emerald-dark);
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .jar-list {
+      margin-top: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .jar-note {
+      background: var(--lav-bg);
+      border: 1px solid var(--lav-border);
+      border-radius: 14px;
+      padding: 0.75rem 0.95rem;
+      font-size: 0.9rem;
+    }
+
+    /* =========================================================================
+       EXPLORATION MAP ("THE LAND OF LEAHOS") — 8 STOPS + INTERACTIVE ROOMS
+       ========================================================================= */
+    .map-stats-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .stat-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+    }
+
+    .stat-pill {
+      background: #ffffff;
+      border: 1px solid var(--lav-border);
+      border-radius: var(--radius-pill);
+      padding: 0.45rem 0.95rem;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--plum-deep);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .world-frame {
+      position: relative;
+      overflow: hidden;
+      border-radius: 28px;
+      border: 4px solid #ffffff;
+      box-shadow: 0 10px 0 var(--lav-border), var(--shadow-md);
+      background: #dff3e6;
+    }
+
+    .world-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      min-height: 310px;
+    }
+
+    .map-landmark {
+      cursor: pointer;
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+
+    .map-landmark:hover {
+      filter: brightness(1.06);
+    }
+
+    .map-landmark.visited-node circle.node-ring {
+      stroke: var(--emerald);
+      stroke-width: 5px;
+    }
+
+    .map-landmark.active-node circle.node-ring {
+      stroke: var(--plum-deep);
+      stroke-width: 6px;
+    }
+
+    .map-label {
+      font-family: var(--font-sans);
+      font-weight: 800;
+      font-size: 12px;
+      fill: var(--plum-deep);
+      text-anchor: middle;
+      paint-order: stroke;
+      stroke: #fffdf9;
+      stroke-width: 4.5px;
+      stroke-linejoin: round;
+    }
+
+    .map-sublabel {
+      font-family: var(--font-sans);
+      font-weight: 700;
+      font-size: 9.8px;
+      fill: var(--plum-rich);
+      text-anchor: middle;
+      paint-order: stroke;
+      stroke: #fffdf9;
+      stroke-width: 3.5px;
+      stroke-linejoin: round;
+    }
+
+    .map-emoji {
+      font-size: 24px;
+      text-anchor: middle;
+    }
+
+    .traveler-group {
+      transition: transform 0.75s cubic-bezier(0.34, 1.4, 0.64, 1);
+      pointer-events: none;
+    }
+
+    /* Interactive Stop Room Drawer / Panel */
+    .stop-room-panel {
+      background: linear-gradient(155deg, #ffffff 0%, var(--lav-bg) 100%);
+      border: 2px solid var(--plum-med);
+      border-radius: 28px;
+      padding: 1.5rem;
+      box-shadow: var(--shadow-md);
+      animation: fadeSlideIn 0.28s ease both;
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+    }
+
+    .stop-room-panel.business-room {
+      background: linear-gradient(155deg, #ffffff 0%, var(--mint-bg) 100%);
+      border-color: var(--emerald);
+    }
+
+    .room-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding-bottom: 0.85rem;
+      border-bottom: 1px solid var(--lav-border);
+    }
+
+    .room-nav-cluster {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .room-host-box {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.95rem;
+      background: #ffffff;
+      border: 1px solid var(--lav-border);
+      border-radius: 20px;
+      padding: 1rem 1.15rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .business-room .room-host-box {
+      border-color: var(--mint-soft);
+    }
+
+    .room-host-avatar {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: var(--lav-soft);
+      border: 2px solid var(--lav-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.75rem;
+      flex-shrink: 0;
+    }
+
+    .business-room .room-host-avatar {
+      background: var(--mint-bg);
+      border-color: var(--mint-soft);
+    }
+
+    .room-interactive-box {
+      background: rgba(255, 255, 255, 0.82);
+      border: 1px dashed var(--plum-med);
+      border-radius: 18px;
+      padding: 1rem 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .business-room .room-interactive-box {
+      border-color: var(--emerald);
+    }
+
+    .room-chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .room-chip {
+      background: var(--lav-soft);
+      color: var(--plum-deep);
+      border: 1px solid var(--lav-border);
+      border-radius: 12px;
+      padding: 0.45rem 0.85rem;
+      font-size: 0.86rem;
+      font-weight: 700;
+      min-height: 38px;
+      box-shadow: none;
+    }
+
+    .room-chip.selected {
+      background: var(--plum-deep);
+      color: #ffffff;
+      border-color: var(--plum-deep);
+    }
+
+    .business-room .room-chip {
+      background: var(--mint-bg);
+      color: var(--emerald-dark);
+      border-color: var(--mint-soft);
+    }
+
+    .business-room .room-chip.selected {
+      background: var(--emerald);
+      color: #ffffff;
+      border-color: var(--emerald);
+    }
+
+    .map-deck {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 1.25rem;
+    }
+
+    .mini-quest-item {
+      background: var(--lav-bg);
+      border: 1px solid var(--lav-border);
+      border-radius: 16px;
+      padding: 0.85rem 1rem;
+      margin-bottom: 0.75rem;
+    }
+    .mini-quest-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .chronicle-list {
+      margin: 0.6rem 0 0;
+      padding-left: 1.2rem;
+      font-size: 0.9rem;
+      color: var(--plum-rich);
+      max-height: 180px;
+      overflow-y: auto;
+    }
+    .chronicle-list li {
+      margin-bottom: 0.4rem;
+    }
+
+    /* =========================================================================
+       BURROW DASH MAZE GAME
+       ========================================================================= */
+    .maze-stage {
+      background: linear-gradient(145deg, var(--lav-soft) 0%, var(--mint-bg) 100%);
+      border: 2px solid var(--lav-border);
+      border-radius: 26px;
+      padding: 1.35rem;
+    }
+
+    .maze-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 230px;
+      gap: 1.25rem;
+      align-items: center;
+    }
+
+    .canvas-shell {
+      background: #ffffff;
+      padding: 0.65rem;
+      border-radius: 20px;
+      border: 2px solid var(--lav-border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    #burrowCanvas {
+      display: block;
+      width: 100%;
+      max-width: 520px;
+      height: auto;
+      margin: 0 auto;
+      border-radius: 14px;
+      background: #f9f5ff;
+      touch-action: none;
+    }
+
+    .dpad-panel {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.9rem;
+    }
+
+    .dpad-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 62px);
+      grid-template-rows: repeat(2, 56px);
+      gap: 8px;
+      justify-content: center;
+    }
+
+    .dpad-btn {
+      background: #ffffff;
+      color: var(--plum-deep);
+      border: 1px solid var(--lav-border);
+      border-radius: 15px;
+      font-size: 1.4rem;
+      font-weight: 800;
+      box-shadow: 0 4px 0 var(--lav-border);
+      padding: 0;
+      min-height: 56px;
+      min-width: 62px;
+    }
+
+    .dpad-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 var(--lav-border);
+    }
+
+    .dpad-up { grid-column: 2; grid-row: 1; }
+    .dpad-left { grid-column: 1; grid-row: 2; }
+    .dpad-down { grid-column: 2; grid-row: 2; }
+    .dpad-right { grid-column: 3; grid-row: 2; }
+
+    .maze-hud {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.6rem;
+      margin-top: 0.9rem;
+      font-weight: 800;
+      color: var(--plum-deep);
+      font-size: 0.92rem;
+    }
+
+    .maze-speech {
+      margin-top: 0.85rem;
+      background: #ffffff;
+      border: 1px solid var(--lav-border);
+      border-left: 4px solid var(--emerald);
+      border-radius: 14px;
+      padding: 0.75rem 1rem;
+      font-weight: 700;
+      color: var(--plum-deep);
+    }
+
+    /* =========================================================================
+       TINY BLOG & FUTURE NOTES
+       ========================================================================= */
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 0.75rem;
+    }
+
+    .tag-btn {
+      background: var(--lav-soft);
+      color: var(--plum-rich);
+      border: 1px solid var(--lav-border);
+      border-radius: var(--radius-pill);
+      padding: 0.4rem 0.9rem;
+      min-height: 38px;
+      font-size: 0.84rem;
+      box-shadow: none;
+    }
+
+    .tag-btn.active {
+      background: var(--emerald);
+      color: #ffffff;
+      border-color: var(--emerald);
+    }
+
+    .blog-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .blog-card {
+      background: #ffffff;
+      border: 1px solid var(--lav-border);
+      border-radius: 22px;
+      padding: 1.35rem;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s ease;
+    }
+
+    .blog-card:hover {
+      transform: translateY(-2px);
+    }
+
+    .blog-card.future-note-card {
+      background: linear-gradient(165deg, #ffffff 0%, var(--lav-bg) 100%);
+      border-style: dashed;
+      border-color: var(--plum-med);
+    }
+
+    .blog-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.5rem;
+      font-size: 0.8rem;
+    }
+
+    .blog-tag-pill {
+      background: var(--mint-bg);
+      color: var(--emerald-dark);
+      font-weight: 800;
+      padding: 0.22rem 0.65rem;
+      border-radius: var(--radius-pill);
+    }
+
+    .future-status-pill {
+      background: var(--lav-soft);
+      color: var(--plum-deep);
+      border: 1px solid var(--lav-border);
+      font-weight: 800;
+      padding: 0.2rem 0.6rem;
+      border-radius: var(--radius-pill);
+    }
+
+    .blog-body-full {
+      margin-top: 0.85rem;
+      padding-top: 0.85rem;
+      border-top: 1px solid var(--lav-soft);
+      color: var(--ink);
+    }
+
+    /* =========================================================================
+       FOOTER & COMPACT ADMIN BAR + LEGAL MODALS
+       ========================================================================= */
+    .site-footer {
+      border-top: 1px solid var(--lav-border);
+      background: var(--plum-deep);
+      color: var(--lav-soft);
+      padding: 1.75rem 1rem 2.25rem;
+      margin-top: 2rem;
+    }
+
+    .footer-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+      font-size: 0.9rem;
+    }
+
+    .footer-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      align-items: center;
+    }
+
+    .footer-links button {
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      min-height: 38px;
+      padding: 0.45rem 0.85rem;
+      font-size: 0.84rem;
+      box-shadow: none;
+    }
+
+    .footer-links button:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .footer-legal-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding-top: 1rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 0.84rem;
+    }
+
+    .footer-legal-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      align-items: center;
+    }
+
+    .footer-legal-links button {
+      background: rgba(207, 234, 216, 0.14);
+      color: var(--mint-soft);
+      border: 1px solid rgba(207, 234, 216, 0.28);
+      min-height: 36px;
+      padding: 0.38rem 0.8rem;
+      font-size: 0.82rem;
+      box-shadow: none;
+    }
+
+    .footer-legal-links button:hover {
+      background: rgba(207, 234, 216, 0.25);
+      color: #ffffff;
+    }
+
+    .footer-admin-drawer {
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 18px;
+      padding: 1rem 1.15rem;
+      color: #ffffff;
+    }
+
+    .footer-admin-drawer label {
+      color: var(--mint-soft);
+    }
+
+    /* Accessible Legal Modal (TOS & Privacy Policy) */
+    .legal-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(34, 16, 48, 0.65);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      animation: fadeSlideIn 0.2s ease both;
+    }
+
+    .legal-modal-card {
+      background: #ffffff;
+      color: var(--ink);
+      border: 2px solid var(--lav-border);
+      border-radius: 26px;
+      max-width: 680px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 1.65rem;
+      box-shadow: 0 24px 60px rgba(24, 10, 36, 0.35);
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .legal-modal-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-bottom: 0.8rem;
+      border-bottom: 1px solid var(--lav-border);
+    }
+
+    .legal-body h3 {
+      font-size: 1.12rem;
+      margin: 1.1rem 0 0.35rem;
+    }
+
+    .legal-body h3:first-child {
+      margin-top: 0;
+    }
+
+    .legal-body p,
+    .legal-body li {
+      font-size: 0.94rem;
+      color: var(--ink);
+    }
+
+    /* =========================================================================
+       RESPONSIVE & REDUCED MOTION
+       ========================================================================= */
+    @media (max-width: 860px) {
+      .guide-duo-grid,
+      .three-card-grid,
+      .contact-grid,
+      .map-deck,
+      .maze-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =======================================================================
+       STICKY HEADER WITH CLEAN LOGO SLOT & PRIMARY NAVIGATION
+       ======================================================================= -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-cluster" id="brand-home-trigger" role="button" tabindex="0" aria-label="Return to LeahOS Clean Welcome Home">
+        <div class="logo-slot" title="LeahOS Brand Mark Slot — drop in your interlocking W logo image or SVG here" aria-label="LeahOS logo slot">
+          <span class="logo-slot-placeholder">Your W<br>Mark</span>
+        </div>
+
+        <div class="brand-title-wrap">
+          <div class="brand-name-row">
+            <span class="brand-name">Leah</span>
+            <span class="ecosystem-pill">LeahOS Ecosystem</span>
+          </div>
+          <p class="brand-sub">Gentle personal rhythms &amp; clear business systems</p>
+        </div>
+      </div>
+
+      <nav class="main-nav" aria-label="Primary website views">
+        <button type="button" class="nav-tab active" data-view="home" id="tab-home">
+          🏡 Home
+        </button>
+        <button type="button" class="nav-tab" data-view="ecosystem" id="tab-ecosystem">
+          ✨ Personal &amp; Tour
+        </button>
+        <button type="button" class="nav-tab nav-business" data-view="business" id="tab-business">
+          💼 Business Suite
+        </button>
+        <button type="button" class="nav-tab" data-view="map" id="tab-map">
+          🗺️ Explore Map
+        </button>
+        <button type="button" class="nav-tab" data-view="maze" id="tab-maze">
+          🧩 Burrow Dash
+        </button>
+        <button type="button" class="nav-tab" data-view="blog" id="tab-blog">
+          📝 Tiny Blog
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-wrap">
+
+    <!-- =====================================================================
+         DAVE & MR PLUSHIE INTERACTIVE TOUR GUIDE BAR
+         HARD BOUNDARY RULE:
+         - Hidden on Clean Homepage (`home`)
+         - Strictly hidden/unmounted when viewing Business Suite (`business`)
+         - Active on Personal Ecosystem (`ecosystem`), Map (`map`), Maze (`maze`), & Blog (`blog`)
+         ===================================================================== -->
+    <section id="companion-guide-bar" class="guide-bar hidden" aria-label="Live tour guides Dave and Mr Plushie">
+      <div class="guide-duo-grid">
+        <!-- DAVE POD -->
+        <div class="character-pod">
+          <div class="dave-arena" id="dave-arena" role="button" tabindex="0" title="Tap Dave to make him bark and chase his tail!" aria-label="Dave the dog — tap to watch him chase his tail">
+            <div class="dave-orbit">
+              <span class="dave-runner" aria-hidden="true">🐕</span>
+              <span class="dave-tail-target" aria-hidden="true">🌀</span>
+            </div>
+            <span class="dave-dust" aria-hidden="true">💨</span>
+          </div>
+          <div class="speech-col">
+            <div class="speaker-tag">
+              <span>🐕 Dave · Tour Companion</span>
+              <span id="dave-status-badge" style="font-size:0.7rem; background:rgba(207,234,216,0.2); padding:2px 8px; border-radius:999px;">READY FOR ZOOMIES</span>
+            </div>
+            <div class="live-speech-bubble" id="dave-speech-bubble" aria-live="polite">
+              “Welcome to the Personal &amp; Ecosystem side! Hit ‘Watch me chase my tail’ or ‘Next Tour Stop’ to explore with us!”
+            </div>
+          </div>
+        </div>
+
+        <!-- MR PLUSHIE POD -->
+        <div class="character-pod plushie-pod">
+          <div class="plushie-arena" id="plushie-arena" role="button" tabindex="0" title="Tap Mr Plushie for cuddles galore!" aria-label="Mr Plushie with a bow">
+            <span class="plushie-bear" aria-hidden="true">🧸</span>
+            <span class="plushie-bow" aria-hidden="true">🎀</span>
+            <span class="plushie-aura-heart" aria-hidden="true">💚</span>
+          </div>
+          <div class="speech-col">
+            <div class="speaker-tag">
+              <span>🧸🎀 Mr Plushie · Cuddle Officer</span>
+              <span id="cuddle-counter-pill" style="background:rgba(207,234,216,0.22); padding:2px 8px; border-radius:999px;">🤗 0 cuddles</span>
+            </div>
+            <div class="live-speech-bubble" id="plushie-speech-bubble" aria-live="polite">
+              “*velvety squish* Free cuddles galore here—no guilt spirals, no rushing, just gentle tools for your daily rhythm.”
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="guide-controls-bar">
+        <div class="guide-buttons-group">
+          <button type="button" class="btn-mint" id="btn-chase-tail">🌀 Watch me chase my tail</button>
+          <button type="button" class="btn-soft" id="btn-cuddles-galore">🤗 Cuddles Galore!</button>
+          <button type="button" class="btn-emerald" id="btn-take-tour">✨ Next Tour Stop (1/4)</button>
+        </div>
+
+        <div class="guide-buttons-group">
+          <button type="button" class="btn-soft" id="btn-toggle-voice" aria-pressed="false" title="Toggle spoken voice and cute sound effects">
+            🔇 Voice: Off (Tap for Sound)
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         VIEW 1: CLEAN HOMEPAGE (WELCOME / HERO ONLY + TWO PRIMARY BUTTONS)
+         ===================================================================== -->
+    <section id="view-home" class="view-section" aria-label="Welcome to LeahOS">
+      <div class="clean-hero-wrap">
+        <div class="clean-hero-card">
+          <span class="eyebrow">🌿 LeahOS · Calm Personal &amp; Business Space</span>
+          <h1 class="clean-hero-title">Welcome to Leah’s corner of the internet.</h1>
+          <p class="clean-hero-subtitle">
+            Gentle tools for your study era and daily rhythms, alongside clear, structured systems for running a business—choose where you’d like to begin.
+          </p>
+
+          <div class="clean-hero-actions">
+            <button type="button" class="btn-emerald hero-cta-btn" id="btn-hero-business">
+              💼 To Business Tools
+            </button>
+            <button type="button" class="btn-plum hero-cta-btn" id="btn-hero-start-tour">
+              ✨ New? Start here! (Animated tour)
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         VIEW 2: PERSONAL / LEAH ECOSYSTEM + ANIMATED TOUR LANDING
+         ===================================================================== -->
+    <section id="view-ecosystem" class="view-section hidden" aria-label="Personal and Leah Ecosystem">
+      <article class="card">
+        <div class="section-header-block">
+          <span class="eyebrow eyebrow-plum">💜 Personal / Leah Ecosystem</span>
+          <h1>Okay, while you’re here 👀</h1>
+          <p class="section-subcopy">
+            More for your study era, planning, and mindful daily rhythms.
+          </p>
+        </div>
+
+        <div class="three-card-grid">
+          <!-- Study Tracker -->
+          <div class="app-tile personal-tile">
+            <div>
+              <span class="tile-category">Study &amp; Focus</span>
+              <h3>Study Tracker</h3>
+              <p>
+                See where your hours actually went. No guilt spiral, and build steady momentum without burning out.
+              </p>
+            </div>
+            <div class="tile-action-row">
+              <button type="button" class="btn-plum" data-go-view="map" data-focus-place="study">
+                Go Track it →
+              </button>
+            </div>
+          </div>
+
+          <!-- LeahPlan -->
+          <div class="app-tile personal-tile">
+            <div>
+              <span class="tile-category">Planning</span>
+              <h3>LeahPlan</h3>
+              <p>
+                Your to-do list is not your whole personality. Plan the week softly, change your mind freely.
+              </p>
+            </div>
+            <div class="tile-action-row">
+              <button type="button" class="btn-plum" data-go-view="map" data-focus-place="plan">
+                Plan it chill →
+              </button>
+            </div>
+          </div>
+
+          <!-- Leah Nourish -->
+          <div class="app-tile personal-tile">
+            <div>
+              <span class="tile-category">Mindful Eating</span>
+              <h3>Leah Nourish</h3>
+              <p>
+                Gentle, mindful eating support without rigid food rules or all-or-nothing guilt.
+              </p>
+            </div>
+            <div class="tile-action-row">
+              <button type="button" class="btn-plum" data-go-view="map" data-focus-place="nourish">
+                Explore Leah Nourish →
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:0.75rem; margin-top:1.4rem; padding-top:1.25rem; border-top:1px solid var(--lav-border); align-items:center; justify-content:space-between;">
+          <div style="display:flex; flex-wrap:wrap; gap:0.65rem;">
+            <button type="button" class="btn-soft" data-go-view="map">
+              🗺️ Wander the 8-Stop Interactive Map
+            </button>
+            <button type="button" class="btn-soft" data-go-view="maze">
+              🧩 Play Burrow Dash
+            </button>
+            <button type="button" class="btn-soft" data-go-view="blog">
+              📝 Read Tiny Blog
+            </button>
+          </div>
+          <button type="button" class="btn-ghost" data-go-view="business">
+            Running a business too? View Business Tools →
+          </button>
+        </div>
+      </article>
+
+      <!-- Personal Contact & Biscuit Jar -->
+      <section id="ecosystem-contact" class="card" aria-labelledby="personal-contact-heading">
+        <span class="eyebrow eyebrow-plum">💌 Say Hello</span>
+        <h2 id="personal-contact-heading" style="font-size: 1.65rem; margin-bottom: 0.4rem;">Leave a note for Leah (or Dave’s biscuit jar)</h2>
+        <p style="color: var(--plum-rich); max-width: 660px; margin-bottom: 1.25rem;">
+          Tuck a friendly message into the jar—or copy a clean draft to send by email.
+        </p>
+
+        <div class="contact-grid">
+          <div class="contact-box">
+            <div>
+              <strong style="font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--plum-med);">Direct Email</strong>
+              <div class="email-copy-row" style="margin-top: 0.35rem;">
+                <span class="email-text" id="leah-email-personal">hello@leahos.example</span>
+                <button type="button" class="btn-mint" id="btn-copy-email-personal" style="min-height: 36px; padding: 0.35rem 0.75rem; font-size: 0.82rem;">
+                  📋 Copy
+                </button>
+              </div>
+            </div>
+
+            <div style="background: #ffffff; border-radius: 14px; padding: 0.85rem; border: 1px solid var(--lav-border); font-size: 0.86rem; color: var(--plum-rich);">
+              <strong>🐕 Dave’s Note on Privacy:</strong><br>
+              Notes dropped into the biscuit jar stay right here in your browser so you can draft thoughts anytime.
+            </div>
+          </div>
+
+          <div style="background: var(--cream); border: 1px solid var(--lav-border); border-radius: 20px; padding: 1.25rem;">
+            <form id="contact-jar-form">
+              <div class="form-group">
+                <label for="jar-name">Your name (or nickname)</label>
+                <input type="text" id="jar-name" placeholder="e.g. Alex or a fellow learner" required />
+              </div>
+
+              <div class="form-group">
+                <label for="jar-topic">What’s this about?</label>
+                <select id="jar-topic">
+                  <option value="Study Tracker / LeahPlan / Leah Nourish">💜 Study Tracker / LeahPlan / Leah Nourish</option>
+                  <option value="General Hello">🌿 General Hello</option>
+                  <option value="Biscuit Tribute for Dave & Mr Plushie">🍪 Biscuit Tribute for Dave &amp; Mr Plushie</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="jar-message">Your message</label>
+                <textarea id="jar-message" placeholder="Write whatever comes to mind—short or messy is totally fine..." required></textarea>
+              </div>
+
+              <div style="display:flex; flex-wrap:wrap; gap:0.6rem;">
+                <button type="submit" class="btn-plum">🍪 Drop in Biscuit Jar</button>
+                <button type="button" class="btn-soft" id="btn-copy-formatted-note">📋 Copy Note for Email</button>
+              </div>
+            </form>
+
+            <div id="jar-status" class="status-banner hidden" role="status"></div>
+            <div id="jar-notes-container" class="jar-list" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- =====================================================================
+         VIEW 3: BUSINESS SUITE (STRICTLY COMPANION-FREE — NO DAVE, NO MR PLUSHIE)
+         ===================================================================== -->
+    <section id="view-business" class="view-section hidden" aria-label="Business Suite — Companion-Free Workspace">
+      <div class="business-suite-hero">
+        <div>
+          <span class="eyebrow">💼 Business Suite</span>
+          <h1 style="font-size: clamp(1.75rem, 3.6vw, 2.3rem); margin: 0 0 0.4rem;">Running a business too?</h1>
+          <p class="section-subcopy">
+            Some glow-up energy for your work, handoffs, and visibility.
+          </p>
+        </div>
+        <div>
+          <button type="button" class="btn-soft" data-go-view="home">
+            ← Back to Welcome
+          </button>
+        </div>
+      </div>
+
+      <div class="three-card-grid">
+        <!-- Role Boosters -->
+        <article class="app-tile business-tile">
+          <div>
+            <span class="tile-category">Workflows</span>
+            <h3>Role Boosters</h3>
+            <p>
+              Doing the same boring task for the 400th time? Hand it off and get your day back.
+            </p>
+          </div>
+          <div class="tile-action-row">
+            <button type="button" class="btn-emerald" data-biz-inquire="Role Boosters — Workflows">
+              Delegate the boring →
+            </button>
+          </div>
+        </article>
+
+        <!-- BusinessOS -->
+        <article class="app-tile business-tile">
+          <div>
+            <span class="tile-category">For Growing Teams</span>
+            <h3>BusinessOS</h3>
+            <p>
+              One structured home for projects, clients, and accountability—replacing scattered notes, chat threads, and “I’ll remember it.”
+            </p>
+          </div>
+          <div class="tile-action-row">
+            <button type="button" class="btn-emerald" data-biz-inquire="BusinessOS — For Growing Teams">
+              Explore BusinessOS →
+            </button>
+          </div>
+        </article>
+
+        <!-- SignBoard -->
+        <article class="app-tile business-tile">
+          <div>
+            <span class="tile-category">Visibility</span>
+            <h3>SignBoard</h3>
+            <p>
+              A proper front door for your business, so the people looking for you can actually find you.
+            </p>
+          </div>
+          <div class="tile-action-row">
+            <button type="button" class="btn-emerald" data-biz-inquire="SignBoard — Visibility">
+              Get found with SignBoard →
+            </button>
+          </div>
+        </article>
+      </div>
+
+      <!-- Clean, Focused Business Inquiry Form (No Mascots) -->
+      <section id="business-inquiry-card" class="card" aria-labelledby="biz-contact-heading">
+        <span class="eyebrow">📩 Business Inquiries</span>
+        <h2 id="biz-contact-heading" style="font-size: 1.65rem; margin-bottom: 0.4rem;">Start a conversation about your business</h2>
+        <p style="color: var(--plum-rich); max-width: 660px; margin-bottom: 1.25rem;">
+          Tell Leah which workflow, team system, or visibility upgrade you’re looking for, and copy a ready-to-send inquiry or save your brief locally.
+        </p>
+
+        <div class="contact-grid">
+          <div class="contact-box business-contact-box">
+            <div>
+              <strong style="font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--emerald-dark);">Direct Business Email</strong>
+              <div class="email-copy-row" style="margin-top: 0.35rem;">
+                <span class="email-text" id="leah-email-biz">hello@leahos.example</span>
+                <button type="button" class="btn-mint" id="btn-copy-email-biz" style="min-height: 36px; padding: 0.35rem 0.75rem; font-size: 0.82rem;">
+                  📋 Copy
+                </button>
+              </div>
+            </div>
+
+            <div style="background: #ffffff; border-radius: 14px; padding: 0.9rem; border: 1px solid var(--mint-soft); font-size: 0.88rem; color: var(--ink);">
+              <strong style="color: var(--emerald-dark);">How we work together:</strong>
+              <ul style="margin: 0.45rem 0 0; padding-left: 1.15rem;">
+                <li><strong>Role Boosters:</strong> Streamline repetitive handoffs and manual steps.</li>
+                <li><strong>BusinessOS:</strong> Centralize client tracking, projects, and team accountability.</li>
+                <li><strong>SignBoard:</strong> Launch a clear, high-trust front door for your business online.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div style="background: var(--cream); border: 1px solid var(--lav-border); border-radius: 20px; padding: 1.25rem;">
+            <form id="biz-inquiry-form">
+              <div class="form-group">
+                <label for="biz-name">Your name &amp; business</label>
+                <input type="text" id="biz-name" placeholder="e.g. Jordan · Studio North" required />
+              </div>
+
+              <div class="form-group">
+                <label for="biz-topic">Area of interest</label>
+                <select id="biz-topic">
+                  <option value="Role Boosters — Workflows">⚡ Role Boosters — Workflows</option>
+                  <option value="BusinessOS — For Growing Teams">🗂️ BusinessOS — For Growing Teams</option>
+                  <option value="SignBoard — Visibility">🚪 SignBoard — Visibility</option>
+                  <option value="Full Business Suite Overview">💼 Full Business Suite Overview</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="biz-message">What would make your week easier?</label>
+                <textarea id="biz-message" placeholder="Share a quick note about your current setup, bottlenecks, or timeline..." required></textarea>
+              </div>
+
+              <div style="display:flex; flex-wrap:wrap; gap:0.6rem;">
+                <button type="submit" class="btn-emerald">📋 Copy Formatted Inquiry</button>
+                <button type="button" class="btn-soft" id="btn-biz-save-draft">💾 Save Draft Locally</button>
+              </div>
+            </form>
+
+            <div id="biz-status" class="status-banner hidden" role="status"></div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- =====================================================================
+         VIEW 4: INTERACTIVE EXPLORATION GAME ("THE LAND OF LEAHOS") — 8 STOPS
+         ===================================================================== -->
+    <section id="view-map" class="view-section hidden" aria-label="The Land of LeahOS interactive 8-stop portfolio map">
+      <div class="card" style="padding: 1.25rem 1.5rem;">
+        <div class="map-stats-bar">
+          <div>
+            <span class="eyebrow">🗺️ Interactive 8-Stop Ecosystem Map</span>
+            <h1 style="font-size: 1.75rem; margin: 0;">The Land of LeahOS</h1>
+          </div>
+          <div class="stat-pills">
+            <span class="stat-pill">✨ Wonder Tokens: <strong id="map-tokens">0</strong></span>
+            <span class="stat-pill">🧭 Stops Visited: <strong id="map-visited">0</strong>/8</span>
+            <span class="stat-pill">💧 Hydration: <strong id="map-water">awaiting sip</strong></span>
+          </div>
+        </div>
+        <p style="margin-top: 0.5rem; font-size: 0.94rem; color: var(--plum-rich);">
+          Tap any of the <strong>8 stops</strong> on the map! <strong>Dave 🐕</strong> and <strong>Mr Plushie 🧸</strong> will walk over and open that stop’s dedicated <strong>Interactive Room</strong>—where <strong>Mr Plushie 🧸</strong> guides you through Personal apps and <strong>Dave 🐕</strong> presents Business tools.
+        </p>
+      </div>
+
+      <!-- Whimsical Interactive 8-Stop SVG World Map -->
+      <div class="world-frame">
+        <svg class="world-svg" viewBox="0 0 900 540" role="img" aria-label="Interactive illustrated map of the LeahOS ecosystem with eight stops">
+          <defs>
+            <linearGradient id="meadowGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#e3f6e8" />
+              <stop offset="55%" stop-color="#cfead8" />
+              <stop offset="100%" stop-color="#e7dcff" />
+            </linearGradient>
+            <linearGradient id="pondGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#bce6f7" />
+              <stop offset="100%" stop-color="#d7f3fc" />
+            </linearGradient>
+          </defs>
+
+          <rect width="900" height="540" fill="url(#meadowGrad)" />
+          <path d="M0 105 Q170 20 340 92 T680 78 T900 85 V0 H0 Z" fill="#dfd1f5" opacity="0.55" />
+          <path d="M0 465 Q180 390 360 458 T700 445 T900 425 V540 H0 Z" fill="#b7dfc5" opacity="0.65" />
+
+          <!-- Decorative Pond -->
+          <path d="M405 425 Q455 385 515 412 Q565 435 538 472 Q495 500 440 475 Q395 455 405 425 Z" fill="url(#pondGrad)" stroke="#ffffff" stroke-width="4" />
+          <path d="M432 440 Q462 431 488 445 M448 462 Q478 453 505 466" stroke="#ffffff" stroke-width="3" fill="none" stroke-linecap="round" />
+
+          <!-- Winding Trail Connecting All 8 Landmarks -->
+          <path d="M110 175 C165 230 175 315 225 350 C275 385 280 205 335 160 C390 115 385 335 445 340 C505 345 500 165 565 165 C630 165 615 365 675 375 C735 385 745 275 785 265 C815 255 815 140 775 130"
+                fill="none" stroke="#f7e6c4" stroke-width="36" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M110 175 C165 230 175 315 225 350 C275 385 280 205 335 160 C390 115 385 335 445 340 C505 345 500 165 565 165 C630 165 615 365 675 375 C735 385 745 275 785 265 C815 255 815 140 775 130"
+                fill="none" stroke="#fffdf7" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" />
+
+          <!-- Meadow Details -->
+          <g fill="#68a883">
+            <circle cx="52" cy="80" r="20" /><circle cx="75" cy="70" r="23" /><circle cx="94" cy="86" r="19" />
+            <circle cx="828" cy="465" r="22" /><circle cx="854" cy="455" r="20" /><circle cx="870" cy="475" r="21" />
+            <circle cx="72" cy="465" r="22" /><circle cx="98" cy="476" r="19" />
+          </g>
+          <text x="195" y="128" font-size="17">🌷</text>
+          <text x="445" y="115" font-size="17">🌼</text>
+          <text x="670" y="115" font-size="17">🪻</text>
+          <text x="145" y="425" font-size="17">🍄</text>
+          <text x="580" y="485" font-size="17">🌿</text>
+
+          <text x="450" y="28" class="map-label" style="font-size:12.5px;">✦ Tap any of the 8 stops to enter its Interactive Room (🧸 Personal Apps · 🐕 Business Tools) ✦</text>
+          <text x="450" y="524" class="map-sublabel">8 dedicated stops · Click a stop to open its room &amp; try live previews</text>
+
+          <!-- STOP 1: Cozy Burrow -->
+          <g class="map-landmark" tabindex="0" role="button" aria-label="Stop 1: Cozy Burrow — Home Base Hub" data-place="burrow" id="node-burrow">
+            <circle class="node-ring" cx="110" cy="175" r="45" fill="#eee5ff" stroke="#ffffff" stroke-width="4.5" />
+            <text x="110" y="171" class="map-emoji">🏡</text>
+            <text x="110" y="194" class="map-label">Cozy Burrow</text>
+            <text x="110" y="207" class="map-sublabel">Home Base</text>
+          </g>
+
+          <!-- STOP 2: Study Tracker (Personal) -->
+          <g class="map-landmark" tabindex="0" role="button" aria-label="Stop 2: Study Tracker — Personal App for Study and Focus" data-place="study" id="node-study">
+            <circle class="node-ring" cx="225" cy="350" r="46" fill="#e7dcff" stroke="#ffffff" stroke-width="4.5" />
+            <text x="225" y="346" class="map-emoji">⏱️</text>
+            <text x="225" y="369" class="map-label">Study Tracker</text>
+            <text x="225" y="382" class="map-sublabel">🧸 Personal App</text>
+          </g>
+
+          <!-- STOP 3: LeahPlan (Personal) -->
+          <g class="map-landmark" tabindex="0" role="button" aria-label="Stop 3: LeahPlan — Personal App for Soft Weekly Planning" data-place="plan" id="node-plan">
+            <circle class="node-ring" cx="335" cy="160" r="46" fill="#eee5ff" stroke="#ffffff" stroke-width="4.5" />
+            <text x="335" y="156" class="map-emoji">🗓️</text>
+            <text x="335" y="179" class="map-label">LeahPlan</text>
+            <text x="335" y="192" class="map-sublabel">🧸 Personal App</text>
+          </g>
+
+          <!-- STOP 4: Leah Nourish (Personal) -->
+          <g class="map-landmark" tabindex="0" role="button" aria-label="Stop 4: Leah Nourish — Personal App for Mindful Eating" data-place="nourish" id="node-nourish">
+            <circle class="node-ring" cx="445" cy="340" r="46" fill="#e7dcff" stroke="#ffffff" stroke-width="4.5" />
+            <text x="445" y="336" class="map-emoji">🍵</text>
+            <text x="445" y="359" class="map-label">Leah Nourish</text>
+            <text x="445" y="372" class="map-sublabel">🧸 Personal App</text>
+          </g>
+
+          <!-- STOP 5: Role Boosters (Business) -->
+          <g class="map-landmark" tabindex="0" role="button" aria-label="Stop 5: Role Boosters — Business Tool for Workflows" data-place="boosters" id="node-boosters">
+            <circle class="node-ring" cx="565" cy="165" r="46" fill="#cfead8" stroke="#ffffff" stroke-width="4.5" />
+            <text x="565" y="161" class="map-emoji">⚡</text>
+            <text x="565" y="184" class="map-label">Role Boosters</text>
+            <text x="565" y="197" class="map-sublabel">🐕 Business Tool</text>
+          </g>
+
+          <!-- STOP 6: BusinessOS (Business) -->
+          <g class="map-landmark" tabindex="0" role="button" aria-label="Stop 6: BusinessOS — Business Tool for Growing Teams" data-place="businessos" id="node-businessos">
+            <circle class="node-ring" cx="675" cy="375" r="46" fill="#d8f2e3" stroke="#ffffff" stroke-width="4.5" />
+            <text x="675" y="371" class="map-emoji">🗂️</text>
+            <text x="675" y="394" class="map-label">BusinessOS</text>
+            <text x="675" y="407" class="map-sublabel">🐕 Business Tool</text>
+          </g>
+
+          <!-- STOP 7: SignBoard (Business) -->
+          <g class="map-landmark" tabindex="0" role="button" aria-label="Stop 7: SignBoard — Business Tool for Visibility" data-place="signboard" id="node-signboard">
+            <circle class="node-ring" cx="785" cy="265" r="46" fill="#cfead8" stroke="#ffffff" stroke-width="4.5" />
+            <text x="785" y="261" class="map-emoji">🚪</text>
+            <text x="785" y="284" class="map-label">SignBoard</text>
+            <text x="785" y="297" class="map-sublabel">🐕 Business Tool</text>
+          </g>
+
+          <!-- STOP 8: Moonlight Nook (Tiny Blog & Notes) -->
+          <g class="map-landmark" tabindex="0" role="button" aria-label="Stop 8: Moonlight Nook — Tiny Blog and Future Notes" data-place="moon" id="node-moon">
+            <circle class="node-ring" cx="775" cy="130" r="45" fill="#dfd5fa" stroke="#ffffff" stroke-width="4.5" />
+            <text x="775" y="126" class="map-emoji">🌙</text>
+            <text x="775" y="149" class="map-label">Moonlight Nook</text>
+            <text x="775" y="162" class="map-sublabel">Tiny Blog &amp; Notes</text>
+          </g>
+
+          <!-- Traveling Duo Marker -->
+          <g id="map-travelers" class="traveler-group" transform="translate(110, 125)">
+            <circle cx="0" cy="-6" r="24" fill="#3b1e4a" stroke="#ffffff" stroke-width="3" />
+            <text x="-9" y="2" font-size="19" text-anchor="middle">🐕</text>
+            <text x="9" y="3" font-size="17" text-anchor="middle">🧸</text>
+            <text x="16" y="-10" font-size="10" text-anchor="middle">🎀</text>
+          </g>
+        </svg>
+      </div>
+
+      <!-- INTERACTIVE ROOM PANEL (Opens whenever a map stop is clicked/tapped) -->
+      <section id="stop-room-panel" class="stop-room-panel hidden" aria-label="Interactive Stop Room" aria-live="polite">
+        <div class="room-topbar">
+          <div>
+            <span class="eyebrow" id="room-eyebrow">🧸 Personal App Room</span>
+            <h2 id="room-title" style="margin:0; font-size:1.55rem;">Room Title</h2>
+          </div>
+
+          <div class="room-nav-cluster">
+            <button type="button" class="btn-soft" id="btn-room-prev" style="min-height:38px; padding:0.4rem 0.8rem; font-size:0.84rem;">
+              ← Prev Stop
+            </button>
+            <button type="button" class="btn-soft" id="btn-room-next" style="min-height:38px; padding:0.4rem 0.8rem; font-size:0.84rem;">
+              Next Stop →
+            </button>
+            <button type="button" class="btn-ghost" id="btn-room-close" style="min-height:38px; padding:0.4rem 0.8rem; font-size:0.84rem;">
+              ✕ Return to Map
+            </button>
+          </div>
+        </div>
+
+        <!-- Guide Host Card: Mr Plushie 🧸 for Personal Apps, Dave 🐕 for Business Tools -->
+        <div class="room-host-box">
+          <div class="room-host-avatar" id="room-host-avatar" aria-hidden="true">🧸🎀</div>
+          <div style="flex:1; min-width:0;">
+            <strong id="room-host-name" style="font-size:0.8rem; text-transform:uppercase; letter-spacing:0.07em; color:var(--plum-med); display:block; margin-bottom:0.25rem;">
+              Mr Plushie 🧸🎀 · Personal App Guide
+            </strong>
+            <p id="room-host-speech" style="font-size:1rem; font-weight:600; color:var(--plum-deep); margin:0 0 0.45rem;">
+              “Room description goes here.”
+            </p>
+            <p id="room-detail-desc" style="font-size:0.92rem; color:var(--ink); margin:0;">
+              Detailed room context.
+            </p>
+          </div>
+        </div>
+
+        <!-- Interactive Mini-Preview Inside Each Room -->
+        <div class="room-interactive-box" id="room-interactive-box">
+          <strong id="room-widget-title" style="font-size:0.9rem; color:var(--plum-deep);">✨ Try inside this room:</strong>
+          <div class="room-chip-row" id="room-widget-controls"></div>
+          <div id="room-widget-feedback" style="font-size:0.88rem; font-weight:600; color:var(--emerald-dark);"></div>
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:0.65rem; align-items:center; justify-content:space-between;">
+          <div style="display:flex; flex-wrap:wrap; gap:0.6rem;">
+            <button type="button" class="btn-plum" id="btn-room-launch">Open App Section →</button>
+            <button type="button" class="btn-mint" id="btn-map-cuddle">🫂 Deploy Cuddle</button>
+            <button type="button" class="btn-soft" id="btn-map-trinket">🎁 Find a Trinket (+1 ✨)</button>
+          </div>
+          <span id="room-stop-counter" style="font-size:0.82rem; font-weight:700; color:var(--plum-muted);">Stop 1 of 8</span>
+        </div>
+      </section>
+
+      <!-- Map Overview & Side Quests Deck -->
+      <div class="map-deck">
+        <article class="card">
+          <span class="eyebrow eyebrow-plum">🧭 8-Stop Directory</span>
+          <h2 style="margin:0 0 0.45rem; font-size:1.4rem;">Jump straight into any stop’s room</h2>
+          <p style="font-size:0.92rem; color:var(--plum-rich); margin-bottom:0.9rem;">
+            <strong>Mr Plushie 🧸🎀</strong> introduces the Personal stops, while <strong>Dave 🐕</strong> walks you through the Business tools.
+          </p>
+          <div class="room-chip-row" id="map-directory-chips">
+            <button type="button" class="room-chip" data-open-stop="burrow">🏡 Cozy Burrow</button>
+            <button type="button" class="room-chip" data-open-stop="study">⏱️ Study Tracker (🧸)</button>
+            <button type="button" class="room-chip" data-open-stop="plan">🗓️ LeahPlan (🧸)</button>
+            <button type="button" class="room-chip" data-open-stop="nourish">🍵 Leah Nourish (🧸)</button>
+            <button type="button" class="room-chip" data-open-stop="boosters">⚡ Role Boosters (🐕)</button>
+            <button type="button" class="room-chip" data-open-stop="businessos">🗂️ BusinessOS (🐕)</button>
+            <button type="button" class="room-chip" data-open-stop="signboard">🚪 SignBoard (🐕)</button>
+            <button type="button" class="room-chip" data-open-stop="moon">🌙 Moonlight Nook</button>
+          </div>
+        </article>
+
+        <!-- Cozy Side Quests & Explorer Chronicle -->
+        <aside class="card">
+          <h3 style="margin: 0 0 0.75rem; font-size: 1.25rem;">🌱 Gentle Side Quests</h3>
+
+          <div class="mini-quest-item">
+            <strong style="color: var(--plum-deep);">💧 Hydration Lore</strong>
+            <p style="font-size: 0.86rem; color: var(--plum-rich); margin: 0.25rem 0 0.55rem;">
+              Take a real-life sip of water. Dave will officially report it to the Burrow Council.
+            </p>
+            <button type="button" class="btn-mint" id="btn-quest-sip" style="min-height: 38px; padding: 0.4rem 0.85rem; font-size: 0.84rem;">
+              💧 I took a sip! (+1 ✨)
+            </button>
+          </div>
+
+          <div class="mini-quest-item">
+            <strong style="color: var(--plum-deep);">🧭 Next Unvisited Stop</strong>
+            <p style="font-size: 0.86rem; color: var(--plum-rich); margin: 0.25rem 0 0.55rem;">
+              Let Dave &amp; Mr Plushie walk to a stop you haven’t explored yet.
+            </p>
+            <button type="button" class="btn-soft" id="btn-quest-next-spot" style="min-height: 38px; padding: 0.4rem 0.85rem; font-size: 0.84rem;">
+              🐕 Walk to Next Stop
+            </button>
+          </div>
+
+          <div style="margin-top: 1rem;">
+            <strong style="font-size: 0.88rem; color: var(--plum-deep);">📜 Explorer’s Pocket Log</strong>
+            <ul class="chronicle-list" id="map-chronicle">
+              <li>Arrived in The Land of LeahOS with Dave 🐕 &amp; Mr Plushie 🧸.</li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         VIEW 5: CHEEKY MAZE GAME ("BURROW DASH")
+         ===================================================================== -->
+    <section id="view-maze" class="view-section hidden" aria-label="Burrow Dash mini-game">
+      <div class="card">
+        <span class="eyebrow">🧩 Cheeky Mini-Game</span>
+        <h1 style="font-size: 1.8rem; margin: 0 0 0.4rem;">Burrow Dash</h1>
+        <p style="color: var(--plum-rich); max-width: 680px;">
+          Guide <strong>Dave 🐕</strong> and <strong>Mr Plushie 🧸</strong> through three cozy mazes! Collect all <strong>5 sparkles &amp; treats</strong> (✨ ⭐ 💎 🌼 💧) to wake up the portal (🌀) in the bottom-right corner—purely for fun. Use <strong>Arrow keys / WASD</strong> or tap the directional buttons.
+        </p>
+
+        <div class="maze-stage" style="margin-top: 1rem;">
+          <div class="maze-layout">
+            <div class="canvas-shell">
+              <canvas id="burrowCanvas" width="468" height="324" role="img" aria-label="Burrow Dash maze canvas. Guide Dave and Mr Plushie to collect 5 treats and reach the portal."></canvas>
+            </div>
+
+            <div class="dpad-panel">
+              <div style="text-align:center; font-size:0.86rem; font-weight:700; color:var(--plum-deep);">
+                Tap arrows or use WASD / Arrow Keys
+              </div>
+              <div class="dpad-grid" role="group" aria-label="Maze directional controls">
+                <button type="button" class="dpad-btn dpad-up" data-maze-move="0,-1" aria-label="Move up">↑</button>
+                <button type="button" class="dpad-btn dpad-left" data-maze-move="-1,0" aria-label="Move left">←</button>
+                <button type="button" class="dpad-btn dpad-down" data-maze-move="0,1" aria-label="Move down">↓</button>
+                <button type="button" class="dpad-btn dpad-right" data-maze-move="1,0" aria-label="Move right">→</button>
+              </div>
+
+              <div style="display:flex; flex-direction:column; gap:0.5rem; width:100%;">
+                <button type="button" class="btn-soft" id="btn-maze-restart">↻ Restart Level</button>
+                <button type="button" class="btn-plum" id="btn-maze-new">🌱 New Game (Level 1)</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="maze-hud">
+            <span id="maze-level-label">🌿 Level 1 · Meadow Path</span>
+            <span id="maze-sparkle-label">✨ 0 / 5 sparkles · 🔒 Portal sleeping</span>
+          </div>
+
+          <div class="maze-speech" id="maze-speech" aria-live="polite">
+            “Dave and Mr Plushie are at the starting line! Collect all 5 sparkles to unlock the portal in the bottom-right corner. 🐕🧸✨”
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         VIEW 6: TINY BLOG (CLEAN VISITOR VIEW; ADMIN UNLOCK LIVES IN FOOTER)
+         ===================================================================== -->
+    <section id="view-blog" class="view-section hidden" aria-label="Leah's Tiny Blog">
+      <div class="card">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-start; gap:1rem;">
+          <div>
+            <span class="eyebrow">📝 Tiny Blog</span>
+            <h1 style="font-size: 1.8rem; margin: 0 0 0.35rem;">Short notes &amp; reflections from Leah</h1>
+            <p style="color: var(--plum-rich); max-width: 650px;">
+              Bite-sized reflections, build logs, and quiet notes on calm systems and everyday bandwidth.
+            </p>
+          </div>
+
+          <div style="display:flex; flex-wrap:wrap; gap:0.5rem; align-items:center;">
+            <button type="button" class="btn-soft hidden" id="btn-export-notes-json" style="min-height: 38px; padding: 0.4rem 0.85rem; font-size: 0.84rem;">
+              ⬇ Export Notes (.JSON)
+            </button>
+          </div>
+        </div>
+
+        <!-- Admin-Only Tiny Blog Composer (Revealed when unlocked from Footer 🔒 Blog Admin) -->
+        <div id="admin-blog-panel" class="hidden" style="margin-top: 1.25rem; padding: 1.15rem; border-radius: 20px; background: var(--lav-bg); border: 1px solid var(--lav-border);">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.5rem;">
+            <h2 style="margin: 0; font-size: 1.25rem;">✍️ Tiny Blog — Admin Composer</h2>
+            <div style="display:flex; flex-wrap:wrap; gap:0.45rem;">
+              <button type="button" class="btn-mint" id="btn-change-admin-pass" style="min-height: 36px; padding: 0.35rem 0.75rem; font-size: 0.8rem;">🔑 Change Passcode</button>
+              <button type="button" class="btn-ghost" id="btn-admin-lock" style="min-height: 36px; padding: 0.35rem 0.75rem; font-size: 0.8rem;">🔒 Lock Admin</button>
+            </div>
+          </div>
+          <p style="font-size: 0.86rem; color: var(--plum-muted); margin-bottom: 0.85rem;">
+            Only visible to you in Admin Mode. Draft future notes or publish posts right to your Tiny Blog.
+          </p>
+
+          <form id="blog-composer-form">
+            <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.75rem; margin-bottom: 0.75rem;">
+              <div>
+                <label for="new-note-title">Post title</label>
+                <input type="text" id="new-note-title" placeholder="e.g. Why slowing down helps focus..." required />
+              </div>
+              <div>
+                <label for="new-note-tag">Topic tag</label>
+                <select id="new-note-tag">
+                  <option value="LeahOS">LeahOS</option>
+                  <option value="Personal Suite">Personal Suite</option>
+                  <option value="Business Suite">Business Suite</option>
+                  <option value="Behind the Scenes">Behind the Scenes</option>
+                </select>
+              </div>
+              <div>
+                <label for="new-note-status">Status</label>
+                <select id="new-note-status">
+                  <option value="Published">✨ Published (Visible to Visitors)</option>
+                  <option value="Future Note">🌱 Future Note (Admin Draft Only)</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="new-note-body">Post content</label>
+              <textarea id="new-note-body" placeholder="Write your tiny blog post or future draft..." required></textarea>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.6rem;">
+              <button type="submit" class="btn-plum" id="btn-submit-note">💾 Save Post</button>
+              <button type="button" class="btn-ghost hidden" id="btn-cancel-edit-note">Cancel Edit</button>
+              <span id="note-composer-feedback" style="font-size:0.86rem; font-weight:700; color:var(--emerald-dark);" role="status"></span>
+            </div>
+          </form>
+        </div>
+
+        <!-- Tag Filter Row -->
+        <div class="tag-row" id="blog-tag-row" role="group" aria-label="Filter tiny blog posts by tag">
+          <button type="button" class="tag-btn active" data-blog-tag="All">All</button>
+          <button type="button" class="tag-btn" data-blog-tag="LeahOS">LeahOS</button>
+          <button type="button" class="tag-btn" data-blog-tag="Personal Suite">Personal Suite</button>
+          <button type="button" class="tag-btn" data-blog-tag="Business Suite">Business Suite</button>
+          <button type="button" class="tag-btn" data-blog-tag="Behind the Scenes">Behind the Scenes</button>
+        </div>
+      </div>
+
+      <div id="blog-posts-container" class="blog-grid"></div>
+    </section>
+
+  </main>
+
+  <!-- =======================================================================
+       FOOTER (NAVIGATION, TOS, PRIVACY POLICY & TINY BLOG ADMIN UNLOCK)
+       ======================================================================= -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-top-row">
+        <div>
+          <strong>Leah</strong> · <strong>LeahOS Ecosystem</strong> — Gentle daily rhythms &amp; structured business tools.
+        </div>
+        <div class="footer-links">
+          <button type="button" data-go-view="home">🏡 Welcome</button>
+          <button type="button" data-go-view="ecosystem">✨ Personal Ecosystem</button>
+          <button type="button" data-go-view="business">💼 Business Suite</button>
+          <button type="button" data-go-view="map">🗺️ Explore Map</button>
+          <button type="button" data-go-view="maze">🧩 Burrow Dash</button>
+          <button type="button" data-go-view="blog">📝 Tiny Blog</button>
+        </div>
+      </div>
+
+      <!-- Legal Links (TOS & Privacy Policy) + Footer Tiny Blog Admin Toggle -->
+      <div class="footer-legal-row">
+        <div class="footer-legal-links">
+          <button type="button" id="btn-open-tos">📜 Terms of Service</button>
+          <button type="button" id="btn-open-privacy">🛡️ Privacy Policy</button>
+          <button type="button" id="btn-toggle-admin-gate" aria-expanded="false" aria-controls="admin-gate-box">
+            🔒 Blog Admin
+          </button>
+        </div>
+        <span style="opacity:0.85;">© 2026 LeahOS · Built for calm focus &amp; clarity</span>
+      </div>
+
+      <!-- Compact Footer Admin Passcode Unlock Drawer -->
+      <div id="admin-gate-box" class="footer-admin-drawer hidden">
+        <form id="admin-unlock-form" style="display:flex; flex-wrap:wrap; align-items:flex-end; gap:0.65rem;">
+          <div style="flex:1; min-width: 210px;">
+            <label for="admin-passcode-input">Blog Admin Passcode (Leah only)</label>
+            <input type="password" id="admin-passcode-input" placeholder="Enter admin passcode..." autocomplete="current-password" required />
+          </div>
+          <button type="submit" class="btn-emerald">🔓 Unlock ✍️ Tiny Blog</button>
+          <button type="button" class="btn-soft" id="btn-close-admin-gate">Close</button>
+        </form>
+        <p id="admin-gate-msg" style="font-size:0.82rem; color:var(--mint-soft); margin-top:0.5rem;">
+          Default passcode: <code>leahadmin</code> — unlocking switches to Tiny Blog and opens your composer.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =======================================================================
+       ACCESSIBLE TERMS OF SERVICE & PRIVACY POLICY MODAL
+       ======================================================================= -->
+  <div id="legal-modal-backdrop" class="legal-modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="legal-modal-title">
+    <div class="legal-modal-card">
+      <div class="legal-modal-header">
+        <div>
+          <span class="eyebrow" id="legal-modal-eyebrow">🛡️ LeahOS Legal</span>
+          <h2 id="legal-modal-title" style="margin:0; font-size:1.55rem;">Terms of Service</h2>
+        </div>
+        <button type="button" class="btn-soft" id="btn-close-legal-modal" style="min-height:38px; padding:0.4rem 0.85rem;">
+          ✕ Close
+        </button>
+      </div>
+
+      <div id="legal-modal-body" class="legal-body"></div>
+
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.6rem; padding-top:0.85rem; border-top:1px solid var(--lav-border);">
+        <div style="display:flex; gap:0.5rem;">
+          <button type="button" class="btn-soft" id="btn-switch-tos" style="min-height:38px; padding:0.4rem 0.85rem; font-size:0.84rem;">📜 Terms of Service</button>
+          <button type="button" class="btn-soft" id="btn-switch-privacy" style="min-height:38px; padding:0.4rem 0.85rem; font-size:0.84rem;">🛡️ Privacy Policy</button>
+        </div>
+        <button type="button" class="btn-plum" id="btn-done-legal-modal" style="min-height:38px; padding:0.4rem 0.95rem; font-size:0.84rem;">Got it</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       SELF-CONTAINED INTERACTIVE LOGIC (VANILLA JS + LOCALSTORAGE)
+       ======================================================================= -->
+  <script>
+    (() => {
+      'use strict';
+
+      const $ = (id) => document.getElementById(id);
+      const escapeHTML = (str) =>
+        String(str ?? '').replace(/[&<>"']/g, (ch) => ({
+          '&': '&amp;',
+          '<': '&lt;',
+          '>': '&gt;',
+          '"': '&quot;',
+          "'": '&#39;'
+        }[ch]));
+
+      const STORAGE = {
+        VIEW: 'leahos_hub_active_view_v4',
+        JAR: 'leahos_hub_biscuit_jar_v4',
+        MAP: 'leahos_hub_map_progress_v4',
+        NOTES: 'leahos_hub_tiny_blog_notes_v4',
+        CUDDLES: 'leahos_hub_cuddle_count_v4',
+        ADMIN_PASS: 'leahos_hub_admin_pass_v1',
+        ADMIN_AUTH: 'leahos_hub_admin_auth_v1'
+      };
+
+      function readJSON(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (_) {
+          return fallback;
+        }
+      }
+
+      function writeJSON(key, val) {
+        try {
+          localStorage.setItem(key, JSON.stringify(val));
+        } catch (_) {}
+      }
+
+      /* =====================================================================
+         0. CUTE WEB AUDIO CHIMES/BARKS + OPTIONAL SPEECH SYNTHESIS
+         ===================================================================== */
+      let voiceEnabled = false;
+      let audioCtx = null;
+
+      function ensureAudioContext() {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return null;
+        if (!audioCtx) audioCtx = new AudioContextClass();
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume().catch(() => {});
+        }
+        return audioCtx;
+      }
+
+      function playMascotSound(who) {
+        if (!voiceEnabled) return;
+        try {
+          const ctxAudio = ensureAudioContext();
+          if (!ctxAudio) return;
+          const now = ctxAudio.currentTime;
+          const osc = ctxAudio.createOscillator();
+          const gain = ctxAudio.createGain();
+
+          if (who === 'dave') {
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(340, now);
+            osc.frequency.exponentialRampToValueAtTime(560, now + 0.08);
+            osc.frequency.exponentialRampToValueAtTime(290, now + 0.18);
+            gain.gain.setValueAtTime(0.14, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+            osc.connect(gain);
+            gain.connect(ctxAudio.destination);
+            osc.start(now);
+            osc.stop(now + 0.23);
+          } else {
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(523.25, now);
+            osc.frequency.setValueAtTime(659.25, now + 0.1);
+            gain.gain.setValueAtTime(0.11, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+            osc.connect(gain);
+            gain.connect(ctxAudio.destination);
+            osc.start(now);
+            osc.stop(now + 0.36);
+          }
+        } catch (_) {}
+      }
+
+      function playChimeNotes(notes = [523.25, 659.25, 783.99]) {
+        if (!voiceEnabled) return;
+        try {
+          const ctxAudio = ensureAudioContext();
+          if (!ctxAudio) return;
+          const now = ctxAudio.currentTime;
+          notes.forEach((freq, idx) => {
+            const osc = ctxAudio.createOscillator();
+            const gain = ctxAudio.createGain();
+            osc.type = 'sine';
+            const t0 = now + idx * 0.085;
+            osc.frequency.setValueAtTime(freq, t0);
+            gain.gain.setValueAtTime(0.0001, t0);
+            gain.gain.exponentialRampToValueAtTime(0.09, t0 + 0.025);
+            gain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.55);
+            osc.connect(gain);
+            gain.connect(ctxAudio.destination);
+            osc.start(t0);
+            osc.stop(t0 + 0.58);
+          });
+        } catch (_) {}
+      }
+
+      function speakAloud(text, who) {
+        if (!voiceEnabled) return;
+        playMascotSound(who);
+        try {
+          if ('speechSynthesis' in window) {
+            window.speechSynthesis.cancel();
+            const cleanText = text.replace(/[“”*🐕🧸🎀🌀🤗✨💚💜]/g, '');
+            const utter = new SpeechSynthesisUtterance(cleanText);
+            utter.pitch = who === 'dave' ? 1.25 : 1.08;
+            utter.rate = who === 'dave' ? 1.08 : 0.96;
+            window.speechSynthesis.speak(utter);
+          }
+        } catch (_) {}
+      }
+
+      /* =====================================================================
+         1. VIEW NAVIGATION & COMPANION BOUNDARY ENFORCEMENT
+         - `home`: Clean welcome hero only (guide bar hidden)
+         - `business`: Strictly companion-free workspace (guide bar hidden + cleared)
+         - `ecosystem`, `map`, `maze`, `blog`: Guide bar mounted & active
+         ===================================================================== */
+      const VIEWS = ['home', 'ecosystem', 'business', 'map', 'maze', 'blog'];
+      const COMPANION_ALLOWED_VIEWS = new Set(['ecosystem', 'map', 'maze', 'blog']);
+
+      function syncCompanionBoundary(viewName) {
+        const guideBar = $('companion-guide-bar');
+        const isAllowed = COMPANION_ALLOWED_VIEWS.has(viewName);
+        if (guideBar) {
+          guideBar.classList.toggle('hidden', !isAllowed);
+          guideBar.setAttribute('aria-hidden', String(!isAllowed));
+        }
+        if (!isAllowed) {
+          document.querySelectorAll('.floating-cuddle-particle').forEach((el) => el.remove());
+          if ('speechSynthesis' in window) {
+            try { window.speechSynthesis.cancel(); } catch (_) {}
+          }
+        }
+      }
+
+      function switchView(viewName) {
+        if (!VIEWS.includes(viewName)) viewName = 'home';
+
+        VIEWS.forEach((v) => {
+          const sec = $('view-' + v);
+          const tab = $('tab-' + v);
+          const isMatch = v === viewName;
+          if (sec) sec.classList.toggle('hidden', !isMatch);
+          if (tab) {
+            tab.classList.toggle('active', isMatch);
+            tab.setAttribute('aria-current', isMatch ? 'page' : 'false');
+          }
+        });
+
+        syncCompanionBoundary(viewName);
+        writeJSON(STORAGE.VIEW, viewName);
+
+        if (viewName === 'maze' && typeof drawMaze === 'function') {
+          drawMaze(performance.now());
+        }
+      }
+
+      document.querySelectorAll('.nav-tab').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const v = btn.dataset.view;
+          switchView(v);
+          if (v === 'ecosystem') {
+            daveSay('“Okay, while you’re here 👀 — explore Study Tracker, LeahPlan, and Leah Nourish with us!”');
+            plushieSay('“*soft plushie hug* Take your time—no guilt spirals, just gentle daily rhythms.”');
+          } else if (v === 'map') {
+            daveSay('“Tap any of the 8 stops on the map! I’ll explain Business tools and Mr Plushie will guide you through Personal apps.”');
+          } else if (v === 'maze') {
+            daveSay('“Burrow Dash! Scoop up all 5 sparkles to wake up the portal in the bottom-right corner.”');
+          } else if (v === 'blog') {
+            plushieSay('“*soft page rustle* Welcome to the Tiny Blog & Future Notes shelf.”');
+          }
+        });
+      });
+
+      document.querySelectorAll('[data-go-view]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const targetView = btn.dataset.goView;
+          const focusPlace = btn.dataset.focusPlace;
+          switchView(targetView);
+          if (targetView === 'map' && focusPlace && typeof openStopRoom === 'function') {
+            openStopRoom(focusPlace);
+          }
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+
+      $('brand-home-trigger')?.addEventListener('click', () => {
+        switchView('home');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+      $('brand-home-trigger')?.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          switchView('home');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      });
+
+      $('btn-hero-business')?.addEventListener('click', () => {
+        switchView('business');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      $('btn-hero-start-tour')?.addEventListener('click', () => {
+        tourIdx = 0;
+        switchView('ecosystem');
+        triggerDaveTailChase();
+        triggerCuddlesGalore();
+        daveSay('“Welcome to the animated tour! I’m Dave 🐕—let’s check out Study Tracker, LeahPlan, and Leah Nourish!”', true);
+        plushieSay('“And I’m Mr Plushie 🧸🎀! Free cuddles galore while you explore your study era and gentle daily rhythms.”', false);
+        $('btn-take-tour').textContent = '✨ Next Tour Stop (2/4)';
+        tourIdx = 1;
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      /* =====================================================================
+         2. DAVE 🐕 (TAIL-CHASING ZOOMIES) & MR PLUSHIE 🧸🎀 (CUDDLES GALORE)
+         ===================================================================== */
+      const tourStops = [
+        {
+          view: 'ecosystem',
+          dave: '“Stop 1/4: Personal Ecosystem! Explore Study Tracker, LeahPlan, and Leah Nourish for your study era and daily rhythms.”',
+          plushie: '“*cozy hug* Soft weekly planning, mindful eating, and study momentum with zero guilt spirals.”'
+        },
+        {
+          view: 'map',
+          dave: '“Stop 2/4: The 8-Stop Land of LeahOS! Tap any stop to open its room—I’ll describe Business tools and Mr Plushie describes Personal apps.”',
+          plushie: '“Every single app and tool has its own room with a live preview inside!”'
+        },
+        {
+          view: 'maze',
+          dave: '“Stop 3/4: Burrow Dash! Grab all 5 sparkles to open the portal in the bottom-right corner.”',
+          plushie: '“I’ll be cheering you on with my bow 🎀 every step of the way!”'
+        },
+        {
+          view: 'blog',
+          dave: '“Stop 4/4: Tiny Blog! Read Leah’s short notes here, or switch to Business Tools anytime from the top bar.”',
+          plushie: '“*cuddles galore* Thanks for touring with us! Come back whenever you’d like.”'
+        }
+      ];
+
+      let daveIdx = 0;
+      let plushieIdx = 0;
+      let tourIdx = 0;
+      let cuddleCount = Number(readJSON(STORAGE.CUDDLES, 0)) || 0;
+      let chaseTimer = null;
+
+      function updateCuddlePill() {
+        const pill = $('cuddle-counter-pill');
+        if (pill) pill.textContent = `🤗 ${cuddleCount} cuddle${cuddleCount === 1 ? '' : 's'}`;
+      }
+
+      function animateBubble(bubbleEl, text) {
+        if (!bubbleEl) return;
+        bubbleEl.textContent = text;
+        bubbleEl.classList.remove('bubble-pop');
+        void bubbleEl.offsetWidth;
+        bubbleEl.classList.add('bubble-pop');
+      }
+
+      function daveSay(text, audible = false) {
+        animateBubble($('dave-speech-bubble'), text);
+        if (audible) speakAloud(text, 'dave');
+      }
+
+      function plushieSay(text, audible = false) {
+        animateBubble($('plushie-speech-bubble'), text);
+        if (audible) speakAloud(text, 'plushie');
+      }
+
+      window.guideSpeak = (who, text) => {
+        if (who && who.toLowerCase().includes('plushie')) plushieSay(text, true);
+        else daveSay(text, true);
+      };
+
+      function triggerDaveTailChase() {
+        const arena = $('dave-arena');
+        const badge = $('dave-status-badge');
+        if (arena) {
+          arena.classList.remove('chasing-tail');
+          void arena.offsetWidth;
+          arena.classList.add('chasing-tail');
+          clearTimeout(chaseTimer);
+          chaseTimer = setTimeout(() => {
+            arena.classList.remove('chasing-tail');
+            if (badge) badge.textContent = 'READY FOR ZOOMIES';
+          }, 3400);
+        }
+        if (badge) badge.textContent = 'CHASING TAIL!';
+
+        const zoomieLines = [
+          '“NYOOOM! Chasing my tail right now! Almost got it—WHOA dizzy doggo! 🐕🌀”',
+          '“BORK BORK! Tail-chase mode! Count how fast I spin—okay, getting dizzy!”',
+          '“*spins in a circle* Look at me go! Alright, settling back down now!”'
+        ];
+        const line = zoomieLines[daveIdx % zoomieLines.length];
+        daveIdx++;
+        daveSay(line, true);
+      }
+
+      function spawnCuddleShower(originEl) {
+        const emojis = ['🤗', '💚', '🎀', '🫂', '✨', '🌿', '🧸'];
+        const rect = originEl
+          ? originEl.getBoundingClientRect()
+          : { left: window.innerWidth * 0.5, top: 140, width: 60, height: 60 };
+
+        for (let i = 0; i < 14; i++) {
+          const span = document.createElement('span');
+          span.className = 'floating-cuddle-particle';
+          span.textContent = emojis[i % emojis.length];
+          const spreadX = (Math.random() - 0.5) * 260;
+          const startX = Math.max(16, Math.min(window.innerWidth - 44, rect.left + rect.width / 2 + spreadX));
+          const startY = Math.max(40, rect.top + (Math.random() - 0.3) * 40);
+          span.style.left = startX + 'px';
+          span.style.top = startY + 'px';
+          span.style.animationDelay = (i * 0.05) + 's';
+          document.body.appendChild(span);
+          setTimeout(() => span.remove(), 2500);
+        }
+      }
+
+      function triggerCuddlesGalore() {
+        cuddleCount += 1;
+        writeJSON(STORAGE.CUDDLES, cuddleCount);
+        updateCuddlePill();
+
+        const arena = $('plushie-arena');
+        if (arena) {
+          arena.classList.remove('cuddle-burst');
+          void arena.offsetWidth;
+          arena.classList.add('cuddle-burst');
+        }
+
+        spawnCuddleShower(arena);
+
+        const cuddleSpeeches = [
+          '“*MEGA SQUISH* Cuddles galore! Sending warm mint-and-lavender hugs your way! 🧸🎀💚”',
+          '“*tight cozy squeeze* A soft hug for right now—zero rush, zero pressure.”',
+          '“Mr Plushie 🎀 here with extra cuddles! You’re doing great.”',
+          '“*softest plushie hug* Even Dave is giving a happy tail-wag from his spot! 🐕🧸”'
+        ];
+        const line = cuddleSpeeches[plushieIdx % cuddleSpeeches.length];
+        plushieIdx++;
+        plushieSay(line, true);
+      }
+
+      $('dave-arena')?.addEventListener('click', triggerDaveTailChase);
+      $('dave-arena')?.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          triggerDaveTailChase();
+        }
+      });
+      $('btn-chase-tail')?.addEventListener('click', triggerDaveTailChase);
+
+      $('plushie-arena')?.addEventListener('click', triggerCuddlesGalore);
+      $('plushie-arena')?.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          triggerCuddlesGalore();
+        }
+      });
+      $('btn-cuddles-galore')?.addEventListener('click', triggerCuddlesGalore);
+
+      $('btn-take-tour')?.addEventListener('click', () => {
+        const stop = tourStops[tourIdx % tourStops.length];
+        switchView(stop.view);
+        if (stop.view === 'ecosystem') {
+          triggerDaveTailChase();
+        }
+        daveSay(stop.dave, true);
+        plushieSay(stop.plushie, false);
+        tourIdx++;
+        $('btn-take-tour').textContent = `✨ Next Tour Stop (${(tourIdx % tourStops.length) + 1}/4)`;
+      });
+
+      $('btn-toggle-voice')?.addEventListener('click', () => {
+        voiceEnabled = !voiceEnabled;
+        const btn = $('btn-toggle-voice');
+        btn.setAttribute('aria-pressed', String(voiceEnabled));
+        btn.textContent = voiceEnabled ? '🔊 Voice & Chimes: On' : '🔇 Voice: Off (Tap for Sound)';
+        if (voiceEnabled) {
+          ensureAudioContext();
+          playChimeNotes([587.33, 880, 1174.66]);
+          daveSay('“Sound and chimes are ON! Click me anytime to watch me chase my tail.”', true);
+        } else if ('speechSynthesis' in window) {
+          window.speechSynthesis.cancel();
+        }
+      });
+
+      updateCuddlePill();
+
+      /* =====================================================================
+         3. PERSONAL BISCUIT JAR & BUSINESS INQUIRY FORMS
+         ===================================================================== */
+      let jarNotes = readJSON(STORAGE.JAR, []);
+      if (!Array.isArray(jarNotes)) jarNotes = [];
+
+      function copyTextToClipboard(text) {
+        const temp = document.createElement('textarea');
+        temp.value = text;
+        temp.style.position = 'fixed';
+        temp.style.opacity = '0';
+        document.body.appendChild(temp);
+        temp.select();
+        let ok = false;
+        try {
+          ok = document.execCommand('copy');
+        } catch (_) {}
+        document.body.removeChild(temp);
+        return ok;
+      }
+
+      function renderJarNotes() {
+        const box = $('jar-notes-container');
+        if (!box) return;
+        if (!jarNotes.length) {
+          box.innerHTML = '';
+          return;
+        }
+        box.innerHTML =
+          '<div style="font-size:0.82rem; font-weight:800; color:var(--plum-med); margin-top:0.4rem;">🍪 Recent notes tucked in your local Biscuit Jar:</div>' +
+          jarNotes.slice(0, 5).map((n) => `
+            <div class="jar-note">
+              <div style="display:flex; justify-content:space-between; gap:0.5rem; font-size:0.78rem; color:var(--plum-muted);">
+                <strong>${escapeHTML(n.name)} · ${escapeHTML(n.topic)}</strong>
+                <span>${escapeHTML(n.date)}</span>
+              </div>
+              <p style="margin-top:0.3rem; font-size:0.88rem;">${escapeHTML(n.message)}</p>
+            </div>
+          `).join('');
+      }
+
+      $('contact-jar-form')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = $('jar-name').value.trim();
+        const topic = $('jar-topic').value;
+        const message = $('jar-message').value.trim();
+        if (!name || !message) return;
+
+        jarNotes.unshift({
+          name,
+          topic,
+          message,
+          date: new Date().toLocaleDateString([], { month: 'short', day: 'numeric' })
+        });
+        jarNotes = jarNotes.slice(0, 25);
+        writeJSON(STORAGE.JAR, jarNotes);
+
+        $('jar-message').value = '';
+        const status = $('jar-status');
+        status.textContent = `🍪 Tucked into Dave’s Biscuit Jar! Saved locally in this browser for ${name}.`;
+        status.classList.remove('hidden');
+        renderJarNotes();
+        guideSpeak('Dave 🐕', `“Got a note from ${name}! Keeping it safe right here.”`);
+      });
+
+      $('btn-copy-email-personal')?.addEventListener('click', () => {
+        const email = $('leah-email-personal').textContent.trim();
+        copyTextToClipboard(email);
+        $('btn-copy-email-personal').textContent = '✓ Copied';
+        setTimeout(() => { $('btn-copy-email-personal').textContent = '📋 Copy'; }, 1800);
+      });
+
+      $('btn-copy-formatted-note')?.addEventListener('click', () => {
+        const name = $('jar-name').value.trim() || 'A visitor';
+        const topic = $('jar-topic').value;
+        const message = $('jar-message').value.trim() || '(Write your note above first!)';
+        const formatted = `Hi Leah,\n\nTopic: ${topic}\nFrom: ${name}\n\n${message}`;
+        copyTextToClipboard(formatted);
+        const status = $('jar-status');
+        status.textContent = '📋 Formatted note copied to clipboard! Ready to paste into your email app.';
+        status.classList.remove('hidden');
+      });
+
+      document.querySelectorAll('[data-biz-inquire]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const topic = btn.dataset.bizInquire;
+          const select = $('biz-topic');
+          if (select) select.value = topic;
+          $('business-inquiry-card')?.scrollIntoView({ behavior: 'smooth' });
+          $('biz-name')?.focus();
+        });
+      });
+
+      $('btn-copy-email-biz')?.addEventListener('click', () => {
+        const email = $('leah-email-biz').textContent.trim();
+        copyTextToClipboard(email);
+        $('btn-copy-email-biz').textContent = '✓ Copied';
+        setTimeout(() => { $('btn-copy-email-biz').textContent = '📋 Copy'; }, 1800);
+      });
+
+      $('biz-inquiry-form')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = $('biz-name').value.trim() || 'Business Inquiry';
+        const topic = $('biz-topic').value;
+        const message = $('biz-message').value.trim();
+        const formatted = `Hi Leah,\n\nBusiness Inquiry: ${topic}\nFrom: ${name}\n\n${message}`;
+        copyTextToClipboard(formatted);
+        const status = $('biz-status');
+        status.textContent = '📋 Business inquiry copied to clipboard! Ready to paste into your email to hello@leahos.example.';
+        status.classList.remove('hidden');
+      });
+
+      $('btn-biz-save-draft')?.addEventListener('click', () => {
+        const name = $('biz-name').value.trim() || 'Business Draft';
+        const topic = $('biz-topic').value;
+        const message = $('biz-message').value.trim();
+        if (!message) return;
+        jarNotes.unshift({
+          name,
+          topic,
+          message,
+          date: new Date().toLocaleDateString([], { month: 'short', day: 'numeric' })
+        });
+        jarNotes = jarNotes.slice(0, 25);
+        writeJSON(STORAGE.JAR, jarNotes);
+        renderJarNotes();
+        const status = $('biz-status');
+        status.textContent = '💾 Draft saved locally in your browser.';
+        status.classList.remove('hidden');
+      });
+
+      renderJarNotes();
+
+      /* =====================================================================
+         4. INTERACTIVE EXPLORATION MAP ("THE LAND OF LEAHOS") — 8 STOPS & ROOMS
+         - Mr Plushie 🧸 describes Personal apps
+         - Dave 🐕 describes Business tools
+         ===================================================================== */
+      const STOP_ORDER = ['burrow', 'study', 'plan', 'nourish', 'boosters', 'businessos', 'signboard', 'moon'];
+
+      const LANDMARKS = {
+        burrow: {
+          title: '🏡 Cozy Burrow — Home Base & Hub',
+          eyebrow: '🧸 Personal & Ecosystem Hub',
+          roomType: 'personal',
+          host: 'plushie',
+          hostAvatar: '🧸🎀',
+          hostName: 'Mr Plushie 🧸🎀 · Personal & Ecosystem Host',
+          x: 110,
+          y: 125,
+          speech: '“*velvety welcome hug* Welcome inside the Cozy Burrow! From here you can step into every Personal app room with me or check out the Business tools with Dave 🐕.”',
+          desc: 'Leah’s central home base—bringing tools for your study era, soft planning, and mindful eating together alongside structured business systems.',
+          widgetTitle: '✨ Cozy Burrow Room Check-In:',
+          widgetOptions: [
+            { label: '🌿 Exploring Personal Apps', response: 'Mr Plushie: “Lovely! Try Study Tracker, LeahPlan, or Leah Nourish next.”' },
+            { label: '💼 Checking Business Tools', response: 'Mr Plushie: “Dave 🐕 is ready over at Role Boosters, BusinessOS, and SignBoard!”' },
+            { label: '🤗 Just Visiting & Cuddling', response: 'Mr Plushie: “*extra squishy hug* Zero pressure—enjoy wandering the map!”' }
+          ],
+          actionLabel: '✨ Open Personal Ecosystem',
+          actionFn: () => switchView('ecosystem')
+        },
+        study: {
+          title: '⏱️ Study Tracker — Study & Focus Room',
+          eyebrow: '🧸 Personal App · Study & Focus',
+          roomType: 'personal',
+          host: 'plushie',
+          hostAvatar: '🧸🎀',
+          hostName: 'Mr Plushie 🧸🎀 · Personal App Guide',
+          x: 225,
+          y: 300,
+          speech: '“See where your hours actually went. No guilt spiral, and build steady momentum without burning out!”',
+          desc: 'Study Tracker helps you gently observe your study hours, spot patterns with kindness, and build sustainable focus momentum without all-or-nothing guilt.',
+          widgetTitle: '⏱️ Pick a gentle focus rhythm to preview:',
+          widgetOptions: [
+            { label: '🌱 25m Soft Sprint', response: 'Logged a 25-minute gentle block—steady momentum, zero burnout!' },
+            { label: '☕ 10m Tea & Stretch', response: 'Rest counts too! Mr Plushie approves your restorative break.' },
+            { label: '📊 View Weekly Hours', response: 'Honest, guilt-free clarity on where your study hours actually went.' }
+          ],
+          actionLabel: 'Go Track it →',
+          actionFn: () => switchView('ecosystem')
+        },
+        plan: {
+          title: '🗓️ LeahPlan — Soft Planning Room',
+          eyebrow: '🧸 Personal App · Planning',
+          roomType: 'personal',
+          host: 'plushie',
+          hostAvatar: '🧸🎀',
+          hostName: 'Mr Plushie 🧸🎀 · Personal App Guide',
+          x: 335,
+          y: 110,
+          speech: '“Your to-do list is not your whole personality. Plan the week softly, change your mind freely!”',
+          desc: 'LeahPlan gives you a flexible, low-pressure space to shape your week around real energy levels—so shifting plans feels natural instead of like failure.',
+          widgetTitle: '🗓️ Try a soft weekly adjustment:',
+          widgetOptions: [
+            { label: '🌤️ Light Energy Day', response: 'Moved non-urgent tasks to Thursday—your week adapts to your energy!' },
+            { label: '🎯 1 Gentle Anchor', response: 'Picked one main intention for today. Everything else is a bonus.' },
+            { label: '🔄 Reshuffle Freely', response: 'Plans updated with zero guilt—your to-do list works for you.' }
+          ],
+          actionLabel: 'Plan it chill →',
+          actionFn: () => switchView('ecosystem')
+        },
+        nourish: {
+          title: '🍵 Leah Nourish — Mindful Eating Room',
+          eyebrow: '🧸 Personal App · Mindful Eating',
+          roomType: 'personal',
+          host: 'plushie',
+          hostAvatar: '🧸🎀',
+          hostName: 'Mr Plushie 🧸🎀 · Personal App Guide',
+          x: 445,
+          y: 290,
+          speech: '“Gentle, mindful eating support without rigid food rules or all-or-nothing guilt!”',
+          desc: 'Leah Nourish offers calm, compassionate check-ins around meals, hunger cues, and hydration—free from strict tracking rules or shame.',
+          widgetTitle: '🍵 Choose a mindful nourishment check-in:',
+          widgetOptions: [
+            { label: '💧 Sip of Water', response: 'Hydration check complete! Gentle care for your body right now.' },
+            { label: '🍲 Warm Meal Check', response: 'Noticed hunger cues early and enjoyed a satisfying, rule-free meal.' },
+            { label: '🧺 Easy Snack Idea', response: 'Low-prep nourishment ready when executive bandwidth is low.' }
+          ],
+          actionLabel: 'Explore Leah Nourish →',
+          actionFn: () => switchView('ecosystem')
+        },
+        boosters: {
+          title: '⚡ Role Boosters — Workflows Room',
+          eyebrow: '🐕 Business Tool · Workflows',
+          roomType: 'business',
+          host: 'dave',
+          hostAvatar: '🐕',
+          hostName: 'Dave 🐕 · Business Tools Guide',
+          x: 565,
+          y: 115,
+          speech: '“Doing the same boring task for the 400th time? Hand it off and get your day back!”',
+          desc: 'Role Boosters streamlines repetitive operational steps and routine handoffs so your team spends energy on meaningful work instead of copy-paste busywork.',
+          widgetTitle: '⚡ Preview a repetitive task handoff:',
+          widgetOptions: [
+            { label: '📥 Client Intake Routing', response: 'Dave: “Auto-sorted and assigned! Hours saved every single week.”' },
+            { label: '🔁 Weekly Status Digest', response: 'Dave: “Compiled automatically—no manual chasing required!”' },
+            { label: '📋 Standard Handoff SOP', response: 'Dave: “Clear checklist triggered on time, every time.”' }
+          ],
+          actionLabel: 'Delegate the boring →',
+          actionFn: () => {
+            switchView('business');
+            const sel = $('biz-topic');
+            if (sel) sel.value = 'Role Boosters — Workflows';
+          }
+        },
+        businessos: {
+          title: '🗂️ BusinessOS — Growing Teams Room',
+          eyebrow: '🐕 Business Tool · For Growing Teams',
+          roomType: 'business',
+          host: 'dave',
+          hostAvatar: '🐕',
+          hostName: 'Dave 🐕 · Business Tools Guide',
+          x: 675,
+          y: 325,
+          speech: '“One structured home for projects, clients, and accountability—replacing scattered notes, chat threads, and ‘I’ll remember it.’”',
+          desc: 'BusinessOS brings client records, active deliverables, and clear ownership into one organized workspace designed for growing teams.',
+          widgetTitle: '🗂️ Inspect BusinessOS workspace views:',
+          widgetOptions: [
+            { label: '👥 Client Hub', response: 'Dave: “Every client brief, milestone, and contact in one clean record.”' },
+            { label: '✅ Clear Ownership', response: 'Dave: “Everyone sees who owns what next—no lost chat threads.”' },
+            { label: '📈 Delivery Timeline', response: 'Dave: “Calm visibility across active projects without micromanaging.”' }
+          ],
+          actionLabel: 'Explore BusinessOS →',
+          actionFn: () => {
+            switchView('business');
+            const sel = $('biz-topic');
+            if (sel) sel.value = 'BusinessOS — For Growing Teams';
+          }
+        },
+        signboard: {
+          title: '🚪 SignBoard — Visibility Room',
+          eyebrow: '🐕 Business Tool · Visibility',
+          roomType: 'business',
+          host: 'dave',
+          hostAvatar: '🐕',
+          hostName: 'Dave 🐕 · Business Tools Guide',
+          x: 785,
+          y: 215,
+          speech: '“A proper front door for your business, so the people looking for you can actually find you!”',
+          desc: 'SignBoard gives your business a clear, welcoming web presence that communicates what you offer and turns visitors into confident inquiries.',
+          widgetTitle: '🚪 Test your business front door elements:',
+          widgetOptions: [
+            { label: '✨ Clear Offer Headline', response: 'Dave: “Visitors know what you do and how you help within 5 seconds!”' },
+            { label: '🔍 Search & Local Clarity', response: 'Dave: “Structured pages so the right clients actually find you.”' },
+            { label: '📩 Friction-Free Inquiry', response: 'Dave: “Direct, trustworthy path from first visit to booked conversation.”' }
+          ],
+          actionLabel: 'Get found with SignBoard →',
+          actionFn: () => {
+            switchView('business');
+            const sel = $('biz-topic');
+            if (sel) sel.value = 'SignBoard — Visibility';
+          }
+        },
+        moon: {
+          title: '🌙 Moonlight Nook — Tiny Blog & Notes Room',
+          eyebrow: '🧸 Quiet Reflections & Notes',
+          roomType: 'personal',
+          host: 'plushie',
+          hostAvatar: '🧸🎀',
+          hostName: 'Mr Plushie 🧸🎀 · Tiny Blog Keeper',
+          x: 775,
+          y: 80,
+          speech: '“*soft lantern glow* Moonlight Nook holds Leah’s bite-sized reflections on calm rhythms and building thoughtful tools.”',
+          desc: 'A cozy reading corner for short notes, build logs, and quiet reflections on sustainable pacing.',
+          widgetTitle: '🌙 Browse Tiny Blog topics:',
+          widgetOptions: [
+            { label: '💜 Personal Suite Notes', response: 'Mr Plushie: “Reflections on gentle pacing and low-friction routines.”' },
+            { label: '🌿 LeahOS Build Logs', response: 'Mr Plushie: “Behind-the-scenes notes on keeping tools calm and human.”' }
+          ],
+          actionLabel: '📝 Open Tiny Blog',
+          actionFn: () => switchView('blog')
+        }
+      };
+
+      let mapState = readJSON(STORAGE.MAP, {
+        current: 'burrow',
+        tokens: 0,
+        visited: [],
+        hydrated: false
+      });
+      if (!Array.isArray(mapState.visited)) mapState.visited = [];
+      // Filter out any legacy keys not in the 8 stops
+      mapState.visited = mapState.visited.filter((k) => STOP_ORDER.includes(k));
+
+      function saveMapState() {
+        writeJSON(STORAGE.MAP, mapState);
+      }
+
+      function addChronicle(text) {
+        const ul = $('map-chronicle');
+        if (!ul) return;
+        const li = document.createElement('li');
+        li.textContent = text;
+        ul.prepend(li);
+      }
+
+      function renderMapHUD() {
+        $('map-tokens').textContent = String(mapState.tokens);
+        $('map-visited').textContent = String(mapState.visited.length);
+        $('map-water').textContent = mapState.hydrated ? 'sip completed ✓' : 'awaiting sip';
+
+        STOP_ORDER.forEach((key) => {
+          const node = $('node-' + key);
+          if (node) {
+            node.classList.toggle('visited-node', mapState.visited.includes(key));
+            node.classList.toggle('active-node', mapState.current === key);
+          }
+        });
+      }
+
+      function openStopRoom(placeKey) {
+        const place = LANDMARKS[placeKey];
+        if (!place) return;
+
+        mapState.current = placeKey;
+        const travelers = $('map-travelers');
+        if (travelers) {
+          travelers.setAttribute('transform', `translate(${place.x}, ${place.y})`);
+        }
+
+        let isNew = false;
+        if (!mapState.visited.includes(placeKey)) {
+          mapState.visited.push(placeKey);
+          mapState.tokens += 1;
+          isNew = true;
+        }
+        saveMapState();
+        renderMapHUD();
+
+        const roomPanel = $('stop-room-panel');
+        if (roomPanel) {
+          roomPanel.classList.remove('hidden');
+          roomPanel.classList.toggle('business-room', place.roomType === 'business');
+        }
+
+        const eyebrow = $('room-eyebrow');
+        eyebrow.textContent = place.eyebrow;
+        eyebrow.classList.toggle('eyebrow-plum', place.roomType !== 'business');
+
+        $('room-title').textContent = place.title;
+        $('room-host-avatar').textContent = place.hostAvatar;
+        $('room-host-name').textContent = place.hostName;
+        $('room-host-speech').textContent = place.speech;
+        $('room-detail-desc').textContent = place.desc;
+
+        const stopIndex = STOP_ORDER.indexOf(placeKey) + 1;
+        $('room-stop-counter').textContent = `Stop ${stopIndex} of ${STOP_ORDER.length}`;
+
+        // Render interactive room preview chips
+        $('room-widget-title').textContent = place.widgetTitle;
+        const controls = $('room-widget-controls');
+        const feedback = $('room-widget-feedback');
+        feedback.textContent = place.widgetOptions[0]?.response || '';
+        controls.innerHTML = place.widgetOptions.map((opt, idx) => `
+          <button type="button" class="room-chip ${idx === 0 ? 'selected' : ''}" data-room-opt="${idx}">
+            ${escapeHTML(opt.label)}
+          </button>
+        `).join('');
+
+        controls.querySelectorAll('[data-room-opt]').forEach((chip) => {
+          chip.addEventListener('click', () => {
+            controls.querySelectorAll('.room-chip').forEach((c) => c.classList.remove('selected'));
+            chip.classList.add('selected');
+            const opt = place.widgetOptions[Number(chip.dataset.roomOpt)];
+            if (opt) feedback.textContent = opt.response;
+            playChimeNotes([587.33, 783.99]);
+          });
+        });
+
+        const actionBtn = $('btn-room-launch');
+        actionBtn.textContent = place.actionLabel;
+        actionBtn.className = place.roomType === 'business' ? 'btn-emerald' : 'btn-plum';
+        actionBtn.onclick = place.actionFn;
+
+        // Sync top companion guide bar so Mr Plushie describes Personal apps and Dave describes Business tools
+        if (place.host === 'dave') {
+          daveSay(place.speech, true);
+        } else {
+          plushieSay(place.speech, true);
+        }
+
+        addChronicle(
+          isNew
+            ? `Entered ${place.title.split('—')[0].trim()} room (+1 ✨ Wonder Token)!`
+            : `Stepped into ${place.title.split('—')[0].trim()} room.`
+        );
+      }
+
+      window.openStopRoom = openStopRoom;
+
+      document.querySelectorAll('.map-landmark').forEach((node) => {
+        node.addEventListener('click', () => {
+          openStopRoom(node.dataset.place);
+          $('stop-room-panel')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+        node.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openStopRoom(node.dataset.place);
+            $('stop-room-panel')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }
+        });
+      });
+
+      document.querySelectorAll('[data-open-stop]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          openStopRoom(btn.dataset.openStop);
+          $('stop-room-panel')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+      });
+
+      $('btn-room-close')?.addEventListener('click', () => {
+        $('stop-room-panel')?.classList.add('hidden');
+      });
+
+      $('btn-room-prev')?.addEventListener('click', () => {
+        const idx = STOP_ORDER.indexOf(mapState.current);
+        const prevIdx = (idx - 1 + STOP_ORDER.length) % STOP_ORDER.length;
+        openStopRoom(STOP_ORDER[prevIdx]);
+      });
+
+      $('btn-room-next')?.addEventListener('click', () => {
+        const idx = STOP_ORDER.indexOf(mapState.current);
+        const nextIdx = (idx + 1) % STOP_ORDER.length;
+        openStopRoom(STOP_ORDER[nextIdx]);
+      });
+
+      $('btn-map-cuddle')?.addEventListener('click', () => {
+        const place = LANDMARKS[mapState.current] || LANDMARKS.burrow;
+        triggerCuddlesGalore();
+        $('room-host-speech').textContent =
+          '“Mr Plushie leans in with a cozy hug while Dave wags his tail beside you. Cuddle deployed! 🧸🎀🐕”';
+        addChronicle(`Deployed a cuddle in ${place.title.split('—')[0].trim()}.`);
+      });
+
+      const trinkets = [
+        '🍪 An oat biscuit that never runs out of crumbs.',
+        '🪻 A smooth lavender pebble that feels calm to hold.',
+        '✨ A pocket star for taking things one step at a time.',
+        '🌿 A fresh mint leaf from the garden path.',
+        '🎀 A soft ribbon from Mr Plushie’s collection.'
+      ];
+
+      $('btn-map-trinket')?.addEventListener('click', () => {
+        const item = trinkets[Math.floor(Math.random() * trinkets.length)];
+        mapState.tokens += 1;
+        saveMapState();
+        renderMapHUD();
+        $('room-host-speech').textContent = `🎁 Trinket found! ${item} (+1 ✨ Wonder Token)`;
+        addChronicle(`Found a trinket: ${item}`);
+      });
+
+      $('btn-quest-sip')?.addEventListener('click', () => {
+        if (!mapState.hydrated) {
+          mapState.tokens += 1;
+        }
+        mapState.hydrated = true;
+        saveMapState();
+        renderMapHUD();
+        daveSay('“💧 Hydration logged! Burrow Council officially approves your water break.”', true);
+        addChronicle('Completed hydration sip quest (+1 ✨).');
+      });
+
+      $('btn-quest-next-spot')?.addEventListener('click', () => {
+        const unvisited = STOP_ORDER.find((k) => !mapState.visited.includes(k));
+        const target = unvisited || STOP_ORDER[(STOP_ORDER.indexOf(mapState.current) + 1) % STOP_ORDER.length];
+        openStopRoom(target);
+        $('stop-room-panel')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      });
+
+      renderMapHUD();
+      if (mapState.current && LANDMARKS[mapState.current]) {
+        const initPlace = LANDMARKS[mapState.current];
+        $('map-travelers')?.setAttribute('transform', `translate(${initPlace.x}, ${initPlace.y})`);
+      }
+
+      /* =====================================================================
+         5. CHEEKY MAZE GAME ("BURROW DASH") — 3.5s CHIME & SPARKLE ANIMATION
+         ===================================================================== */
+      const canvas = $('burrowCanvas');
+      const ctx = canvas ? canvas.getContext('2d') : null;
+      const COLS = 13;
+      const ROWS = 9;
+      const TILE = 36;
+      const SPARKLE_ANIM_MS = 3500;
+
+      const MAZE_LEVELS = [
+        {
+          name: '🌿 Level 1 · Meadow Path',
+          bg: '#f7f1ff',
+          wall: '#654d86',
+          grid: [
+            '#############',
+            '#...........#',
+            '#.###.###.#.#',
+            '#...#.....#.#',
+            '###.#.###.#.#',
+            '#...#...#...#',
+            '#.#####.###.#',
+            '#...........#',
+            '#############'
+          ],
+          treats: [[3, 1], [5, 3], [9, 1], [7, 5], [9, 7]],
+          winMsg: 'Meadow Path cleared! Off to the Mushroom Maze! 🍄'
+        },
+        {
+          name: '🍄 Level 2 · Mushroom Maze',
+          bg: '#eef9f1',
+          wall: '#28724d',
+          grid: [
+            '#############',
+            '#...#.......#',
+            '#.#.#.#####.#',
+            '#.#...#.....#',
+            '#.#####.###.#',
+            '#.....#...#.#',
+            '###.#.#.#.#.#',
+            '#...#.....#.#',
+            '#############'
+          ],
+          treats: [[3, 1], [7, 3], [11, 3], [5, 5], [9, 7]],
+          winMsg: 'Mushroom Maze cleared! Welcome to the Moonlit Burrow! 🌙'
+        },
+        {
+          name: '🌙 Level 3 · Moonlit Burrow',
+          bg: '#f1eaff',
+          wall: '#3c214e',
+          grid: [
+            '#############',
+            '#...........#',
+            '#.#####.###.#',
+            '#.....#.....#',
+            '###.#.#.###.#',
+            '#...#...#...#',
+            '#.#####.#.###',
+            '#...........#',
+            '#############'
+          ],
+          treats: [[5, 1], [11, 1], [1, 5], [7, 5], [9, 7]],
+          winMsg: '🏆 BURROW HERO! All 3 mazes conquered! Dave is doing happy zoomies! 🐕🧸💚'
+        }
+      ];
+
+      const TREAT_ICONS = ['✨', '⭐', '💎', '🌼', '💧'];
+      const PORTAL = { x: 11, y: 7 };
+
+      let mazeLevel = 0;
+      let mazePlayer = { x: 1, y: 1 };
+      let mazeCollected = [];
+      let mazeWon = false;
+      let sparkleAnim = null;
+      let mazeRafId = null;
+
+      function sayMaze(msg) {
+        const el = $('maze-speech');
+        if (el) el.textContent = msg;
+      }
+
+      function updateMazeHUD() {
+        const lvl = MAZE_LEVELS[mazeLevel];
+        const total = lvl.treats.length;
+        const unlocked = mazeCollected.length === total;
+
+        $('maze-level-label').textContent = lvl.name;
+        $('maze-sparkle-label').textContent =
+          `✨ ${mazeCollected.length} / ${total} sparkles · ` +
+          (unlocked ? '🌀 Portal OPEN — reach bottom-right!' : '🔒 Portal sleeping');
+      }
+
+      function isMazeWall(x, y) {
+        const grid = MAZE_LEVELS[mazeLevel].grid;
+        return x < 0 || y < 0 || x >= COLS || y >= ROWS || grid[y][x] === '#';
+      }
+
+      function tickSparkleAnim(now) {
+        drawMaze(now);
+        if (sparkleAnim && (now - sparkleAnim.startedAt) < SPARKLE_ANIM_MS) {
+          mazeRafId = requestAnimationFrame(tickSparkleAnim);
+        } else {
+          sparkleAnim = null;
+          mazeRafId = null;
+          drawMaze(now);
+        }
+      }
+
+      function triggerSparkleChimeAnim(x, y, icon) {
+        sparkleAnim = { x, y, icon, startedAt: performance.now() };
+        playChimeNotes([659.25, 987.77, 1318.51]);
+        if (!mazeRafId) {
+          mazeRafId = requestAnimationFrame(tickSparkleAnim);
+        }
+      }
+
+      function resetMazeLevel() {
+        mazePlayer = { x: 1, y: 1 };
+        mazeCollected = [];
+        mazeWon = false;
+        sparkleAnim = null;
+        if (mazeRafId) {
+          cancelAnimationFrame(mazeRafId);
+          mazeRafId = null;
+        }
+        updateMazeHUD();
+        drawMaze(performance.now());
+        sayMaze('“Dave and Mr Plushie are ready! Scoop up all 5 sparkles to wake up the portal in the bottom-right corner. 🐕🧸✨”');
+      }
+
+      function moveMazePlayer(dx, dy) {
+        if (mazeWon) return;
+        const nx = mazePlayer.x + dx;
+        const ny = mazePlayer.y + dy;
+
+        if (isMazeWall(nx, ny)) {
+          const bonks = [
+            '“BONK! Wall says: not that way, Dave. Mr Plushie is giggling. 🐕🧸”',
+            '“Boop! Solid plum hedge. Let’s try another path!”',
+            '“Dave tried to sniff through the wall. 10/10 enthusiasm, 0/10 passage.”'
+          ];
+          sayMaze(bonks[Math.floor(Math.random() * bonks.length)]);
+          return;
+        }
+
+        mazePlayer = { x: nx, y: ny };
+        const lvl = MAZE_LEVELS[mazeLevel];
+
+        const foundIdx = lvl.treats.findIndex(
+          ([tx, ty], i) => tx === nx && ty === ny && !mazeCollected.includes(i)
+        );
+        if (foundIdx >= 0) {
+          mazeCollected.push(foundIdx);
+          triggerSparkleChimeAnim(nx, ny, TREAT_ICONS[foundIdx]);
+          const remaining = lvl.treats.length - mazeCollected.length;
+          if (remaining === 0) {
+            sayMaze('“🎐 ALL 5 SPARKLES COLLECTED! The portal (🌀) in the bottom-right corner is wide awake!”');
+          } else {
+            const cheers = [
+              `“🎐✨ Sparkle collected! ${remaining} more to go!”`,
+              `“🎐💫 Shiny treat! Dave’s tail is doing happy spins. ${remaining} left!”`,
+              `“🎐🌟 Mr Plushie approves! Only ${remaining} sparkle(s) left!”`
+            ];
+            sayMaze(cheers[mazeCollected.length % cheers.length]);
+          }
+        }
+
+        if (nx === PORTAL.x && ny === PORTAL.y) {
+          if (mazeCollected.length === lvl.treats.length) {
+            if (mazeLevel < MAZE_LEVELS.length - 1) {
+              const clearedText = lvl.winMsg;
+              mazeLevel += 1;
+              resetMazeLevel();
+              playChimeNotes([523.25, 659.25, 783.99, 1046.5]);
+              sayMaze(`“${clearedText}”`);
+              return;
+            } else {
+              mazeWon = true;
+              updateMazeHUD();
+              drawMaze(performance.now());
+              playChimeNotes([523.25, 659.25, 783.99, 1046.5, 1318.51]);
+              sayMaze(`“${lvl.winMsg}”`);
+              return;
+            }
+          } else {
+            const need = lvl.treats.length - mazeCollected.length;
+            sayMaze(`“The portal is still snoozing! Gather ${need} more sparkle(s) first. ✨”`);
+          }
+        }
+
+        updateMazeHUD();
+        drawMaze(performance.now());
+      }
+
+      function drawMaze(now = performance.now()) {
+        if (!ctx || !canvas) return;
+        const lvl = MAZE_LEVELS[mazeLevel];
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        ctx.fillStyle = lvl.bg;
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        for (let y = 0; y < ROWS; y++) {
+          for (let x = 0; x < COLS; x++) {
+            if (lvl.grid[y][x] === '#') {
+              ctx.fillStyle = lvl.wall;
+              ctx.fillRect(x * TILE, y * TILE, TILE, TILE);
+              ctx.fillStyle = 'rgba(255,255,255,0.12)';
+              ctx.fillRect(x * TILE + 4, y * TILE + 4, TILE - 8, TILE - 8);
+            } else {
+              ctx.fillStyle = (x + y) % 2 === 0 ? 'rgba(255,255,255,0.55)' : 'rgba(238,229,255,0.35)';
+              ctx.fillRect(x * TILE, y * TILE, TILE, TILE);
+            }
+          }
+        }
+
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        lvl.treats.forEach(([tx, ty], i) => {
+          if (!mazeCollected.includes(i)) {
+            ctx.font = '22px system-ui, sans-serif';
+            ctx.fillText(TREAT_ICONS[i], tx * TILE + TILE / 2, ty * TILE + TILE / 2);
+          }
+        });
+
+        const portalOpen = mazeCollected.length === lvl.treats.length;
+        ctx.beginPath();
+        ctx.arc(PORTAL.x * TILE + TILE / 2, PORTAL.y * TILE + TILE / 2, 14, 0, Math.PI * 2);
+        ctx.fillStyle = portalOpen ? 'rgba(40, 114, 77, 0.22)' : 'rgba(101, 77, 134, 0.14)';
+        ctx.fill();
+        ctx.font = '24px system-ui, sans-serif';
+        ctx.fillText(portalOpen ? '🌀' : '🔒', PORTAL.x * TILE + TILE / 2, PORTAL.y * TILE + TILE / 2);
+
+        ctx.beginPath();
+        ctx.arc(mazePlayer.x * TILE + TILE / 2, mazePlayer.y * TILE + TILE / 2, 15, 0, Math.PI * 2);
+        ctx.fillStyle = '#ffffff';
+        ctx.fill();
+        ctx.lineWidth = 2.5;
+        ctx.strokeStyle = '#3c214e';
+        ctx.stroke();
+
+        ctx.font = '22px system-ui, sans-serif';
+        ctx.fillText('🐕', mazePlayer.x * TILE + TILE / 2 - 2, mazePlayer.y * TILE + TILE / 2);
+        ctx.font = '14px system-ui, sans-serif';
+        ctx.fillText('🧸', mazePlayer.x * TILE + TILE - 5, mazePlayer.y * TILE + TILE - 5);
+
+        if (sparkleAnim) {
+          const elapsed = now - sparkleAnim.startedAt;
+          const p = Math.min(1, Math.max(0, elapsed / SPARKLE_ANIM_MS));
+          const alpha = Math.max(0, 1 - p);
+          const cx = sparkleAnim.x * TILE + TILE / 2;
+          const cy = sparkleAnim.y * TILE + TILE / 2;
+          const lift = p * 34;
+
+          ctx.save();
+          ctx.globalAlpha = alpha;
+
+          ctx.beginPath();
+          ctx.arc(cx, cy, 12 + p * 32, 0, Math.PI * 2);
+          ctx.lineWidth = 3;
+          ctx.strokeStyle = '#28724d';
+          ctx.stroke();
+
+          ctx.save();
+          ctx.translate(cx, cy - lift - 10);
+          ctx.rotate(Math.sin(elapsed * 0.015) * 0.25);
+          ctx.font = '26px system-ui, sans-serif';
+          ctx.fillText('🎐', 0, 0);
+          ctx.restore();
+
+          ctx.font = '20px system-ui, sans-serif';
+          ctx.fillText(sparkleAnim.icon, cx - 18 - p * 10, cy - lift + 6);
+          ctx.fillText('✨', cx + 18 + p * 10, cy - lift + 4);
+          ctx.restore();
+        }
+
+        if (mazeWon) {
+          ctx.fillStyle = 'rgba(246, 240, 255, 0.9)';
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          ctx.font = 'bold 26px Georgia, serif';
+          ctx.fillStyle = '#3c214e';
+          ctx.fillText('BURROW HERO!', canvas.width / 2, canvas.height / 2 - 14);
+          ctx.font = '24px system-ui, sans-serif';
+          ctx.fillText('🐕✨🧸✨🏆', canvas.width / 2, canvas.height / 2 + 24);
+        }
+      }
+
+      document.querySelectorAll('[data-maze-move]').forEach((btn) => {
+        const [dx, dy] = btn.dataset.mazeMove.split(',').map(Number);
+        btn.addEventListener('click', () => moveMazePlayer(dx, dy));
+      });
+
+      document.addEventListener('keydown', (e) => {
+        const mazeView = $('view-maze');
+        if (!mazeView || mazeView.classList.contains('hidden')) return;
+        const k = e.key.toLowerCase();
+        const keyMap = {
+          arrowup: [0, -1],
+          w: [0, -1],
+          arrowdown: [0, 1],
+          s: [0, 1],
+          arrowleft: [-1, 0],
+          a: [-1, 0],
+          arrowright: [1, 0],
+          d: [1, 0]
+        };
+        if (keyMap[k]) {
+          e.preventDefault();
+          moveMazePlayer(...keyMap[k]);
+        }
+      });
+
+      $('btn-maze-restart')?.addEventListener('click', resetMazeLevel);
+      $('btn-maze-new')?.addEventListener('click', () => {
+        mazeLevel = 0;
+        resetMazeLevel();
+        sayMaze('“Fresh adventure from Level 1! Dave and Mr Plushie are ready to roll. 🐕🧸”');
+      });
+
+      resetMazeLevel();
+
+      /* =====================================================================
+         6. TINY BLOG & FUTURE NOTES COMPOSER (ADMIN UNLOCK IN FOOTER)
+         ===================================================================== */
+      const DEFAULT_POSTS = [
+        {
+          id: 'post-calm-pace',
+          title: 'Why gentle pacing beats all-or-nothing sprints',
+          tag: 'Personal Suite',
+          status: 'Published',
+          date: 'Note 01',
+          excerpt: 'Progress sticks better when you don’t have to recover from burnout every other week.',
+          body: 'Whether you’re using Study Tracker to see where your hours went without a guilt spiral, LeahPlan to plan the week softly, or Leah Nourish for gentle mindful eating support, small steady steps go much further than rigid rules.'
+        },
+        {
+          id: 'post-leahos-roof',
+          title: 'Personal rhythms and business clarity under one roof',
+          tag: 'LeahOS',
+          status: 'Published',
+          date: 'Note 02',
+          excerpt: 'Bringing study & daily rhythm tools together with structured business workflows.',
+          body: 'LeahOS connects personal ecosystem tools (Study Tracker, LeahPlan, Leah Nourish) with a clean, focused Business Suite (Role Boosters, BusinessOS, and SignBoard) so both sides of your life have the right atmosphere.'
+        },
+        {
+          id: 'post-future-idea',
+          title: 'Future idea: A quiet checklist for busy weeks',
+          tag: 'Business Suite',
+          status: 'Future Note',
+          date: 'Future Note',
+          excerpt: 'A short note on how Role Boosters, BusinessOS, and SignBoard take routine busywork off your plate.',
+          body: 'Drafting a tiny blog note about how handing off repetitive tasks, centralizing projects and clients, and keeping a proper front door online give business owners back their day.'
+        }
+      ];
+
+      let customBlogNotes = readJSON(STORAGE.NOTES, []);
+      if (!Array.isArray(customBlogNotes)) customBlogNotes = [];
+      let activeBlogTag = 'All';
+      let editingNoteId = null;
+      const expandedPostIds = new Set();
+
+      let adminPasscode = readJSON(STORAGE.ADMIN_PASS, 'leahadmin') || 'leahadmin';
+      let isAdminUnlocked = sessionStorage.getItem(STORAGE.ADMIN_AUTH) === 'true';
+
+      function syncAdminUI() {
+        const panel = $('admin-blog-panel');
+        const gate = $('admin-gate-box');
+        const exportBtn = $('btn-export-notes-json');
+        const toggleBtn = $('btn-toggle-admin-gate');
+
+        if (isAdminUnlocked) {
+          panel?.classList.remove('hidden');
+          gate?.classList.add('hidden');
+          exportBtn?.classList.remove('hidden');
+          if (toggleBtn) {
+            toggleBtn.textContent = '🔓 Blog Admin Active';
+            toggleBtn.setAttribute('aria-expanded', 'true');
+          }
+        } else {
+          panel?.classList.add('hidden');
+          exportBtn?.classList.add('hidden');
+          if (toggleBtn) {
+            toggleBtn.textContent = '🔒 Blog Admin';
+            toggleBtn.setAttribute('aria-expanded', 'false');
+          }
+        }
+        renderBlogPosts();
+      }
+
+      // Footer Blog Admin Toggle
+      $('btn-toggle-admin-gate')?.addEventListener('click', () => {
+        if (isAdminUnlocked) {
+          switchView('blog');
+          $('admin-blog-panel')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          return;
+        }
+        const gate = $('admin-gate-box');
+        const isNowHidden = gate?.classList.toggle('hidden');
+        $('btn-toggle-admin-gate')?.setAttribute('aria-expanded', String(!isNowHidden));
+        if (!isNowHidden) {
+          $('admin-passcode-input')?.focus();
+        }
+      });
+
+      $('btn-close-admin-gate')?.addEventListener('click', () => {
+        $('admin-gate-box')?.classList.add('hidden');
+        $('btn-toggle-admin-gate')?.setAttribute('aria-expanded', 'false');
+      });
+
+      $('admin-unlock-form')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const entered = $('admin-passcode-input').value;
+        if (entered === adminPasscode) {
+          isAdminUnlocked = true;
+          sessionStorage.setItem(STORAGE.ADMIN_AUTH, 'true');
+          $('admin-passcode-input').value = '';
+          $('admin-gate-msg').innerHTML = 'Default passcode: <code>leahadmin</code> — unlocking switches to Tiny Blog and opens your composer.';
+          syncAdminUI();
+          switchView('blog');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          plushieSay('“*soft chime* Welcome back, Leah! Your ✍️ Tiny Blog composer is unlocked.”', true);
+        } else {
+          $('admin-gate-msg').textContent = '❌ Passcode did not match.';
+          $('admin-passcode-input').value = '';
+        }
+      });
+
+      $('btn-admin-lock')?.addEventListener('click', () => {
+        isAdminUnlocked = false;
+        sessionStorage.removeItem(STORAGE.ADMIN_AUTH);
+        resetNoteComposer();
+        syncAdminUI();
+      });
+
+      $('btn-change-admin-pass')?.addEventListener('click', () => {
+        const nextPass = prompt('Enter a new Admin passcode for your ✍️ Tiny Blog composer:');
+        if (nextPass && nextPass.trim().length >= 4) {
+          adminPasscode = nextPass.trim();
+          writeJSON(STORAGE.ADMIN_PASS, adminPasscode);
+          $('note-composer-feedback').textContent = '🔑 Admin passcode updated!';
+        } else if (nextPass !== null) {
+          $('note-composer-feedback').textContent = 'Passcode must be at least 4 characters.';
+        }
+      });
+
+      function filterBlogTag(tag) {
+        activeBlogTag = tag;
+        document.querySelectorAll('.tag-btn').forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.blogTag === tag);
+        });
+        renderBlogPosts();
+      }
+
+      function resetNoteComposer() {
+        editingNoteId = null;
+        $('new-note-title').value = '';
+        $('new-note-tag').value = 'LeahOS';
+        $('new-note-status').value = 'Published';
+        $('new-note-body').value = '';
+        $('btn-submit-note').textContent = '💾 Save Post';
+        $('btn-cancel-edit-note').classList.add('hidden');
+      }
+
+      function renderBlogPosts() {
+        const container = $('blog-posts-container');
+        if (!container) return;
+
+        const allPosts = [...customBlogNotes, ...DEFAULT_POSTS];
+        const roleFiltered = isAdminUnlocked
+          ? allPosts
+          : allPosts.filter((p) => p.status !== 'Future Note');
+        const visible = roleFiltered.filter((p) => activeBlogTag === 'All' || p.tag === activeBlogTag);
+
+        if (!visible.length) {
+          container.innerHTML = '<div class="card"><p style="color:var(--plum-muted);">No published notes under this tag yet.</p></div>';
+          return;
+        }
+
+        container.innerHTML = visible.map((post) => {
+          const isOpen = expandedPostIds.has(post.id);
+          const isFuture = post.status === 'Future Note';
+          const isCustom = customBlogNotes.some((c) => c.id === post.id);
+          return `
+            <article class="blog-card ${isFuture ? 'future-note-card' : ''}">
+              <div class="blog-meta">
+                <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.4rem;">
+                  <span class="blog-tag-pill">${escapeHTML(post.tag)}</span>
+                  ${isAdminUnlocked ? `<span class="future-status-pill">${isFuture ? '🌱 Future Note (Admin Draft)' : '✨ Published'}</span>` : ''}
+                </div>
+                <span style="color:var(--plum-muted); font-weight:700;">${escapeHTML(post.date)}</span>
+              </div>
+              <h3 style="margin: 0 0 0.45rem; font-size: 1.35rem;">${escapeHTML(post.title)}</h3>
+              <p style="color: var(--plum-rich);">${escapeHTML(post.excerpt)}</p>
+              ${isOpen ? `<div class="blog-body-full"><p>${escapeHTML(post.body)}</p></div>` : ''}
+              <div style="margin-top: 0.85rem; display:flex; flex-wrap:wrap; gap:0.45rem;">
+                <button type="button" class="btn-soft" data-toggle-post="${escapeHTML(post.id)}" style="min-height: 36px; padding: 0.35rem 0.8rem; font-size: 0.82rem;">
+                  ${isOpen ? '▲ Collapse note' : '▼ Read full note'}
+                </button>
+                ${(isAdminUnlocked && isCustom) ? `
+                  <button type="button" class="btn-mint" data-edit-note="${escapeHTML(post.id)}" style="min-height: 36px; padding: 0.35rem 0.75rem; font-size: 0.82rem;">
+                    ✏️ Edit
+                  </button>
+                  <button type="button" class="btn-ghost" data-delete-note="${escapeHTML(post.id)}" style="min-height: 36px; padding: 0.35rem 0.75rem; font-size: 0.82rem;">
+                    🗑 Delete
+                  </button>
+                ` : ''}
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      document.querySelectorAll('.tag-btn').forEach((btn) => {
+        btn.addEventListener('click', () => filterBlogTag(btn.dataset.blogTag));
+      });
+
+      $('blog-posts-container')?.addEventListener('click', (e) => {
+        const toggleBtn = e.target.closest('[data-toggle-post]');
+        if (toggleBtn) {
+          const id = toggleBtn.dataset.togglePost;
+          if (expandedPostIds.has(id)) expandedPostIds.delete(id);
+          else expandedPostIds.add(id);
+          renderBlogPosts();
+          return;
+        }
+
+        const editBtn = e.target.closest('[data-edit-note]');
+        if (editBtn) {
+          const note = customBlogNotes.find((n) => n.id === editBtn.dataset.editNote);
+          if (!note) return;
+          editingNoteId = note.id;
+          $('new-note-title').value = note.title;
+          $('new-note-tag').value = note.tag;
+          $('new-note-status').value = note.status || 'Future Note';
+          $('new-note-body').value = note.body;
+          $('btn-submit-note').textContent = '💾 Update Note';
+          $('btn-cancel-edit-note').classList.remove('hidden');
+          $('blog-composer-form').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          return;
+        }
+
+        const delBtn = e.target.closest('[data-delete-note]');
+        if (delBtn) {
+          const id = delBtn.dataset.deleteNote;
+          customBlogNotes = customBlogNotes.filter((n) => n.id !== id);
+          expandedPostIds.delete(id);
+          if (editingNoteId === id) resetNoteComposer();
+          writeJSON(STORAGE.NOTES, customBlogNotes);
+          renderBlogPosts();
+        }
+      });
+
+      $('btn-cancel-edit-note')?.addEventListener('click', () => {
+        resetNoteComposer();
+        $('note-composer-feedback').textContent = '';
+      });
+
+      $('blog-composer-form')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const title = $('new-note-title').value.trim();
+        const tag = $('new-note-tag').value;
+        const status = $('new-note-status').value;
+        const body = $('new-note-body').value.trim();
+        if (!title || !body) return;
+
+        const excerpt = body.length > 135 ? body.slice(0, 132).trim() + '…' : body;
+        const dateStamp = new Date().toLocaleDateString([], { month: 'short', day: 'numeric' });
+
+        if (editingNoteId) {
+          customBlogNotes = customBlogNotes.map((n) =>
+            n.id === editingNoteId
+              ? { ...n, title, tag, status, excerpt, body, date: `${status} · ${dateStamp}` }
+              : n
+          );
+          expandedPostIds.add(editingNoteId);
+          $('note-composer-feedback').textContent = '✓ Note updated!';
+          resetNoteComposer();
+        } else {
+          const newPost = {
+            id: 'local-note-' + Date.now(),
+            title,
+            tag,
+            status,
+            date: `${status} · ${dateStamp}`,
+            excerpt,
+            body
+          };
+          customBlogNotes.unshift(newPost);
+          expandedPostIds.add(newPost.id);
+          $('note-composer-feedback').textContent = `✓ Saved as ${status}!`;
+          resetNoteComposer();
+        }
+
+        writeJSON(STORAGE.NOTES, customBlogNotes);
+        renderBlogPosts();
+        playChimeNotes([523.25, 659.25, 783.99]);
+      });
+
+      $('btn-export-notes-json')?.addEventListener('click', () => {
+        const payload = {
+          exportedAt: new Date().toISOString(),
+          notes: [...customBlogNotes, ...DEFAULT_POSTS]
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'leahos-tiny-blog-notes.json';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        $('note-composer-feedback').textContent = '⬇ Exported leahos-tiny-blog-notes.json!';
+      });
+
+      /* =====================================================================
+         7. TERMS OF SERVICE & PRIVACY POLICY MODAL (FOOTER CONTROLS)
+         ===================================================================== */
+      const LEGAL_DOCS = {
+        tos: {
+          eyebrow: '📜 Terms of Service',
+          title: 'LeahOS Terms of Service',
+          html: `
+            <h3>1. Welcome &amp; Scope</h3>
+            <p>Welcome to <strong>LeahOS</strong>. By browsing this website, exploring the interactive map, playing Burrow Dash, or using the Personal Ecosystem and Business Suite resources, you agree to these simple, human-readable Terms of Service.</p>
+            <h3>2. Personal Ecosystem &amp; Wellness Disclaimer</h3>
+            <p>Tools in the Personal Ecosystem—including <strong>Study Tracker</strong>, <strong>LeahPlan</strong>, and <strong>Leah Nourish</strong>—are designed for gentle personal organization, reflection, and mindful daily rhythms. They do not constitute medical, nutritional, psychological, or professional clinical advice.</p>
+            <h3>3. Business Suite Services</h3>
+            <p><strong>Role Boosters</strong>, <strong>BusinessOS</strong>, and <strong>SignBoard</strong> represent workflow, operational, and web visibility offerings. Specific project deliverables, timelines, and commercial terms are confirmed separately in writing when engaging Leah for client work.</p>
+            <h3>4. Intellectual Property &amp; Fair Use</h3>
+            <p>All original writing, interface design, illustrations, and LeahOS brand elements belong to Leah unless otherwise credited. You are welcome to share links to this site for personal or professional reference.</p>
+            <h3>5. Availability &amp; Updates</h3>
+            <p>LeahOS is provided “as is” and evolves thoughtfully over time. Features, copy, and interactive experiences may be updated periodically to keep things calm, accessible, and helpful.</p>
+          `
+        },
+        privacy: {
+          eyebrow: '🛡️ Privacy Policy',
+          title: 'LeahOS Privacy Policy',
+          html: `
+            <h3>1. Calm, Local-First Privacy</h3>
+            <p>Your privacy matters. <strong>LeahOS</strong> is built with a local-first approach—we do not run invasive ad trackers or sell your browsing activity.</p>
+            <h3>2. What Stays in Your Browser (LocalStorage)</h3>
+            <p>To make interactive features convenient without requiring an account, the following data is stored strictly inside your own browser’s <code>localStorage</code> and never leaves your device unless you choose to copy or export it:</p>
+            <ul>
+              <li><strong>Biscuit Jar &amp; Draft Notes:</strong> Messages you drop into Dave’s Biscuit Jar or save as local business drafts.</li>
+              <li><strong>Map &amp; Companion Progress:</strong> Stops visited, Wonder Tokens, hydration check-ins, and cuddle counts.</li>
+              <li><strong>Tiny Blog Drafts:</strong> Any custom posts or future notes created in Admin Mode.</li>
+            </ul>
+            <h3>3. Direct Inquiries &amp; Email</h3>
+            <p>When you copy a formatted note or inquiry and send it to Leah via email, your message is used solely to respond to your question or project request.</p>
+            <h3>4. Clearing Your Local Data</h3>
+            <p>You stay in complete control. Clearing your browser site data or local storage for this page immediately removes all locally saved notes, map tokens, and preferences.</p>
+          `
+        }
+      };
+
+      function openLegalModal(docKey) {
+        const doc = LEGAL_DOCS[docKey] || LEGAL_DOCS.tos;
+        $('legal-modal-eyebrow').textContent = doc.eyebrow;
+        $('legal-modal-title').textContent = doc.title;
+        $('legal-modal-body').innerHTML = doc.html;
+        $('legal-modal-backdrop')?.classList.remove('hidden');
+        $('btn-close-legal-modal')?.focus();
+      }
+
+      function closeLegalModal() {
+        $('legal-modal-backdrop')?.classList.add('hidden');
+      }
+
+      $('btn-open-tos')?.addEventListener('click', () => openLegalModal('tos'));
+      $('btn-open-privacy')?.addEventListener('click', () => openLegalModal('privacy'));
+      $('btn-switch-tos')?.addEventListener('click', () => openLegalModal('tos'));
+      $('btn-switch-privacy')?.addEventListener('click', () => openLegalModal('privacy'));
+      $('btn-close-legal-modal')?.addEventListener('click', closeLegalModal);
+      $('btn-done-legal-modal')?.addEventListener('click', closeLegalModal);
+
+      $('legal-modal-backdrop')?.addEventListener('click', (e) => {
+        if (e.target === $('legal-modal-backdrop')) closeLegalModal();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !$('legal-modal-backdrop')?.classList.contains('hidden')) {
+          closeLegalModal();
+        }
+      });
+
+      syncAdminUI();
+
+      // Always default to the clean Welcome/Hero landing page on initial load
+      switchView('home');
+    })();
+  </script>
+</body>
+</html>
