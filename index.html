@@ -5265,7 +5265,7 @@
       resetMazeLevel();
 
       /* =====================================================================
-         6. TESTIMONIALS PAGE (GOOGLE SHEETS AUTO-LIVE WITH SPAM APPROVAL)
+         6. TESTIMONIALS PAGE (AUTO-LIVE WITH SPAM APPROVAL)
          ===================================================================== */
       const DEFAULT_TESTIMONIALS = [];
 
@@ -5290,7 +5290,7 @@
 
       function getCombinedTestimonials() {
         const approvedIds = new Set(approvedTestimonials.map((t) => t.id));
-        // Automatically retire local pending copy once approved & returned by Google Sheet
+        // Automatically retire local pending copy once approved & returned by Admin
         const stillPending = pendingOwnTestimonials.filter((p) => !approvedIds.has(p.id));
         if (stillPending.length !== pendingOwnTestimonials.length) {
           pendingOwnTestimonials = stillPending;
@@ -5359,16 +5359,16 @@
           if (data && Array.isArray(data.testimonials)) {
             if (data.testimonials.length > 0) {
               approvedTestimonials = data.testimonials.map((t) => ({ ...t, status: 'Approved' }));
-              if (feedStatus) feedStatus.textContent = '✓ Live approved testimonials synced from Leah’s sheet.';
+              if (feedStatus) feedStatus.textContent = '✓ Live approved testimonials synced from Leah’s Admin.';
             } else {
               approvedTestimonials = [...DEFAULT_TESTIMONIALS];
-              if (feedStatus) feedStatus.textContent = '✓ Connected to Leah’s sheet · Showing featured notes until new entries are approved.';
+              if (feedStatus) feedStatus.textContent = '✓ Connected to Leah’s Admin · Showing featured notes until new entries are approved.';
             }
           } else {
             if (feedStatus) feedStatus.textContent = 'Showing featured testimonials (redeploy Apps Script with doGet for live sync).';
           }
         } catch (_) {
-          if (feedStatus) feedStatus.textContent = 'Showing featured testimonials (live sheet feed will sync once Apps Script doGet is deployed).';
+          if (feedStatus) feedStatus.textContent = 'Showing featured testimonials (live feed will sync once Apps Script doGet is deployed).';
         }
         renderTestimonials();
       }
@@ -5411,8 +5411,8 @@
               : t
           );
           statusEl.textContent = row.synced
-            ? '✓ Updated! Your edited testimonial has been sent to Leah’s sheet for quick approval.'
-            : '✓ Updated locally! It will sync to Leah’s approval sheet when connection is available.';
+            ? '✓ Updated! Your edited testimonial has been sent to Leah for quick approval.'
+            : '✓ Updated locally! It will sync to Leah’s Admin approval when connection is available.';
         } else {
           pendingOwnTestimonials.unshift({
             id: testimonialId,
@@ -5425,8 +5425,8 @@
             status: 'Pending'
           });
           statusEl.textContent = row.synced
-            ? '✨ Thank you! Submitted to Leah’s sheet — it will appear live for everyone right after a quick spam check.'
-            : '✨ Saved locally! Your note is queued for Leah’s approval sheet.';
+            ? '✨ Thank you! Submitted — it will appear live for everyone right after a quick spam check.'
+            : '✨ Saved locally! Your note is queued for spam check.';
         }
 
         resetTestimonialForm();
