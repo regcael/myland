@@ -1650,7 +1650,9 @@
       color: var(--ink);
     }
 
-
+    .blog-body-full p {
+      white-space: pre-wrap;
+    }
 /* =========================================================================
        WORDPRESS.COM HEADLESS CONTENT & DOWNLOAD BUTTON THEME INHERITANCE
        ========================================================================= */
