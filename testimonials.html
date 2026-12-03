@@ -44,7 +44,27 @@
       </div>
 
       <div class="testimonial-layout">
-        <!-- Left Column: Submit / Edit Testimonial Form -->
+       <div class="testimonial-layout" style="grid-template-columns: 1.05fr 0.95fr;">
+        <!-- Left Column: Live Approved & Pending Feed -->
+        <div>
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.6rem; margin-bottom:0.85rem;">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.5rem;">
+              <span class="stat-pill" id="testimonial-count-pill">0 live</span>
+              <span id="testimonials-feed-status" style="font-size:0.82rem; color:var(--plum-muted);"></span>
+            </div>
+            <button type="button" class="btn-soft" id="btn-refresh-testimonials" style="min-height:36px; padding:0.35rem 0.8rem; font-size:0.82rem;">
+              ↻ Refresh
+            </button>
+          </div>
+
+          <div class="testimonial-grid" id="testimonials-list" aria-live="polite">
+            <div class="card">
+              <p style="color:var(--plum-rich); margin:0;">⏳ Loading testimonials…</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Submit / Edit Testimonial Form -->
         <div class="card">
           <span class="eyebrow eyebrow-plum" id="testimonial-form-eyebrow" style="margin-bottom:0.4rem;">✍️ Share Your Experience</span>
           <h2 id="testimonial-form-heading" style="margin:0 0 0.45rem; font-size:1.45rem;">Submit a Testimonial</h2>
@@ -96,25 +116,6 @@
 
             <div id="testimonial-status" class="status-banner hidden" role="status"></div>
           </form>
-        </div>
-
-        <!-- Right Column: Live Approved & Pending Feed -->
-        <div>
-          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.6rem; margin-bottom:0.85rem;">
-            <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.5rem;">
-              <span class="stat-pill" id="testimonial-count-pill">0 live</span>
-              <span id="testimonials-feed-status" style="font-size:0.82rem; color:var(--plum-muted);"></span>
-            </div>
-            <button type="button" class="btn-soft" id="btn-refresh-testimonials" style="min-height:36px; padding:0.35rem 0.8rem; font-size:0.82rem;">
-              ↻ Refresh
-            </button>
-          </div>
-
-          <div class="testimonial-grid" id="testimonials-list" aria-live="polite">
-            <div class="card">
-              <p style="color:var(--plum-rich); margin:0;">⏳ Loading testimonials…</p>
-            </div>
-          </div>
         </div>
       </div>
     </section>
