@@ -1,0 +1,104 @@
+  <!-- =====================================================================
+         VIEW 7: TINY BLOG (CLEAN VISITOR VIEW; ADMIN UNLOCK LIVES IN FOOTER)
+         ===================================================================== -->
+    <section id="view-blog" class="view-section hidden" aria-label="Leah's Tiny Blog">
+      <div class="card">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-start; gap:1rem;">
+          <div>
+            <span class="eyebrow">📝 Tiny Blog</span>
+            <h1 style="font-size: 1.8rem; margin: 0 0 0.35rem;">Short notes &amp; reflections from Leah</h1>
+            <p style="color: var(--plum-rich); max-width: 650px;">
+              Bite-sized reflections, build logs, and quiet notes on calm systems and everyday bandwidth.
+            </p>
+          </div>
+
+          <div style="display:flex; flex-wrap:wrap; gap:0.5rem; align-items:center;">
+            <button type="button" class="btn-soft hidden" id="btn-export-notes-json" style="min-height: 38px; padding: 0.4rem 0.85rem; font-size: 0.84rem;">
+              ⬇ Export Notes (.JSON)
+            </button>
+          </div>
+        </div>
+
+        <!-- Admin-Only Tiny Blog Composer (Revealed when unlocked from Footer 🔒 Blog Admin) -->
+        <div id="admin-blog-panel" class="hidden" style="margin-top: 1.25rem; padding: 1.15rem; border-radius: 20px; background: var(--lav-bg); border: 1px solid var(--lav-border);">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.5rem;">
+            <h2 style="margin: 0; font-size: 1.25rem;">✍️ Tiny Blog — Firebase Admin Composer</h2>
+            <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.45rem;">
+              <span class="stat-pill" id="admin-signedin-pill" style="font-size:0.78rem; padding:0.25rem 0.7rem;">🔐 Signed in</span>
+              <button type="button" class="btn-ghost" id="btn-admin-lock" style="min-height: 36px; padding: 0.35rem 0.75rem; font-size: 0.8rem;">🔒 Sign Out</button>
+            </div>
+          </div>
+          <p style="font-size: 0.86rem; color: var(--plum-muted); margin-bottom: 0.85rem;">
+            Authenticated via Firebase Auth. Published posts sync live to Firestore for all visitors; Future Notes stay private to your Admin account.
+          </p>
+
+          <form id="blog-composer-form">
+            <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.75rem; margin-bottom: 0.75rem;">
+              <div>
+                <label for="new-note-title">Post title</label>
+                <input type="text" id="new-note-title" placeholder="e.g. Why slowing down helps focus..." required />
+              </div>
+              <div>
+                <label for="new-note-tag">Topic tag</label>
+                <select id="new-note-tag">
+                  <option value="LeahOS">LeahOS</option>
+                  <option value="Personal Suite">Personal Suite</option>
+                  <option value="Business Suite">Business Suite</option>
+                  <option value="Behind the Scenes">Behind the Scenes</option>
+                </select>
+              </div>
+              <div>
+                <label for="new-note-status">Status</label>
+                <select id="new-note-status">
+                  <option value="Published">✨ Published (Visible to Visitors)</option>
+                  <option value="Future Note">🌱 Future Note (Admin Draft Only)</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="new-note-body">Post content</label>
+              <textarea id="new-note-body" placeholder="Write your tiny blog post or future draft..." required></textarea>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.6rem;">
+              <button type="submit" class="btn-plum" id="btn-submit-note">💾 Save Post</button>
+              <button type="button" class="btn-ghost hidden" id="btn-cancel-edit-note">Cancel Edit</button>
+              <span id="note-composer-feedback" style="font-size:0.86rem; font-weight:700; color:var(--emerald-dark);" role="status"></span>
+            </div>
+          </form>
+
+          <!-- Google Sheet Visitor & Email Sync Settings (Admin Only) -->
+          <div style="margin-top: 1.15rem; padding-top: 1rem; border-top: 1px solid var(--lav-border);">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.45rem;">
+              <strong style="font-size:1rem; color:var(--plum-deep);">📊 Google Sheet Sync (Visitor ID, Fingerprint &amp; Email)</strong>
+              <span class="stat-pill" id="sheet-log-count-pill" style="font-size:0.78rem; padding:0.25rem 0.7rem;">0 rows logged</span>
+            </div>
+            <p style="font-size:0.84rem; color:var(--plum-muted); margin-bottom:0.7rem;">
+              Every visit automatically logs a persistent <strong>Visitor ID</strong> and <strong>Device Fingerprint</strong>, and attaches the visitor’s <strong>Email Address</strong> whenever submitted. Your deployed Google Apps Script Web App URL is pre-configured in the HTML for all live visitors; editing the field below overrides it in this browser for local testing (all rows are also backed up locally for 1-click CSV export).
+            </p>
+            <div style="display:flex; flex-wrap:wrap; gap:0.55rem; align-items:flex-end; margin-bottom:0.65rem;">
+              <div style="flex:1; min-width:240px;">
+                <label for="sheet-webhook-url">Google Apps Script Web App URL</label>
+                <input type="url" id="sheet-webhook-url" placeholder="https://script.google.com/macros/s/.../exec" />
+              </div>
+              <button type="button" class="btn-emerald" id="btn-save-sheet-url" style="min-height:44px;">💾 Save Sheet URL</button>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:0.5rem; align-items:center;">
+              <button type="button" class="btn-mint" id="btn-export-sheet-csv" style="min-height:38px; padding:0.4rem 0.85rem; font-size:0.82rem;">⬇ Download Sheet CSV</button>
+              <button type="button" class="btn-soft" id="btn-sync-pending-sheet" style="min-height:38px; padding:0.4rem 0.85rem; font-size:0.82rem;">🔄 Sync Pending Rows</button>
+            </div>
+            <p id="sheet-sync-feedback" style="font-size:0.83rem; font-weight:700; color:var(--emerald-dark); margin-top:0.5rem;" role="status"></p>
+          </div>
+        </div>
+
+        <!-- Tag Filter Row -->
+        <div class="tag-row" id="blog-tag-row" role="group" aria-label="Filter tiny blog posts by tag">
+          <button type="button" class="tag-btn active" data-blog-tag="All">All</button>
+          <button type="button" class="tag-btn" data-blog-tag="LeahOS">LeahOS</button>
+          <button type="button" class="tag-btn" data-blog-tag="Personal Suite">Personal Suite</button>
+          <button type="button" class="tag-btn" data-blog-tag="Business Suite">Business Suite</button>
+          <button type="button" class="tag-btn" data-blog-tag="Behind the Scenes">Behind the Scenes</button>
+        </div>
+      </div>
+
+      <div id="blog-posts-container" class="blog-grid"></div>
+    </section>
