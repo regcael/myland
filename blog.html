@@ -4,9 +4,92 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Tiny Blog — LeahOS</title>
-    <link rel="icon" type="image/png" href="DoyensLogo.png">
-  <link rel="apple-touch-icon" href="DoyensLogo.png">
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style_2.css" />
+  <style>
+    .post-extras-wrap {
+      margin-top: 1.35rem;
+      padding-top: 1.15rem;
+      border-top: 1px dashed var(--lav-border);
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .related-posts-box {
+      background: var(--lav-bg);
+      border: 1px solid var(--lav-border);
+      border-radius: 18px;
+      padding: 1rem 1.1rem;
+    }
+
+    .related-posts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.65rem;
+      margin-top: 0.65rem;
+    }
+
+    .related-post-card {
+      background: #ffffff;
+      border: 1px solid var(--lav-border);
+      border-radius: 14px;
+      padding: 0.75rem 0.9rem;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.35rem;
+      min-height: auto;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .related-post-card:hover {
+      border-color: var(--emerald);
+      background: var(--mint-bg);
+    }
+
+    .comments-box {
+      background: var(--cream);
+      border: 1px solid var(--lav-border);
+      border-radius: 18px;
+      padding: 1.1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .comment-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .comment-item {
+      background: #ffffff;
+      border: 1px solid var(--lav-border);
+      border-left: 4px solid var(--plum-med);
+      border-radius: 14px;
+      padding: 0.75rem 0.95rem;
+    }
+
+    .comment-item.pending-comment {
+      border-left-color: #d99b26;
+      background: #fffdf7;
+    }
+
+    .comment-form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.65rem;
+    }
+
+    @media (max-width: 640px) {
+      .comment-form-row {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
 </head>
 <body>
   <!-- =======================================================================
@@ -27,12 +110,12 @@
         </div>
       </a>
 
-<nav class="main-nav" aria-label="Primary Navigation">
+      <nav class="main-nav" aria-label="Primary Navigation">
         <a class="nav-tab" href="index.html">🏡 Hub Home</a>
         <a class="nav-tab" href="./?view=map">🗺️ Treasure Hunt Game</a>
         <a class="nav-tab" href="./?view=maze">🌀 Play Burrow Dash Game</a>
-        <a class="nav-tab active" href="testimonials.html" aria-current="page">💬 Testimonials</a>
-        <a class="nav-tab" href="blog.html">📝 Tiny Blog</a>
+        <a class="nav-tab" href="testimonials.html">💬 Testimonials</a>
+        <a class="nav-tab active" href="blog.html" aria-current="page">📝 Tiny Blog</a>
       </nav>
     </div>
   </header>
@@ -67,23 +150,22 @@
           <strong style="color:#ffffff; font-family:var(--font-serif); font-size:1.15rem;">LeahOS</strong>
           <span style="display:block; font-size:0.84rem; opacity:0.88;">Personal Ecosystem &amp; Business Suite</span>
         </div>
-       <div class="footer-links">
+        <div class="footer-links">
           <a href="index.html" class="btn" style="background:rgba(255,255,255,0.1); color:#ffffff; min-height:38px; padding:0.45rem 0.85rem; font-size:0.84rem; box-shadow:none;">🏡 Back to LeahOS Hub</a>
-          <a href="index.html#map" class="btn" style="background:rgba(255,255,255,0.1); color:#ffffff; min-height:38px; padding:0.45rem 0.85rem; font-size:0.84rem; box-shadow:none;">🗺️ Treasure Hunt Game</a>
-          <a href="index.html#maze" class="btn" style="background:rgba(255,255,255,0.1); color:#ffffff; min-height:38px; padding:0.45rem 0.85rem; font-size:0.84rem; box-shadow:none;">🌀 Play Burrow Dash Game</a>
+          <a href="./?view=map" class="btn" style="background:rgba(255,255,255,0.1); color:#ffffff; min-height:38px; padding:0.45rem 0.85rem; font-size:0.84rem; box-shadow:none;">🗺️ Treasure Hunt Game</a>
+          <a href="./?view=maze" class="btn" style="background:rgba(255,255,255,0.1); color:#ffffff; min-height:38px; padding:0.45rem 0.85rem; font-size:0.84rem; box-shadow:none;">🌀 Play Burrow Dash Game</a>
           <a href="testimonials.html" class="btn" style="background:rgba(255,255,255,0.1); color:#ffffff; min-height:38px; padding:0.45rem 0.85rem; font-size:0.84rem; box-shadow:none;">💬 Testimonials</a>
-          <a href="blog.html" class="btn" style="background:rgba(255,255,255,0.1); color:#ffffff; min-height:38px; padding:0.45rem 0.85rem; font-size:0.84rem; box-shadow:none;">📝 Tiny Blog</a>
         </div>
       </div>
       <div class="footer-legal-row">
         <span>© 2026 LeahOS · Built for calm clarity.</span>
-        <span>Powered by Headless WordPress.com</span>
+        <span>Private emails are never shown publicly.</span>
       </div>
     </div>
   </footer>
 
   <!-- =======================================================================
-       HEADLESS WORDPRESS.COM FETCH + JSONP FALLBACK & SANITIZER
+       HEADLESS WORDPRESS.COM + RELATED POSTS + GSHEET COMMENTS LOGIC
        ======================================================================= -->
   <script>
     (() => {
@@ -91,6 +173,16 @@
 
       const WP_SITE = 'ardenleah.wordpress.com';
       const WP_API_BASE = `https://public-api.wordpress.com/rest/v1.1/sites/${WP_SITE}/posts/?number=25`;
+      const DEFAULT_SHEET_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbyw3WM3fAmu-KQ3JhRrajVGOPaHVS0ra39RKuqF8hns4lSX8JhC4kiV3S8eaoAZJ72S/exec';
+
+      const STORAGE = {
+        COMMENTS_PENDING: 'leahos_blog_comments_pending_v1',
+        VISITOR_ID: 'leahos_visitor_id_v1',
+        DEVICE_FP: 'leahos_device_fp_v1',
+        VISITOR_EMAIL: 'leahos_visitor_email_v1',
+        SHEET_URL: 'leahos_sheet_webhook_url_v1',
+        SHEET_LOG: 'leahos_visitor_sheet_log_v1'
+      };
 
       const $ = (id) => document.getElementById(id);
       const escapeHTML = (str) =>
@@ -101,6 +193,79 @@
           '"': '&quot;',
           "'": '&#39;'
         }[ch]));
+
+      function readJSON(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (_) {
+          return fallback;
+        }
+      }
+
+      function writeJSON(key, val) {
+        try {
+          localStorage.setItem(key, JSON.stringify(val));
+        } catch (_) {}
+      }
+
+      function hashStringFNV1a(str) {
+        let h = 0x811c9dc5;
+        for (let i = 0; i < str.length; i++) {
+          h ^= str.charCodeAt(i);
+          h = Math.imul(h, 0x01000193);
+        }
+        return (h >>> 0).toString(16).padStart(8, '0');
+      }
+
+      function getDeviceFingerprint() {
+        const existing = readJSON(STORAGE.DEVICE_FP, '');
+        if (existing) return existing;
+        const signals = [
+          navigator.userAgent || '',
+          navigator.language || '',
+          navigator.platform || '',
+          `${screen.width}x${screen.height}x${screen.colorDepth}`,
+          Intl.DateTimeFormat().resolvedOptions().timeZone || ''
+        ].join('|');
+        const fp = 'fp_' + hashStringFNV1a(signals) + hashStringFNV1a(signals.split('').reverse().join(''));
+        writeJSON(STORAGE.DEVICE_FP, fp);
+        return fp;
+      }
+
+      function getOrCreateVisitorId() {
+        let vid = readJSON(STORAGE.VISITOR_ID, '');
+        if (!vid) {
+          const rand = (window.crypto && crypto.randomUUID)
+            ? crypto.randomUUID().replace(/-/g, '').slice(0, 12)
+            : (Math.random().toString(36).slice(2, 10) + Date.now().toString(36));
+          vid = 'vis_' + rand;
+          writeJSON(STORAGE.VISITOR_ID, vid);
+        }
+        return vid;
+      }
+
+      const VISITOR_ID = getOrCreateVisitorId();
+      const DEVICE_FINGERPRINT = getDeviceFingerprint();
+
+      function getSheetWebhookUrl() {
+        const saved = readJSON(STORAGE.SHEET_URL, '');
+        return (saved || DEFAULT_SHEET_WEBHOOK_URL || '').trim();
+      }
+
+      async function sendRowToGoogleSheet(row, webhookUrl) {
+        if (!webhookUrl) return false;
+        try {
+          const res = await fetch(webhookUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(row)
+          });
+          return Boolean(res && res.ok);
+        } catch (_) {
+          return false;
+        }
+      }
 
       function decodeEntities(htmlStr) {
         const txt = document.createElement('textarea');
@@ -135,6 +300,140 @@
       let allPosts = [];
       let activeCategory = 'all';
       const expandedIds = new Set();
+
+      let approvedComments = [];
+      let pendingComments = readJSON(STORAGE.COMMENTS_PENDING, []);
+      if (!Array.isArray(pendingComments)) pendingComments = [];
+
+      async function loadApprovedCommentsFromSheet() {
+        const url = getSheetWebhookUrl();
+        if (!url) return;
+        try {
+          const sep = url.includes('?') ? '&' : '?';
+          const res = await fetch(`${url}${sep}action=comments`, { method: 'GET' });
+          if (!res.ok) return;
+          const data = await res.json();
+          if (data && Array.isArray(data.comments)) {
+            approvedComments = data.comments.map((c) => ({
+              id: String(c.id || ''),
+              postId: String(c.postId || ''),
+              name: c.name || 'Reader',
+              comment: c.comment || '',
+              date: c.date || '',
+              status: 'Approved'
+            }));
+            const approvedIds = new Set(approvedComments.map((c) => c.id));
+            const stillPending = pendingComments.filter((p) => !approvedIds.has(p.id));
+            if (stillPending.length !== pendingComments.length) {
+              pendingComments = stillPending;
+              writeJSON(STORAGE.COMMENTS_PENDING, pendingComments);
+            }
+            if (expandedIds.size > 0) renderPosts();
+          }
+        } catch (_) {}
+      }
+
+      function getCommentsForPost(postId) {
+        const pid = String(postId);
+        const ownPending = pendingComments.filter((c) => String(c.postId) === pid);
+        const live = approvedComments.filter((c) => String(c.postId) === pid);
+        return [...ownPending, ...live];
+      }
+
+      function getRelatedPosts(currentPost, limit = 3) {
+        const others = allPosts.filter((p) => p.id !== currentPost.id);
+        if (!others.length) return [];
+
+        const scored = others.map((candidate) => {
+          const sharedCats = candidate.categories.filter((c) => currentPost.categories.includes(c)).length;
+          const sharedTags = candidate.tags.filter((t) => currentPost.tags.includes(t)).length;
+          return { post: candidate, score: sharedCats * 3 + sharedTags * 2 };
+        });
+
+        scored.sort((a, b) => b.score - a.score);
+        return scored.slice(0, limit).map((s) => s.post);
+      }
+
+      function renderRelatedPostsHtml(post) {
+        const related = getRelatedPosts(post, 3);
+        if (!related.length) return '';
+
+        return `
+          <div class="related-posts-box">
+            <strong style="font-size:0.86rem; color:var(--plum-deep); display:block;">📚 Related Notes to Explore Next</strong>
+            <div class="related-posts-grid">
+              ${related.map((r) => `
+                <button type="button" class="related-post-card" data-jump-post="${escapeHTML(r.id)}">
+                  <span style="font-size:0.72rem; font-weight:800; color:var(--emerald); text-transform:uppercase; letter-spacing:0.05em;">
+                    ${escapeHTML(r.categories[0] || 'Tiny Blog')}
+                  </span>
+                  <span style="font-family:var(--font-serif); font-size:0.98rem; font-weight:700; color:var(--plum-deep); line-height:1.3;">
+                    ${escapeHTML(r.title)}
+                  </span>
+                  <span style="font-size:0.76rem; color:var(--plum-muted);">${escapeHTML(r.dateLabel)} →</span>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      function renderCommentsSectionHtml(post) {
+        const postComments = getCommentsForPost(post.id);
+        const savedEmail = readJSON(STORAGE.VISITOR_EMAIL, '');
+
+        const listHtml = postComments.length
+          ? `<div class="comment-list">
+              ${postComments.map((c) => {
+                const isPending = c.status === 'Pending';
+                return `
+                  <div class="comment-item ${isPending ? 'pending-comment' : ''}">
+                    <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.4rem; margin-bottom:0.3rem;">
+                      <div style="display:flex; align-items:center; gap:0.4rem;">
+                        <strong style="font-size:0.88rem; color:var(--plum-deep);">${escapeHTML(c.name)}</strong>
+                        ${isPending ? '<span class="app-status-pill status-pending">⏳ Pending Spam-Check Approval</span>' : ''}
+                      </div>
+                      <span style="font-size:0.76rem; color:var(--plum-muted);">${escapeHTML(c.date)}</span>
+                    </div>
+                    <p style="font-size:0.9rem; margin:0; white-space:pre-wrap;">${escapeHTML(c.comment)}</p>
+                  </div>
+                `;
+              }).join('')}
+            </div>`
+          : `<p style="font-size:0.88rem; color:var(--plum-muted); margin:0;">No comments yet—share a thoughtful note below!</p>`;
+
+        return `
+          <div class="comments-box">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.4rem;">
+              <strong style="font-size:0.95rem; color:var(--plum-deep);">💬 Reader Comments (${postComments.length})</strong>
+              <span style="font-size:0.78rem; color:var(--plum-muted);">Moderated for spam · Emails stay private</span>
+            </div>
+
+            ${listHtml}
+
+            <form class="blog-comment-form" data-post-id="${escapeHTML(post.id)}" data-post-title="${escapeHTML(post.title)}">
+              <div class="comment-form-row">
+                <div class="form-group" style="margin-bottom:0.65rem;">
+                  <label for="comment-name-${escapeHTML(post.id)}">Your Name</label>
+                  <input type="text" id="comment-name-${escapeHTML(post.id)}" name="commentName" placeholder="e.g., Ananya" required />
+                </div>
+                <div class="form-group" style="margin-bottom:0.65rem;">
+                  <label for="comment-email-${escapeHTML(post.id)}">Email (private, optional)</label>
+                  <input type="email" id="comment-email-${escapeHTML(post.id)}" name="commentEmail" value="${escapeHTML(savedEmail)}" placeholder="you@example.com" />
+                </div>
+              </div>
+              <div class="form-group" style="margin-bottom:0.65rem;">
+                <label for="comment-body-${escapeHTML(post.id)}">Leave a Comment</label>
+                <textarea id="comment-body-${escapeHTML(post.id)}" name="commentBody" placeholder="Share a thought, takeaway, or question..." style="min-height:76px;" required></textarea>
+              </div>
+              <button type="submit" class="btn-emerald" style="min-height:40px; padding:0.45rem 1rem; font-size:0.86rem;">
+                💬 Post Comment
+              </button>
+              <div class="status-banner hidden" data-comment-status role="status"></div>
+            </form>
+          </div>
+        `;
+      }
 
       function renderCategoryFilters() {
         const tagRow = $('wp-tag-row');
@@ -177,18 +476,28 @@
         container.innerHTML = filtered.map((post) => {
           const isOpen = expandedIds.has(post.id);
           const primaryCat = post.categories[0] || 'LeahOS Note';
+          const commentCount = getCommentsForPost(post.id).length;
           return `
-            <article class="blog-card">
+            <article class="blog-card" id="wp-post-${escapeHTML(post.id)}">
               <div class="blog-meta">
-                <span class="blog-tag-pill">${escapeHTML(primaryCat)}</span>
+                <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.4rem;">
+                  <span class="blog-tag-pill">${escapeHTML(primaryCat)}</span>
+                  <span style="font-size:0.78rem; color:var(--plum-muted);">💬 ${commentCount}</span>
+                </div>
                 <span style="color:var(--plum-muted); font-weight:700;">${escapeHTML(post.dateLabel)}</span>
               </div>
               <h2 style="margin: 0 0 0.55rem; font-size: 1.45rem;">${escapeHTML(post.title)}</h2>
               ${!isOpen ? `<div class="wp-post-excerpt">${post.excerptHtml}</div>` : ''}
-              ${isOpen ? `<div class="blog-body-full">${post.contentHtml}</div>` : ''}
+              ${isOpen ? `
+                <div class="blog-body-full">${post.contentHtml}</div>
+                <div class="post-extras-wrap">
+                  ${renderRelatedPostsHtml(post)}
+                  ${renderCommentsSectionHtml(post)}
+                </div>
+              ` : ''}
               <div style="margin-top: 0.95rem; display:flex; flex-wrap:wrap; gap:0.5rem;">
                 <button type="button" class="btn-soft" data-toggle-wp-post="${escapeHTML(post.id)}" style="min-height: 38px; padding: 0.4rem 0.9rem; font-size: 0.85rem;">
-                  ${isOpen ? '▲ Collapse post' : '▼ Read full post'}
+                  ${isOpen ? '▲ Collapse post' : '▼ Read full post & comment'}
                 </button>
               </div>
             </article>
@@ -206,14 +515,101 @@
 
       $('wp-blog-posts-container')?.addEventListener('click', (e) => {
         const toggleBtn = e.target.closest('[data-toggle-wp-post]');
-        if (!toggleBtn) return;
-        const id = toggleBtn.dataset.toggleWpPost;
-        if (expandedIds.has(id)) expandedIds.delete(id);
-        else expandedIds.add(id);
-        renderPosts();
+        if (toggleBtn) {
+          const id = toggleBtn.dataset.toggleWpPost;
+          if (expandedIds.has(id)) expandedIds.delete(id);
+          else expandedIds.add(id);
+          renderPosts();
+          return;
+        }
+
+        const jumpBtn = e.target.closest('[data-jump-post]');
+        if (jumpBtn) {
+          const targetId = jumpBtn.dataset.jumpPost;
+          activeCategory = 'all';
+          expandedIds.add(targetId);
+          renderCategoryFilters();
+          renderPosts();
+          setTimeout(() => {
+            document.getElementById(`wp-post-${targetId}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }, 60);
+        }
       });
 
-      // JSONP fallback in case browser privacy shields block fetch() to public-api.wordpress.com
+      $('wp-blog-posts-container')?.addEventListener('submit', async (e) => {
+        const form = e.target.closest('.blog-comment-form');
+        if (!form) return;
+        e.preventDefault();
+
+        const postId = form.dataset.postId || '';
+        const postTitle = form.dataset.postTitle || '';
+        const name = (form.elements.commentName?.value || '').trim();
+        const email = (form.elements.commentEmail?.value || '').trim();
+        const comment = (form.elements.commentBody?.value || '').trim();
+        if (!name || !comment) return;
+
+        const submitBtn = form.querySelector('button[type="submit"]');
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = '⏳ Sending…';
+        }
+
+        if (email) writeJSON(STORAGE.VISITOR_EMAIL, email);
+        const effectiveEmail = email || readJSON(STORAGE.VISITOR_EMAIL, '') || '';
+        const commentId = 'cmt-' + Date.now();
+        const webhookUrl = getSheetWebhookUrl();
+
+        const row = {
+          id: 'row_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+          timestamp: new Date().toISOString(),
+          visitorId: VISITOR_ID,
+          deviceFingerprint: DEVICE_FINGERPRINT,
+          email: effectiveEmail,
+          eventType: 'blog_comment_submitted',
+          name,
+          details: `[${postTitle}] ${comment}`,
+          commentId,
+          postId,
+          postTitle,
+          comment,
+          timezone: Intl.DateTimeFormat().resolvedOptions().timeZone || '',
+          screen: `${screen.width}x${screen.height}`,
+          platform: navigator.platform || '',
+          synced: false
+        };
+
+        if (webhookUrl) {
+          row.synced = await sendRowToGoogleSheet(row, webhookUrl);
+        }
+
+        const logs = readJSON(STORAGE.SHEET_LOG, []);
+        if (Array.isArray(logs)) {
+          logs.unshift(row);
+          writeJSON(STORAGE.SHEET_LOG, logs.slice(0, 250));
+        }
+
+        const dateLabel = new Date().toLocaleDateString([], { month: 'short', day: 'numeric', year: 'numeric' });
+        pendingComments.unshift({
+          id: commentId,
+          postId,
+          name,
+          comment,
+          date: `Submitted · ${dateLabel}`,
+          status: 'Pending'
+        });
+        writeJSON(STORAGE.COMMENTS_PENDING, pendingComments);
+
+        renderPosts();
+        const updatedForm = document.querySelector(`.blog-comment-form[data-post-id="${CSS.escape(postId)}"]`);
+        const statusBanner = updatedForm?.querySelector('[data-comment-status]');
+        if (statusBanner) {
+          statusBanner.textContent = row.synced
+            ? '✨ Comment sent! It will appear publicly right after a quick spam check.'
+            : '✨ Saved locally! Your comment is queued for spam check.';
+          statusBanner.classList.remove('hidden');
+        }
+      });
+
       function fetchWpViaJsonp(url) {
         return new Promise((resolve, reject) => {
           const cbName = 'wpJsonpCb_' + Date.now() + '_' + Math.floor(Math.random() * 10000);
@@ -261,6 +657,7 @@
 
           allPosts = posts.map((p) => {
             const catNames = p.categories ? Object.keys(p.categories) : [];
+            const tagNames = p.tags ? Object.keys(p.tags) : [];
             const d = p.date ? new Date(p.date) : null;
             const dateLabel = d && !Number.isNaN(d.getTime())
               ? d.toLocaleDateString([], { month: 'short', day: 'numeric', year: 'numeric' })
@@ -271,6 +668,7 @@
               title: decodeEntities(p.title || 'Untitled Note'),
               dateLabel,
               categories: catNames.length ? catNames : ['Tiny Blog'],
+              tags: tagNames,
               excerptHtml: sanitizeWpHtml(p.excerpt || ''),
               contentHtml: sanitizeWpHtml(p.content || '')
             };
@@ -282,6 +680,7 @@
 
           renderCategoryFilters();
           renderPosts();
+          loadApprovedCommentsFromSheet();
         } catch (err) {
           if (container) {
             container.innerHTML = `
