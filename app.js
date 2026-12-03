@@ -3152,5 +3152,3 @@
       switchView('home');
     })();
   </script>
-</body>
-</html>
