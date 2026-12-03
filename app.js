@@ -3136,7 +3136,20 @@
       syncAdminUI();
 
      // Open requested hash view (#map, #maze, etc.) or default to Welcome/Hero
-      const initialHashView = window.location.hash.replace('#', '').trim();
-      switchView(VIEWS.includes(initialHashView) ? initialHashView : 'home');
+      function getRequestedViewFromUrl() {
+        const params = new URLSearchParams(window.location.search);
+        const queryView = (params.get('view') || '').trim().toLowerCase();
+        const hashView = window.location.hash.replace('#', '').trim().toLowerCase();
+        if (VIEWS.includes(queryView)) return queryView;
+        if (VIEWS.includes(hashView)) return hashView;
+        return 'home';
+      }
+
+      window.addEventListener('hashchange', () => {
+        const v = getRequestedViewFromUrl();
+        if (v !== 'home') switchView(v);
+      });
+
+      switchView(getRequestedViewFromUrl());
     })();
 
