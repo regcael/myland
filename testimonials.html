@@ -4,9 +4,22 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Testimonials — LeahOS</title>
-    <link rel="icon" type="image/png" href="DoyensLogo.png">
-  <link rel="apple-touch-icon" href="DoyensLogo.png">
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style_2.css" />
+  <style>
+    /* Ensure testimonials take ~65% width on desktop and stack cleanly on tablet/mobile */
+    .testimonial-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(300px, 0.85fr);
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    @media (max-width: 920px) {
+      .testimonial-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
 </head>
 <body>
   <!-- =======================================================================
@@ -40,11 +53,10 @@
       <div class="section-header-block">
         <span class="eyebrow">💬 Kind Words &amp; Notes</span>
         <h1 id="testimonials-page-heading">What people say about LeahOS</h1>
-        <p class="section-subcopy">Real experiences from folks using Personal Ecosystem tools and Business Suite setups—or leave a short note of your own below.</p>
+        <p class="section-subcopy">Real experiences from folks using Personal Ecosystem tools and Business Suite setups—or leave a short note of your own on the right.</p>
       </div>
 
       <div class="testimonial-layout">
-       <div class="testimonial-layout" style="grid-template-columns: 1.05fr 0.95fr;">
         <!-- Left Column: Live Approved & Pending Feed -->
         <div>
           <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.6rem; margin-bottom:0.85rem;">
@@ -118,7 +130,7 @@
           </form>
         </div>
       </div>
-  
+    </section>
   </main>
 
   <!-- =======================================================================
@@ -319,7 +331,7 @@
         if (!combined.length) {
           listEl.innerHTML = `
             <div class="card">
-              <p style="color:var(--plum-muted); margin:0;">No approved testimonials yet—be the first to share a note on the left!</p>
+              <p style="color:var(--plum-muted); margin:0;">No approved testimonials yet—be the first to share a note on the right!</p>
             </div>
           `;
           return;
