@@ -809,61 +809,7 @@
         });
       });
 
-      $('btn-copy-email-biz')?.addEventListener('click', async () => {
-        const email = $('leah-email-biz').textContent.trim();
-        const copied = await copyTextToClipboard(email);
-        $('btn-copy-email-biz').textContent = copied ? '✓ Copied' : '⚠️ Select & Copy';
-        setTimeout(() => { $('btn-copy-email-biz').textContent = '📋 Copy'; }, 1800);
-      });
-
-      $('biz-inquiry-form')?.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        const name = $('biz-name').value.trim() || 'Business Inquiry';
-        const email = $('biz-email')?.value.trim() || '';
-        const topic = $('biz-topic').value;
-        const message = $('biz-message').value.trim();
-        const formatted = `Hi Leah,\n\nBusiness Inquiry: ${topic}\nFrom: ${name} (${email})\n\n${message}`;
-        const copied = await copyTextToClipboard(formatted);
-        await recordVisitorSheetRow({
-          eventType: 'business_inquiry',
-          email,
-          name,
-          details: `${topic}: ${message}`
-        });
-        const status = $('biz-status');
-        status.textContent = copied
-          ? `📋 Business inquiry copied & logged! Ready to paste into your email to ${BUSINESS_CONTACT_EMAIL}.`
-          : `✓ Business inquiry logged! Please email ${BUSINESS_CONTACT_EMAIL} directly if auto-copy was blocked.`;
-        status.classList.remove('hidden');
-      });
-
-      $('btn-biz-save-draft')?.addEventListener('click', () => {
-        const name = $('biz-name').value.trim() || 'Business Draft';
-        const email = $('biz-email')?.value.trim() || '';
-        const topic = $('biz-topic').value;
-        const message = $('biz-message').value.trim();
-        const status = $('biz-status');
-        if (!message) {
-          status.textContent = '⚠️ Write a short note in the message box before saving a draft.';
-          status.classList.remove('hidden');
-          $('biz-message')?.focus();
-          return;
-        }
-        jarNotes.unshift({
-          name,
-          email,
-          topic,
-          message,
-          date: new Date().toLocaleDateString([], { month: 'short', day: 'numeric' })
-        });
-        jarNotes = jarNotes.slice(0, 25);
-        writeJSON(STORAGE.JAR, jarNotes);
-        renderBizDrafts();
-        status.textContent = '💾 Draft saved locally in your browser (listed below).';
-        status.classList.remove('hidden');
-      });
-
-      renderBizDrafts();
+     
 
       /* =====================================================================
          4. INTERACTIVE EXPLORATION MAP ("THE LAND OF LEAHOS")
