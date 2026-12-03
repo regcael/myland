@@ -3152,7 +3152,5 @@
       switchView('home');
     })();
   </script>
-  <script src="blog.js"></script>
-
 </body>
 </html>
