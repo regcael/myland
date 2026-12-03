@@ -1,12 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <link rel="icon" type="image/png" href="DoyensLogo.png">
-  <link rel="apple-touch-icon" href="DoyensLogo.png">
-
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Tiny Blog — LeahOS</title>
+    <link rel="icon" type="image/png" href="DoyensLogo.png">
+  <link rel="apple-touch-icon" href="DoyensLogo.png">
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -79,7 +78,7 @@
   </footer>
 
   <!-- =======================================================================
-       HEADLESS WORDPRESS.COM FETCH & SANITIZER LOGIC
+       HEADLESS WORDPRESS.COM FETCH + JSONP FALLBACK & SANITIZER
        ======================================================================= -->
   <script>
     (() => {
@@ -104,7 +103,6 @@
         return txt.value;
       }
 
-      // Sanitize WordPress HTML blocks while keeping formatting, links, images, and download buttons intact
       function sanitizeWpHtml(rawHtml) {
         const doc = new DOMParser().parseFromString(String(rawHtml ?? ''), 'text/html');
         doc.querySelectorAll('script, style, iframe, object, embed, form, input, meta, link').forEach((el) => el.remove());
@@ -210,13 +208,51 @@
         renderPosts();
       });
 
+      // JSONP fallback in case browser privacy shields block fetch() to public-api.wordpress.com
+      function fetchWpViaJsonp(url) {
+        return new Promise((resolve, reject) => {
+          const cbName = 'wpJsonpCb_' + Date.now() + '_' + Math.floor(Math.random() * 10000);
+          const script = document.createElement('script');
+          const timer = setTimeout(() => {
+            cleanup();
+            reject(new Error('JSONP timeout'));
+          }, 8000);
+
+          function cleanup() {
+            clearTimeout(timer);
+            delete window[cbName];
+            script.remove();
+          }
+
+          window[cbName] = (data) => {
+            cleanup();
+            resolve(data);
+          };
+
+          script.onerror = () => {
+            cleanup();
+            reject(new Error('JSONP script blocked'));
+          };
+
+          const sep = url.includes('?') ? '&' : '?';
+          script.src = `${url}${sep}callback=${cbName}`;
+          document.body.appendChild(script);
+        });
+      }
+
       async function loadWordPressPosts() {
         const container = $('wp-blog-posts-container');
         try {
-          const res = await fetch(WP_API_BASE);
-          if (!res.ok) throw new Error(`HTTP ${res.status}`);
-          const data = await res.json();
-          const posts = Array.isArray(data.posts) ? data.posts : [];
+          let data;
+          try {
+            const res = await fetch(WP_API_BASE);
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            data = await res.json();
+          } catch (_) {
+            data = await fetchWpViaJsonp(WP_API_BASE);
+          }
+
+          const posts = Array.isArray(data?.posts) ? data.posts : [];
 
           allPosts = posts.map((p) => {
             const catNames = p.categories ? Object.keys(p.categories) : [];
