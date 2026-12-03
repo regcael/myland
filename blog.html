@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tiny Blog — LeahOS</title>
+  <link rel="stylesheet" href="style_2.css" />
+</head>
+<body>
+  <!-- =======================================================================
+       STICKY TOP HEADER & NAVIGATION
+       ======================================================================= -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand-cluster" style="text-decoration:none;" aria-label="Back to LeahOS Home">
+        <div class="logo-slot">
+          <img src="DoyensLogo.png" alt="LeahOS Logo" onerror="this.style.display='none'; this.parentElement.textContent='🌿';" />
+        </div>
+        <div class="brand-title-wrap">
+          <div class="brand-name-row">
+            <span class="brand-name">LeahOS</span>
+            <span class="ecosystem-pill">Tiny Blog</span>
+          </div>
+          <p class="brand-sub">Gentle daily rhythms &amp; structured business clarity</p>
+        </div>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a class="nav-tab" href="index.html">🏡 Hub Home</a>
+        <a class="nav-tab" href="testimonials.html">💬 Testimonials</a>
+        <a class="nav-tab active" href="blog.html" aria-current="page">📝 Tiny Blog</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-wrap">
+    <section class="view-section" aria-labelledby="blog-page-heading">
+      <div class="section-header-block">
+        <span class="eyebrow eyebrow-plum">📝 Tiny Blog &amp; Notes</span>
+        <h1 id="blog-page-heading">Bite-sized reflections, build logs &amp; resources</h1>
+        <p class="section-subcopy">Quiet notes on sustainable pacing, gentle productivity, and building calm tools—synced live from Leah’s writing desk.</p>
+
+        <div class="tag-row" id="wp-tag-row" role="group" aria-label="Filter blog posts by category">
+          <button type="button" class="tag-btn active" data-wp-cat="all">✨ All Posts</button>
+        </div>
+      </div>
+
+      <div class="blog-grid" id="wp-blog-posts-container" aria-live="polite">
+        <div class="card">
+          <p style="color:var(--plum-rich); margin:0;">⏳ Loading posts from Leah’s Tiny Blog…</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =======================================================================
+       SITE FOOTER
+       ======================================================================= -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-top-row">
+        <div>
+          <strong style="color:#ffffff; font-family:var(--font-serif); font-size:1.15rem;">LeahOS</strong>
+          <span style="display:block; font-size:0.84rem; opacity:0.88;">Personal Ecosystem &amp; Business Suite</span>
+        </div>
+        <div class="footer-links">
+          <a href="index.html" class="btn" style="background:rgba(255,255,255,0.1); color:#ffffff; min-height:38px; padding:0.45rem 0.85rem; font-size:0.84rem; box-shadow:none;">🏡 Back to LeahOS Hub</a>
+          <a href="testimonials.html" class="btn" style="background:rgba(255,255,255,0.1); color:#ffffff; min-height:38px; padding:0.45rem 0.85rem; font-size:0.84rem; box-shadow:none;">💬 Testimonials</a>
+        </div>
+      </div>
+      <div class="footer-legal-row">
+        <span>© 2026 LeahOS · Built for calm clarity.</span>
+        <span>Powered by Headless WordPress.com</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =======================================================================
+       HEADLESS WORDPRESS.COM FETCH & SANITIZER LOGIC
+       ======================================================================= -->
+  <script>
+    (() => {
+      'use strict';
+
+      const WP_SITE = 'doyens3.wordpress.com';
+      const WP_API_BASE = `https://public-api.wordpress.com/rest/v1.1/sites/${WP_SITE}/posts/?number=25`;
+
+      const $ = (id) => document.getElementById(id);
+      const escapeHTML = (str) =>
+        String(str ?? '').replace(/[&<>"']/g, (ch) => ({
+          '&': '&amp;',
+          '<': '&lt;',
+          '>': '&gt;',
+          '"': '&quot;',
+          "'": '&#39;'
+        }[ch]));
+
+      function decodeEntities(htmlStr) {
+        const txt = document.createElement('textarea');
+        txt.innerHTML = String(htmlStr ?? '');
+        return txt.value;
+      }
+
+      // Sanitize WordPress HTML blocks while keeping formatting, links, images, and download buttons intact
+      function sanitizeWpHtml(rawHtml) {
+        const doc = new DOMParser().parseFromString(String(rawHtml ?? ''), 'text/html');
+        doc.querySelectorAll('script, style, iframe, object, embed, form, input, meta, link').forEach((el) => el.remove());
+
+        doc.body.querySelectorAll('*').forEach((el) => {
+          Array.from(el.attributes).forEach((attr) => {
+            const name = attr.name.toLowerCase();
+            const val = attr.value.trim().toLowerCase();
+            if (name.startsWith('on') || name === 'style' || name === 'srcset') {
+              el.removeAttribute(attr.name);
+            }
+            if ((name === 'href' || name === 'src') && (val.startsWith('javascript:') || val.startsWith('data:text/html'))) {
+              el.removeAttribute(attr.name);
+            }
+          });
+          if (el.tagName === 'A' && el.getAttribute('href')) {
+            el.setAttribute('target', '_blank');
+            el.setAttribute('rel', 'noopener noreferrer');
+          }
+        });
+
+        return doc.body.innerHTML;
+      }
+
+      let allPosts = [];
+      let activeCategory = 'all';
+      const expandedIds = new Set();
+
+      function renderCategoryFilters() {
+        const tagRow = $('wp-tag-row');
+        if (!tagRow) return;
+
+        const categories = new Set();
+        allPosts.forEach((p) => p.categories.forEach((c) => categories.add(c)));
+
+        const buttons = [
+          `<button type="button" class="tag-btn ${activeCategory === 'all' ? 'active' : ''}" data-wp-cat="all">✨ All Posts (${allPosts.length})</button>`
+        ];
+
+        categories.forEach((cat) => {
+          const isActive = activeCategory === cat;
+          buttons.push(
+            `<button type="button" class="tag-btn ${isActive ? 'active' : ''}" data-wp-cat="${escapeHTML(cat)}">${escapeHTML(cat)}</button>`
+          );
+        });
+
+        tagRow.innerHTML = buttons.join('');
+      }
+
+      function renderPosts() {
+        const container = $('wp-blog-posts-container');
+        if (!container) return;
+
+        const filtered = activeCategory === 'all'
+          ? allPosts
+          : allPosts.filter((p) => p.categories.includes(activeCategory));
+
+        if (!filtered.length) {
+          container.innerHTML = `
+            <div class="card">
+              <p style="color:var(--plum-muted); margin:0;">No posts published under this category yet.</p>
+            </div>
+          `;
+          return;
+        }
+
+        container.innerHTML = filtered.map((post) => {
+          const isOpen = expandedIds.has(post.id);
+          const primaryCat = post.categories[0] || 'LeahOS Note';
+          return `
+            <article class="blog-card">
+              <div class="blog-meta">
+                <span class="blog-tag-pill">${escapeHTML(primaryCat)}</span>
+                <span style="color:var(--plum-muted); font-weight:700;">${escapeHTML(post.dateLabel)}</span>
+              </div>
+              <h2 style="margin: 0 0 0.55rem; font-size: 1.45rem;">${escapeHTML(post.title)}</h2>
+              ${!isOpen ? `<div class="wp-post-excerpt">${post.excerptHtml}</div>` : ''}
+              ${isOpen ? `<div class="blog-body-full">${post.contentHtml}</div>` : ''}
+              <div style="margin-top: 0.95rem; display:flex; flex-wrap:wrap; gap:0.5rem;">
+                <button type="button" class="btn-soft" data-toggle-wp-post="${escapeHTML(post.id)}" style="min-height: 38px; padding: 0.4rem 0.9rem; font-size: 0.85rem;">
+                  ${isOpen ? '▲ Collapse post' : '▼ Read full post'}
+                </button>
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      $('wp-tag-row')?.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-wp-cat]');
+        if (!btn) return;
+        activeCategory = btn.dataset.wpCat || 'all';
+        renderCategoryFilters();
+        renderPosts();
+      });
+
+      $('wp-blog-posts-container')?.addEventListener('click', (e) => {
+        const toggleBtn = e.target.closest('[data-toggle-wp-post]');
+        if (!toggleBtn) return;
+        const id = toggleBtn.dataset.toggleWpPost;
+        if (expandedIds.has(id)) expandedIds.delete(id);
+        else expandedIds.add(id);
+        renderPosts();
+      });
+
+      async function loadWordPressPosts() {
+        const container = $('wp-blog-posts-container');
+        try {
+          const res = await fetch(WP_API_BASE);
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const data = await res.json();
+          const posts = Array.isArray(data.posts) ? data.posts : [];
+
+          allPosts = posts.map((p) => {
+            const catNames = p.categories ? Object.keys(p.categories) : [];
+            const d = p.date ? new Date(p.date) : null;
+            const dateLabel = d && !Number.isNaN(d.getTime())
+              ? d.toLocaleDateString([], { month: 'short', day: 'numeric', year: 'numeric' })
+              : '';
+
+            return {
+              id: String(p.ID),
+              title: decodeEntities(p.title || 'Untitled Note'),
+              dateLabel,
+              categories: catNames.length ? catNames : ['Tiny Blog'],
+              excerptHtml: sanitizeWpHtml(p.excerpt || ''),
+              contentHtml: sanitizeWpHtml(p.content || '')
+            };
+          });
+
+          if (allPosts.length === 1) {
+            expandedIds.add(allPosts[0].id);
+          }
+
+          renderCategoryFilters();
+          renderPosts();
+        } catch (err) {
+          if (container) {
+            container.innerHTML = `
+              <div class="card">
+                <h3 style="margin:0 0 0.4rem;">Unable to load posts right now</h3>
+                <p style="color:var(--plum-rich); margin:0 0 0.85rem;">Could not reach <code>${escapeHTML(WP_SITE)}</code>. You can read directly on WordPress or retry below.</p>
+                <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+                  <button type="button" class="btn-plum" id="btn-retry-wp">↻ Retry</button>
+                  <a href="https://${escapeHTML(WP_SITE)}" target="_blank" rel="noopener noreferrer" class="btn btn-soft">Open WordPress Blog →</a>
+                </div>
+              </div>
+            `;
+            $('btn-retry-wp')?.addEventListener('click', loadWordPressPosts);
+          }
+        }
+      }
+
+      loadWordPressPosts();
+    })();
+  </script>
+</body>
+</html>
