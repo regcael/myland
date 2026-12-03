@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LeahOS — Personal Ecosystem &amp; Business Suite</title>
+  <link rel="stylesheet" href="style_2.css" />
+</head>
+<body>
+  <!-- =======================================================================
+       STICKY TOP HEADER & NAVIGATION
+       ======================================================================= -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-cluster" id="brand-home-trigger" role="button" tabindex="0" aria-label="LeahOS Home">
+        <div class="logo-slot">
+          <img src="DoyensLogo.png" alt="LeahOS Logo" onerror="this.style.display='none'; this.parentElement.textContent='🌿';" />
+        </div>
+        <div class="brand-title-wrap">
+          <div class="brand-name-row">
+            <span class="brand-name">LeahOS</span>
+            <span class="ecosystem-pill">Personal &amp; Business</span>
+          </div>
+          <p class="brand-sub">Gentle daily rhythms &amp; structured business clarity</p>
+        </div>
+      </div>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <button type="button" class="nav-tab active" id="tab-home" data-view="home">🏡 Home</button>
+        <button type="button" class="nav-tab" id="tab-ecosystem" data-view="ecosystem">🧸 Personal Suite</button>
+        <button type="button" class="nav-tab nav-business" id="tab-business" data-view="business">💼 Business Suite</button>
+        <button type="button" class="nav-tab" id="tab-map" data-view="map">🗺️ Map</button>
+        <button type="button" class="nav-tab" id="tab-maze" data-view="maze">🌀 Burrow Dash</button>
+        <a class="nav-tab" href="testimonials.html">💬 Testimonials</a>
+        <a class="nav-tab" href="blog.html">📝 Tiny Blog</a>
+        <button type="button" class="nav-tab" id="tab-contact" data-view="contact">✉️ Contact</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-wrap">
+    <!-- =====================================================================
+         COMPANION GUIDE BAR (DAVE & MR PLUSHIE — PERSONAL VIEWS ONLY)
+         ===================================================================== -->
+    <section class="guide-bar hidden" id="companion-guide-bar" aria-hidden="true" aria-label="Interactive Tour Guides">
+      <div class="guide-duo-grid">
+        <div class="character-pod">
+          <div class="dave-arena" id="dave-arena" role="button" tabindex="0" aria-label="Tap Dave for tail-chasing zoomies">
+            <div class="dave-orbit">
+              <span class="dave-runner" aria-hidden="true">🐕</span>
+              <span class="dave-tail-target" aria-hidden="true">🌀</span>
+            </div>
+            <span class="dave-dust" aria-hidden="true">💨</span>
+          </div>
+          <div class="speech-col">
+            <div class="speaker-tag">
+              <span>Dave 🐕 · Zoomies Officer</span>
+              <span id="dave-status-badge">READY FOR ZOOMIES</span>
+            </div>
+            <div class="live-speech-bubble" id="dave-speech-bubble">
+              “Bork! Tap me for tail-chase zoomies, or hop along the Personal Suite &amp; Map!”
+            </div>
+          </div>
+        </div>
+
+        <div class="character-pod plushie-pod">
+          <div class="plushie-arena" id="plushie-arena" role="button" tabindex="0" aria-label="Tap Mr Plushie for cuddles galore">
+            <span class="plushie-bear" aria-hidden="true">🧸</span>
+            <span class="plushie-bow" aria-hidden="true">🎀</span>
+            <span class="plushie-aura-heart" aria-hidden="true">💚</span>
+          </div>
+          <div class="speech-col">
+            <div class="speaker-tag">
+              <span>Mr Plushie 🧸🎀 · Cuddle Officer</span>
+              <span id="cuddle-counter-pill">🤗 0 cuddles</span>
+            </div>
+            <div class="live-speech-bubble" id="plushie-speech-bubble">
+              “*velvety hug* Small sessions count too. Tap me anytime you want free cuddles!”
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="guide-controls-bar">
+        <div class="guide-buttons-group">
+          <button type="button" class="btn-mint" id="btn-chase-tail">🐕 Chase Tail</button>
+          <button type="button" class="btn-soft" id="btn-cuddles-galore">🤗 Cuddles Galore</button>
+          <button type="button" class="btn-emerald" id="btn-take-tour">✨ Next Tour Stop (2/4)</button>
+        </div>
+        <button type="button" class="btn-ghost" id="btn-toggle-voice" aria-pressed="false" style="color:#ffffff;">
+          🔇 Voice: Off (Tap for Sound)
+        </button>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         VIEW 1: CLEAN WELCOME HERO
+         ===================================================================== -->
+    <section class="view-section" id="view-home" aria-labelledby="hero-heading">
+      <div class="clean-hero-wrap">
+        <div class="clean-hero-card">
+          <span class="eyebrow eyebrow-plum">🌿 Welcome to LeahOS</span>
+          <h1 class="clean-hero-title" id="hero-heading">Calm tools for your personal rhythms &amp; business clarity.</h1>
+          <p class="clean-hero-subtitle">
+            Explore gentle, low-friction web apps built for real study days and neurodivergent brains—or step straight into structured workflows and web visibility for your business.
+          </p>
+          <div class="clean-hero-actions">
+            <button type="button" class="btn-plum hero-cta-btn" id="btn-hero-start-tour">
+              🧸 Start Personal Tour (with Dave &amp; Mr Plushie)
+            </button>
+            <button type="button" class="btn-emerald hero-cta-btn" id="btn-hero-business">
+              💼 Explore Business Suite
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         VIEW 2: PERSONAL ECOSYSTEM (6 APPS)
+         ===================================================================== -->
+    <section class="view-section hidden" id="view-ecosystem" aria-labelledby="eco-heading">
+      <div class="section-header-block">
+        <span class="eyebrow eyebrow-plum">🧸 Personal Ecosystem</span>
+        <h2 id="eco-heading">Gentle apps for focus, planning &amp; everyday life</h2>
+        <p class="section-subcopy">Designed around real energy levels—zero guilt spirals, clear first steps, and calm pacing.</p>
+      </div>
+
+      <div class="three-card-grid">
+        <article class="app-tile personal-tile">
+          <div>
+            <div class="tile-meta-row">
+              <span class="tile-category">⏱️ Study &amp; Focus</span>
+              <span class="app-status-pill status-live">Live · Freemium</span>
+            </div>
+            <h3>Study Tracker</h3>
+            <p>See where your hours actually went without shame or burnout. Track small sessions, spot patterns kindly, and keep steady study momentum.</p>
+          </div>
+          <div class="tile-action-row">
+            <a href="https://ss-orpin-beta.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn-plum">Go track it →</a>
+            <button type="button" class="btn-soft" data-go-view="map" data-focus-place="study">🗺️ Map Stop</button>
+          </div>
+        </article>
+
+        <article class="app-tile personal-tile">
+          <div>
+            <div class="tile-meta-row">
+              <span class="tile-category">🗓️ Soft Planning</span>
+              <span class="app-status-pill status-live">Live · Freemium</span>
+            </div>
+            <h3>Leah Plan</h3>
+            <p>Your to-do list is not your whole personality. Shape your week softly around real bandwidth and reshuffle freely when energy shifts.</p>
+          </div>
+          <div class="tile-action-row">
+            <a href="https://leahplan.web.app" target="_blank" rel="noopener noreferrer" class="btn btn-plum">Plan it chill →</a>
+            <button type="button" class="btn-soft" data-go-view="map" data-focus-place="plan">🗺️ Map Stop</button>
+          </div>
+        </article>
+
+        <article class="app-tile personal-tile">
+          <div>
+            <div class="tile-meta-row">
+              <span class="tile-category">🍵 Mindful Eating</span>
+              <span class="app-status-pill status-live">Live · Free</span>
+            </div>
+            <h3>Leah Nourish</h3>
+            <p>Calm, compassionate check-ins around hunger cues, meals, and hydration—completely free from rigid food rules or all-or-nothing tracking.</p>
+          </div>
+          <div class="tile-action-row">
+            <a href="https://leahnourish.web.app" target="_blank" rel="noopener noreferrer" class="btn btn-plum">Explore LeahNourish →</a>
+            <button type="button" class="btn-soft" data-go-view="map" data-focus-place="nourish">🗺️ Map Stop</button>
+          </div>
+        </article>
+
+        <article class="app-tile personal-tile">
+          <div>
+            <div class="tile-meta-row">
+              <span class="tile-category">🌿 Procrastination Killer</span>
+              <span class="app-status-pill status-live">Live · Free</span>
+            </div>
+            <h3>Leah Lagom</h3>
+            <p>Melt starting friction with just-enough momentum—not too much, not too little, just enough to begin without overwhelm.</p>
+          </div>
+          <div class="tile-action-row">
+            <a href="https://leahlagom.web.app" target="_blank" rel="noopener noreferrer" class="btn btn-plum">Try Leah Lagom →</a>
+            <button type="button" class="btn-soft" data-go-view="map" data-focus-place="lagom">🗺️ Map Stop</button>
+          </div>
+        </article>
+
+        <article class="app-tile personal-tile">
+          <div>
+            <div class="tile-meta-row">
+              <span class="tile-category">🛫 Focus Takeoff</span>
+              <span class="app-status-pill status-soon">Coming Soon · Free</span>
+            </div>
+            <h3>AuDHD Runway</h3>
+            <p>Brains aren’t light switches—they need a smooth runway. A low-friction transition ramp to ease into focus and land gently afterward.</p>
+          </div>
+          <div class="tile-action-row">
+            <a href="https://runway.web.app" target="_blank" rel="noopener noreferrer" class="btn btn-soft">Peek at Runway →</a>
+            <button type="button" class="btn-soft" data-go-view="map" data-focus-place="runway">🗺️ Map Stop</button>
+          </div>
+        </article>
+
+        <article class="app-tile personal-tile">
+          <div>
+            <div class="tile-meta-row">
+              <span class="tile-category">🧩 Task Slicer</span>
+              <span class="app-status-pill status-soon">Coming Soon · Paid</span>
+            </div>
+            <h3>LeahBuddy</h3>
+            <p>Built for executive or decision paralysis—slicing giant, fuzzy tasks into calm, bite-sized first moves when you don’t know where to start.</p>
+          </div>
+          <div class="tile-action-row">
+            <button type="button" class="btn-plum" data-go-view="map" data-focus-place="buddy">🗺️ Preview on Map</button>
+          </div>
+        </article>
+      </div>
+
+      <!-- Optional Gentle Check-in Box -->
+      <div class="card" id="footer-optin-box" style="background: linear-gradient(155deg, #ffffff 0%, var(--lav-bg) 100%);">
+        <span class="eyebrow">💌 Gentle Ecosystem Updates</span>
+        <h3 style="margin:0 0 0.35rem;">Want a quiet note when AuDHD Runway or LeahBuddy opens?</h3>
+        <p style="font-size:0.94rem; color:var(--plum-rich);">No newsletters or noise—just an occasional launch note when new personal tools go live.</p>
+        <form id="visitor-email-form" style="display:flex; flex-wrap:wrap; gap:0.65rem; align-items:center; max-width:540px;">
+          <label for="visitor-checkin-email" class="hidden">Email address</label>
+          <input type="email" id="visitor-checkin-email" placeholder="you@example.com" required style="flex:1; min-width:220px;" />
+          <button type="submit" class="btn-emerald">✨ Notify Me</button>
+        </form>
+        <div id="visitor-checkin-status" class="status-banner hidden" role="status"></div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         VIEW 3: BUSINESS SUITE (STRICTLY COMPANION-FREE)
+         ===================================================================== -->
+    <section class="view-section hidden" id="view-business" aria-labelledby="biz-heading">
+      <div class="business-suite-hero">
+        <div>
+          <span class="eyebrow">💼 LeahOS Business Suite</span>
+          <h2 id="biz-heading" style="margin:0 0 0.35rem;">Structured workflows, operations &amp; web visibility</h2>
+          <p class="section-subcopy">Practical, done-with-you setups that remove repetitive admin and give your business a clean digital storefront.</p>
+        </div>
+        <a href="#business-inquiry-card" class="btn btn-emerald">✉️ Start a Business Inquiry</a>
+      </div>
+
+      <div class="three-card-grid">
+        <article class="app-tile business-tile">
+          <div>
+            <div class="tile-meta-row">
+              <span class="tile-category">⚡ Workflow Automation</span>
+              <span class="app-status-pill status-live">Available</span>
+            </div>
+            <h3>Role Boosters</h3>
+            <p>Streamline repetitive follow-ups, intake forms, and routine handoffs so your team spends less time copy-pasting and more time serving clients.</p>
+          </div>
+          <div class="tile-action-row">
+            <button type="button" class="btn-emerald" data-biz-inquire="Role Boosters (Workflows)">Inquire About Role Boosters</button>
+          </div>
+        </article>
+
+        <article class="app-tile business-tile">
+          <div>
+            <div class="tile-meta-row">
+              <span class="tile-category">🗂️ Operations &amp; Workspace</span>
+              <span class="app-status-pill status-live">Available</span>
+            </div>
+            <h3>BusinessOS</h3>
+            <p>Centralize clients, active projects, SOPs, and delivery checklists inside one calm, easy-to-navigate operating hub tailored to how you work.</p>
+          </div>
+          <div class="tile-action-row">
+            <button type="button" class="btn-emerald" data-biz-inquire="OS Setup / BusinessOS">Inquire About BusinessOS</button>
+          </div>
+        </article>
+
+        <article class="app-tile business-tile">
+          <div>
+            <div class="tile-meta-row">
+              <span class="tile-category">🪟 Storefront &amp; Presence</span>
+              <span class="app-status-pill status-live">Available</span>
+            </div>
+            <h3>SignBoard</h3>
+            <p>A crisp, fast, mobile-ready web storefront that clearly communicates what you offer, builds instant trust, and turns visitors into inquiries.</p>
+          </div>
+          <div class="tile-action-row">
+            <button type="button" class="btn-emerald" data-biz-inquire="SignBoard (Business Visibility)">Inquire About SignBoard</button>
+          </div>
+        </article>
+      </div>
+
+      <!-- Business Inquiry Form -->
+      <div class="card" id="business-inquiry-card">
+        <div class="contact-grid">
+          <div class="contact-box business-contact-box">
+            <span class="eyebrow">📬 Direct Business Desk</span>
+            <h3 style="margin:0;">Tell Leah what you’re building</h3>
+            <p style="font-size:0.94rem;">Whether you need a clean SignBoard page, a central BusinessOS hub, or Role Boosters to automate repetitive steps, send a quick note below.</p>
+            <div>
+              <span style="font-size:0.8rem; font-weight:700; color:var(--emerald-dark); display:block; margin-bottom:0.3rem;">Direct Email:</span>
+              <div class="email-copy-row">
+                <span class="email-text" id="leah-email-biz">doyenwilfred@gmail.com</span>
+                <button type="button" class="btn-mint" id="btn-copy-email-biz" style="min-height:36px; padding:0.35rem 0.75rem; font-size:0.82rem;">📋 Copy</button>
+              </div>
+            </div>
+            <div id="biz-drafts-wrap" class="hidden">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <strong style="font-size:0.86rem; color:var(--plum-deep);">💾 Saved Browser Drafts</strong>
+                <span id="biz-drafts-count" style="font-size:0.78rem; color:var(--plum-muted);">0 saved</span>
+              </div>
+              <div class="jar-list" id="biz-drafts-list"></div>
+            </div>
+          </div>
+
+          <form id="biz-inquiry-form">
+            <div class="form-group">
+              <label for="biz-name">Your Name / Business Name</label>
+              <input type="text" id="biz-name" placeholder="e.g., Maya · Studio North" required />
+            </div>
+            <div class="form-group">
+              <label for="biz-email">Reply Email</label>
+              <input type="email" id="biz-email" placeholder="maya@studionorth.com" required />
+            </div>
+            <div class="form-group">
+              <label for="biz-topic">Service Area</label>
+              <select id="biz-topic">
+                <option value="SignBoard (Business Visibility)">SignBoard (Business Visibility)</option>
+                <option value="OS Setup / BusinessOS">OS Setup / BusinessOS</option>
+                <option value="Role Boosters (Workflows)">Role Boosters (Workflows)</option>
+                <option value="LeahAssist (Virtual Assistance)">LeahAssist (Virtual Assistance)</option>
+                <option value="Custom Bundle">Custom Bundle</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="biz-message">What would make your week run smoother?</label>
+              <textarea id="biz-message" placeholder="Share a quick overview of your current bottleneck or goals..." required></textarea>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:0.6rem;">
+              <button type="submit" class="btn-emerald">📋 Copy &amp; Log Inquiry</button>
+              <button type="button" class="btn-soft" id="btn-biz-save-draft">💾 Save Draft Locally</button>
+            </div>
+            <div id="biz-status" class="status-banner hidden" role="status"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         VIEW 4: INTERACTIVE EXPLORATION MAP ("THE LAND OF LEAHOS")
+         ===================================================================== -->
+    <section class="view-section hidden" id="view-map" aria-labelledby="map-heading">
+      <div class="section-header-block">
+        <span class="eyebrow eyebrow-plum">🗺️ Interactive Trail</span>
+        <h2 id="map-heading">The Land of LeahOS</h2>
+        <p class="section-subcopy">Tap any landmark along the path to explore its room, earn Wonder Tokens, and collect pocket trinkets.</p>
+      </div>
+
+      <div class="map-stats-bar">
+        <div class="stat-pills">
+          <span class="stat-pill">✨ Wonder Tokens: <strong id="map-tokens">0</strong></span>
+          <span class="stat-pill">📍 Stops Explored: <strong id="map-visited">1</strong> / 8</span>
+          <span class="stat-pill">🎒 Trinkets: <strong id="map-trinkets-count">0</strong></span>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+          <button type="button" class="btn-mint" id="btn-map-trinket">🎁 Find a Trinket</button>
+          <button type="button" class="btn-soft" id="btn-map-cuddle">🤗 Deploy Cuddle</button>
+        </div>
+      </div>
+
+      <div class="world-frame">
+        <svg class="world-svg" viewBox="0 0 900 400" role="img" aria-label="Interactive map of The Land of LeahOS with 8 stops">
+          <defs>
+            <linearGradient id="meadowGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#f3ebff" />
+              <stop offset="52%" stop-color="#e3f6ea" />
+              <stop offset="100%" stop-color="#efe6ff" />
+            </linearGradient>
+          </defs>
+          <rect width="900" height="400" fill="url(#meadowGrad)" />
+          <path d="M 110 125 Q 165 240 225 300 T 335 110 T 445 290 T 565 115 T 675 325 T 785 215 L 775 80"
+                fill="none" stroke="#ffffff" stroke-width="16" stroke-linecap="round" opacity="0.85" />
+          <path d="M 110 125 Q 165 240 225 300 T 335 110 T 445 290 T 565 115 T 675 325 T 785 215 L 775 80"
+                fill="none" stroke="#8b72b0" stroke-width="4" stroke-dasharray="10 10" stroke-linecap="round" />
+
+          <!-- 8 Landmarks -->
+          <g class="map-landmark visited-node active-node" id="node-burrow" data-place="burrow" tabindex="0" role="button" aria-label="Cozy Burrow">
+            <circle class="node-ring" cx="110" cy="125" r="30" fill="#ffffff" stroke="#654d86" stroke-width="3" />
+            <text class="map-emoji" x="110" y="133">🏡</text>
+            <text class="map-label" x="110" y="172">Cozy Burrow</text>
+            <text class="map-sublabel" x="110" y="185">Home Base</text>
+          </g>
+
+          <g class="map-landmark" id="node-study" data-place="study" tabindex="0" role="button" aria-label="Study Tracker">
+            <circle class="node-ring" cx="225" cy="300" r="30" fill="#ffffff" stroke="#654d86" stroke-width="3" />
+            <text class="map-emoji" x="225" y="308">⏱️</text>
+            <text class="map-label" x="225" y="347">Study Tracker</text>
+            <text class="map-sublabel" x="225" y="360">Study &amp; Focus</text>
+          </g>
+
+          <g class="map-landmark" id="node-plan" data-place="plan" tabindex="0" role="button" aria-label="Leah Plan">
+            <circle class="node-ring" cx="335" cy="110" r="30" fill="#ffffff" stroke="#654d86" stroke-width="3" />
+            <text class="map-emoji" x="335" y="118">🗓️</text>
+            <text class="map-label" x="335" y="157">Leah Plan</text>
+            <text class="map-sublabel" x="335" y="170">Soft Planning</text>
+          </g>
+
+          <g class="map-landmark" id="node-nourish" data-place="nourish" tabindex="0" role="button" aria-label="Leah Nourish">
+            <circle class="node-ring" cx="445" cy="290" r="30" fill="#ffffff" stroke="#654d86" stroke-width="3" />
+            <text class="map-emoji" x="445" y="298">🍵</text>
+            <text class="map-label" x="445" y="337">Leah Nourish</text>
+            <text class="map-sublabel" x="445" y="350">Mindful Eating</text>
+          </g>
+
+          <g class="map-landmark" id="node-lagom" data-place="lagom" tabindex="0" role="button" aria-label="Leah Lagom">
+            <circle class="node-ring" cx="565" cy="115" r="30" fill="#ffffff" stroke="#654d86" stroke-width="3" />
+            <text class="map-emoji" x="565" y="123">🌿</text>
+            <text class="map-label" x="565" y="162">Leah Lagom</text>
+            <text class="map-sublabel" x="565" y="175">Procrastination</text>
+          </g>
+
+          <g class="map-landmark" id="node-runway" data-place="runway" tabindex="0" role="button" aria-label="AuDHD Runway">
+            <circle class="node-ring" cx="675" cy="325" r="30" fill="#ffffff" stroke="#654d86" stroke-width="3" />
+            <text class="map-emoji" x="675" y="333">🛫</text>
+            <text class="map-label" x="675" y="372">AuDHD Runway</text>
+            <text class="map-sublabel" x="675" y="385">Focus Takeoff</text>
+          </g>
+
+          <g class="map-landmark" id="node-buddy" data-place="buddy" tabindex="0" role="button" aria-label="LeahBuddy">
+            <circle class="node-ring" cx="785" cy="215" r="30" fill="#ffffff" stroke="#654d86" stroke-width="3" />
+            <text class="map-emoji" x="785" y="223">🧩</text>
+            <text class="map-label" x="785" y="262">LeahBuddy</text>
+            <text class="map-sublabel" x="785" y="275">Task Slicer</text>
+          </g>
+
+          <g class="map-landmark" id="node-moon" data-place="moon" tabindex="0" role="button" aria-label="Moonlight Nook">
+            <circle class="node-ring" cx="775" cy="80" r="30" fill="#ffffff" stroke="#654d86" stroke-width="3" />
+            <text class="map-emoji" x="775" y="88">🌙</text>
+            <text class="map-label" x="775" y="127">Moonlight Nook</text>
+            <text class="map-sublabel" x="775" y="140">Tiny Blog</text>
+          </g>
+
+          <!-- Traveling Duo Marker -->
+          <g class="traveler-group" id="map-travelers" transform="translate(110, 125)">
+            <circle cx="0" cy="-28" r="16" fill="#3c214e" stroke="#ffffff" stroke-width="2" />
+            <text x="0" y="-23" font-size="14" text-anchor="middle">🐕🧸</text>
+          </g>
+        </svg>
+      </div>
+
+      <!-- 1. Description under the map (Stop Room Panel) -->
+      <article class="stop-room-panel" id="stop-room-panel" aria-live="polite">
+        <div class="room-topbar">
+          <div>
+            <span class="eyebrow eyebrow-plum" id="room-eyebrow" style="margin-bottom:0.35rem;">🧸 Personal Ecosystem Hub</span>
+            <h3 id="room-title" style="margin:0; font-size:1.45rem;">🏡 Cozy Burrow — Home Base &amp; Hub</h3>
+          </div>
+          <div class="room-nav-cluster">
+            <span id="room-stop-counter" style="font-size:0.82rem; font-weight:800; color:var(--plum-muted); margin-right:0.35rem;">Stop 1 of 8</span>
+            <button type="button" class="btn-soft" id="btn-room-prev" style="min-height:38px; padding:0.4rem 0.75rem;">← Prev</button>
+            <button type="button" class="btn-soft" id="btn-room-next" style="min-height:38px; padding:0.4rem 0.75rem;">Next →</button>
+          </div>
+        </div>
+
+        <div class="room-host-box">
+          <div class="room-host-avatar" id="room-host-avatar">🧸🎀</div>
+          <div>
+            <div id="room-host-name" style="font-size:0.78rem; font-weight:800; text-transform:uppercase; letter-spacing:0.06em; color:var(--emerald); margin-bottom:0.25rem;">
+              Mr Plushie 🧸🎀 · Personal Ecosystem Host
+            </div>
+            <p id="room-host-speech" style="font-weight:700; color:var(--plum-deep); margin-bottom:0.45rem;"></p>
+            <p id="room-detail-desc" style="font-size:0.95rem; color:var(--ink); margin:0;"></p>
+          </div>
+        </div>
+
+        <div class="room-interactive-box">
+          <strong id="room-widget-title" style="font-size:0.9rem; color:var(--plum-deep);">✨ Cozy Burrow Room Check-In:</strong>
+          <div class="room-chip-row" id="room-widget-controls"></div>
+          <p id="room-widget-feedback" style="font-size:0.9rem; font-weight:600; color:var(--emerald-dark); margin:0;"></p>
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; justify-content:flex-end; gap:0.6rem;">
+          <button type="button" class="btn-plum" id="btn-room-launch">✨ View All 6 Personal Apps</button>
+        </div>
+      </article>
+
+      <!-- 2. Trinkets & 3. Explorer's Pocket Log -->
+      <div class="trinkets-log-deck">
+        <div class="card">
+          <span class="eyebrow eyebrow-plum">🎒 Satchel</span>
+          <h3 style="margin:0 0 0.3rem;">Collected Trinkets</h3>
+          <p style="font-size:0.9rem; color:var(--plum-rich);">Tap “Find a Trinket” while exploring to gather pocket keepsakes and complete trios.</p>
+          <div class="trinket-shelf" id="trinket-shelf"></div>
+
+          <div class="set-bonus-strip" id="set-bonus-strip"></div>
+
+          <div class="envelope-callout hidden" id="envelope-callout">
+            <div>
+              <strong id="envelope-callout-title" style="display:block; color:var(--plum-deep);">💌 You found a Sealed Lavender Envelope!</strong>
+              <span id="envelope-callout-sub" style="font-size:0.84rem; color:var(--plum-rich);">Scratch off the foil to reveal your exclusive LeahOS reward tier.</span>
+            </div>
+            <button type="button" class="btn-plum" id="btn-open-envelope">💌 Scratch Envelope</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <span class="eyebrow">📜 Trail Notes</span>
+          <h3 style="margin:0 0 0.3rem;">Explorer’s Pocket Log</h3>
+          <div id="earned-titles-row" style="display:flex; flex-wrap:wrap; gap:0.4rem; margin-bottom:0.5rem;"></div>
+          <ul class="chronicle-list" id="map-chronicle"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         VIEW 5: BURROW DASH MAZE GAME
+         ===================================================================== -->
+    <section class="view-section hidden" id="view-maze" aria-labelledby="maze-heading">
+      <div class="section-header-block">
+        <span class="eyebrow eyebrow-plum">🌀 Mini-Game</span>
+        <h2 id="maze-heading">Burrow Dash</h2>
+        <p class="section-subcopy">Guide Dave &amp; Mr Plushie through 3 cozy mazes. Collect all 5 sparkles to wake up the bottom-right portal.</p>
+      </div>
+
+      <div class="maze-stage">
+        <div class="maze-layout">
+          <div>
+            <div class="canvas-shell">
+              <canvas id="burrowCanvas" width="468" height="324" aria-label="Burrow Dash Maze Game Canvas"></canvas>
+            </div>
+            <div class="maze-hud">
+              <span id="maze-level-label">🌿 Level 1 · Meadow Path</span>
+              <span id="maze-sparkle-label">✨ 0 / 5 sparkles · 🔒 Portal sleeping</span>
+            </div>
+            <div class="maze-speech" id="maze-speech" role="status">
+              “Dave and Mr Plushie are ready! Scoop up all 5 sparkles to wake up the portal in the bottom-right corner. 🐕🧸✨”
+            </div>
+          </div>
+
+          <div class="dpad-panel">
+            <p style="font-size:0.86rem; font-weight:700; color:var(--plum-rich); text-align:center; margin:0;">
+              Use Arrow Keys, WASD, Swipe, or D-Pad:
+            </p>
+            <div class="dpad-grid" role="group" aria-label="Maze directional controls">
+              <button type="button" class="dpad-btn dpad-up" data-maze-move="0,-1" aria-label="Move Up">↑</button>
+              <button type="button" class="dpad-btn dpad-left" data-maze-move="-1,0" aria-label="Move Left">←</button>
+              <button type="button" class="dpad-btn dpad-down" data-maze-move="0,1" aria-label="Move Down">↓</button>
+              <button type="button" class="dpad-btn dpad-right" data-maze-move="1,0" aria-label="Move Right">→</button>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:0.5rem; width:100%;">
+              <button type="button" class="btn-soft" id="btn-maze-restart">↺ Restart Level</button>
+              <button type="button" class="btn-mint" id="btn-maze-new">🌱 Back to Level 1</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         VIEW 6: DEDICATED CONTACT PAGE
+         ===================================================================== -->
+    <section class="view-section hidden" id="view-contact" aria-labelledby="contact-heading">
+      <div class="section-header-block">
+        <span class="eyebrow">✉️ Say Hello</span>
+        <h2 id="contact-heading">Contact Leah</h2>
+        <p class="section-subcopy">Questions about Personal Suite tools, Business Suite setups, or privacy requests? Send a direct note below.</p>
+      </div>
+
+      <div class="card">
+        <div class="contact-grid">
+          <div class="contact-box">
+            <span class="eyebrow eyebrow-plum">📬 Direct Inbox</span>
+            <h3 style="margin:0;">Reach out anytime</h3>
+            <p style="font-size:0.94rem;">Whether you have a quick question about an app, want to collaborate, or need your email removed from records, your message goes straight to Leah.</p>
+            <div>
+              <span style="font-size:0.8rem; font-weight:700; color:var(--plum-deep); display:block; margin-bottom:0.3rem;">Email Address:</span>
+              <div class="email-copy-row">
+                <span class="email-text" id="leah-email-contact">doyenwilfred@gmail.com</span>
+                <button type="button" class="btn-soft" id="btn-copy-email-contact" style="min-height:36px; padding:0.35rem 0.75rem; font-size:0.82rem;">📋 Copy</button>
+              </div>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:0.5rem; margin-top:0.25rem;">
+              <a href="testimonials.html" class="btn btn-mint" style="min-height:38px; padding:0.4rem 0.85rem; font-size:0.84rem;">💬 Leave a Testimonial</a>
+              <a href="blog.html" class="btn btn-soft" style="min-height:38px; padding:0.4rem 0.85rem; font-size:0.84rem;">📝 Read Tiny Blog</a>
+            </div>
+          </div>
+
+          <form id="contact-form">
+            <div class="form-group">
+              <label for="contact-name">Your Name</label>
+              <input type="text" id="contact-name" placeholder="Your name" required />
+            </div>
+            <div class="form-group">
+              <label for="contact-email">Your Email</label>
+              <input type="email" id="contact-email" placeholder="you@example.com" required />
+            </div>
+            <div class="form-group">
+              <label for="contact-subject">Subject</label>
+              <select id="contact-subject">
+                <option value="General Hello">General Hello</option>
+                <option value="Personal Suite Question">Personal Suite Question</option>
+                <option value="Business Suite Inquiry">Business Suite Inquiry</option>
+                <option value="Remove My Email">Remove My Email</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="contact-message">Message</label>
+              <textarea id="contact-message" placeholder="Write your message here..." required></textarea>
+            </div>
+            <button type="submit" class="btn-plum" id="btn-submit-contact">✉️ Send Message</button>
+            <div id="contact-status" class="status-banner hidden" role="status"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Companion Micro-Event Toast (Map View Only) -->
+  <div class="companion-toast hidden" id="companion-toast" role="status" aria-live="polite">
+    <div class="companion-toast-avatar" id="companion-toast-avatar">🐕</div>
+    <div style="flex:1; min-width:0;">
+      <div id="companion-toast-speaker" style="font-size:0.75rem; font-weight:800; color:var(--emerald); text-transform:uppercase; letter-spacing:0.05em;">
+        Dave 🐕 · Trail Note
+      </div>
+      <p id="companion-toast-text" style="font-size:0.88rem; font-weight:600; color:var(--plum-deep); margin:0.2rem 0 0;"></p>
+    </div>
+    <button type="button" class="btn-ghost" id="btn-close-toast" aria-label="Dismiss notification" style="min-height:32px; padding:0.2rem 0.45rem;">✕</button>
+  </div>
+
+  <!-- =======================================================================
+       SEALED LAVENDER ENVELOPE SCRATCH CARD MODAL
+       ======================================================================= -->
+  <div class="legal-modal-backdrop hidden" id="envelope-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="envelope-modal-title">
+    <div class="envelope-modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:0.75rem;">
+        <div>
+          <span class="eyebrow eyebrow-plum" style="margin-bottom:0.35rem;">💌 Satchel Discovery</span>
+          <h3 id="envelope-modal-title" style="margin:0; font-size:1.45rem;">Sealed Lavender Envelope</h3>
+        </div>
+        <button type="button" class="btn-soft" id="btn-close-envelope-modal" style="min-height:38px; padding:0.35rem 0.75rem;">✕ Close</button>
+      </div>
+
+      <p id="envelope-intro-copy" style="font-size:0.92rem; color:var(--plum-rich); margin:0;">
+        Rub your finger or cursor across the lavender foil below to reveal your reward tier (clear 60%+ to unlock your claim form).
+      </p>
+
+      <div class="scratch-stage">
+        <div class="scratch-underlay tier-gold" id="scratch-underlay">
+          <span class="scratch-tier-badge" id="scratch-tier-badge">🥇 Gold Scratch Card</span>
+          <div class="scratch-discount-big" id="scratch-discount-text">20% OFF</div>
+          <div class="scratch-scope-notice" id="scratch-scope-notice">Valid on all offerings — Personal Apps &amp; Business Services</div>
+        </div>
+        <canvas id="scratchCanvas" width="480" height="190" tabindex="0" aria-label="Scratch off lavender foil to reveal your reward"></canvas>
+      </div>
+
+      <div class="scratch-progress-row">
+        <span id="scratch-progress-label">Foil cleared: 0% (60% needed)</span>
+        <button type="button" class="btn-mint" id="btn-scratch-assist" style="min-height:34px; padding:0.3rem 0.75rem; font-size:0.8rem;">✨ Quick Scratch</button>
+      </div>
+
+      <form id="reward-claim-form" class="hidden" style="display:flex; flex-direction:column; gap:0.25rem;">
+        <div class="form-group">
+          <label for="reward-offering">Choose Your Eligible Offering</label>
+          <select id="reward-offering"></select>
+        </div>
+        <div class="form-group">
+          <label for="reward-email">Your Email Address</label>
+          <input type="email" id="reward-email" placeholder="you@example.com" required />
+        </div>
+        <div class="form-group">
+          <label for="reward-whatsapp">WhatsApp Number (with country code)</label>
+          <input type="text" id="reward-whatsapp" placeholder="+91 98765 43210" required />
+        </div>
+        <div id="reward-claim-error" class="status-banner hidden" style="background:#fff0f0; border-color:#f3b8b8; color:#8a1f1f; margin-bottom:0.65rem;"></div>
+        <button type="submit" class="btn-emerald" id="btn-lock-reward">🔒 Lock In My Reward</button>
+      </form>
+
+      <div class="reward-receipt-box hidden" id="reward-receipt-box">
+        <strong id="receipt-headline" style="font-size:1.05rem;">✅ Reward Locked In!</strong>
+        <p id="receipt-main-msg" style="font-size:0.9rem; margin:0;"></p>
+        <div id="receipt-meta" style="font-size:0.84rem; margin-top:0.35rem; display:flex; flex-direction:column; gap:0.2rem;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       LEGAL MODAL (TERMS OF SERVICE & PRIVACY POLICY)
+       ======================================================================= -->
+  <div class="legal-modal-backdrop hidden" id="legal-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="legal-modal-title">
+    <div class="legal-modal-card">
+      <div class="legal-modal-header">
+        <div>
+          <span class="eyebrow eyebrow-plum" id="legal-modal-eyebrow" style="margin-bottom:0.3rem;">📜 Terms of Service</span>
+          <h2 id="legal-modal-title" style="margin:0; font-size:1.45rem;">LeahOS Terms of Service</h2>
+        </div>
+        <button type="button" class="btn-soft" id="btn-close-legal-modal" style="min-height:38px; padding:0.35rem 0.75rem;">✕ Close</button>
+      </div>
+      <div class="legal-body" id="legal-modal-body"></div>
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:0.5rem; padding-top:0.75rem; border-top:1px solid var(--lav-border);">
+        <div style="display:flex; gap:0.5rem;">
+          <button type="button" class="btn-soft" id="btn-switch-tos" style="min-height:38px; padding:0.35rem 0.75rem; font-size:0.84rem;">📜 Terms</button>
+          <button type="button" class="btn-soft" id="btn-switch-privacy" style="min-height:38px; padding:0.35rem 0.75rem; font-size:0.84rem;">🛡️ Privacy</button>
+        </div>
+        <button type="button" class="btn-plum" id="btn-done-legal-modal" style="min-height:38px; padding:0.35rem 0.9rem; font-size:0.84rem;">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       SITE FOOTER
+       ======================================================================= -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-top-row">
+        <div>
+          <strong style="color:#ffffff; font-family:var(--font-serif); font-size:1.15rem;">LeahOS</strong>
+          <span style="display:block; font-size:0.84rem; opacity:0.88;">Personal Ecosystem &amp; Business Suite</span>
+        </div>
+        <div class="footer-links">
+          <button type="button" data-go-view="home">🏡 Home</button>
+          <button type="button" data-go-view="ecosystem">🧸 Personal Suite</button>
+          <button type="button" data-go-view="business">💼 Business Suite</button>
+          <button type="button" data-go-view="map">🗺️ Map</button>
+          <button type="button" data-go-view="maze">🌀 Burrow Dash</button>
+          <a href="testimonials.html" class="btn" style="background:rgba(255,255,255,0.1); color:#ffffff; min-height:38px; padding:0.45rem 0.85rem; font-size:0.84rem; box-shadow:none;">💬 Testimonials</a>
+          <a href="blog.html" class="btn" style="background:rgba(255,255,255,0.1); color:#ffffff; min-height:38px; padding:0.45rem 0.85rem; font-size:0.84rem; box-shadow:none;">📝 Tiny Blog</a>
+          <button type="button" data-go-view="contact">✉️ Contact</button>
+        </div>
+      </div>
+
+      <div class="footer-legal-row">
+        <span>© 2026 LeahOS · Built for calm clarity.</span>
+        <div class="footer-legal-links">
+          <button type="button" id="btn-open-tos">📜 Terms of Service</button>
+          <button type="button" id="btn-open-privacy">🛡️ Privacy Policy</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =======================================================================
+       FIREBASE AUTH & FIRESTORE SDK + APP SCRIPT
+       ======================================================================= -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="app_2.js"></script>
+</body>
+</html>
