@@ -1653,6 +1653,118 @@
     .blog-body-full p {
       white-space: pre-wrap;
     }
+/* =========================================================================
+       WORDPRESS.COM HEADLESS CONTENT & DOWNLOAD BUTTON THEME INHERITANCE
+       ========================================================================= */
+    .wp-post-excerpt,
+    .blog-body-full {
+      font-family: var(--font-sans);
+      color: var(--ink);
+      line-height: 1.7;
+    }
+
+    .blog-body-full h1,
+    .blog-body-full h2,
+    .blog-body-full h3,
+    .blog-body-full h4 {
+      font-family: var(--font-serif);
+      color: var(--plum-deep);
+      margin: 1.25rem 0 0.5rem;
+      line-height: 1.25;
+    }
+
+    .blog-body-full p {
+      white-space: normal;
+      margin: 0 0 1rem;
+    }
+
+    .blog-body-full a:not(.wp-block-button__link):not(.wp-block-file__button):not(.more-link) {
+      color: var(--emerald-dark);
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .blog-body-full blockquote,
+    .blog-body-full .wp-block-quote {
+      margin: 1rem 0;
+      padding: 0.85rem 1.1rem;
+      background: var(--lav-bg);
+      border-left: 4px solid var(--plum-med);
+      border-radius: 0 14px 14px 0;
+      color: var(--plum-rich);
+      font-style: italic;
+    }
+
+    .blog-body-full ul,
+    .blog-body-full ol {
+      padding-left: 1.35rem;
+      margin: 0 0 1rem;
+    }
+
+    .blog-body-full img {
+      max-width: 100%;
+      height: auto;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--lav-border);
+      margin: 0.75rem 0;
+    }
+
+    /* WordPress Buttons, File Blocks (PDFs/Downloads) & More Links -> myland Emerald/Plum Buttons */
+    .blog-body-full .wp-block-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin: 1rem 0;
+    }
+
+    .blog-body-full .wp-block-file {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.85rem 1.05rem;
+      margin: 1rem 0;
+      background: var(--mint-bg);
+      border: 1px solid var(--mint-soft);
+      border-radius: var(--radius-md);
+      font-weight: 700;
+      color: var(--plum-deep);
+    }
+
+    .blog-body-full .wp-block-button__link,
+    .blog-body-full .wp-block-file__button {
+      font-family: var(--font-sans) !important;
+      font-size: 0.92rem !important;
+      font-weight: 700 !important;
+      background: var(--emerald) !important;
+      color: #ffffff !important;
+      border: 0 !important;
+      border-radius: var(--radius-md) !important;
+      padding: 0.68rem 1.15rem !important;
+      min-height: 44px;
+      display: inline-flex !important;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      text-decoration: none !important;
+      box-shadow: 0 4px 0 var(--emerald-dark) !important;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+    }
+
+    .blog-body-full .wp-block-button__link:hover,
+    .blog-body-full .wp-block-file__button:hover {
+      background: #2f8359 !important;
+      box-shadow: 0 6px 0 var(--emerald-dark) !important;
+      transform: translateY(-2px);
+    }
+
+    /* Hide WP's auto-injected inline "Continue reading" anchor inside excerpt so your styled Read More button handles toggling */
+    .wp-post-excerpt .more-link,
+    .wp-post-excerpt .link-more {
+      display: none !important;
+    }
 
     /* =========================================================================
        FOOTER & COMPACT ADMIN BAR + LEGAL MODALS
