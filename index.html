@@ -231,115 +231,61 @@
     </section>
 
     <!-- =====================================================================
-         VIEW 3: BUSINESS SUITE (STRICTLY COMPANION-FREE)
+         VIEW 3: BUSINESS SUITE (STRICTLY COMPANION-FREE | DIRECT LINKS TO DEDICATED SITES)
          ===================================================================== -->
+
     <section class="view-section hidden" id="view-business" aria-labelledby="biz-heading">
       <div class="business-suite-hero">
         <div>
           <span class="eyebrow">💼 LeahOS Business Suite</span>
-          <h2 id="biz-heading" style="margin:0 0 0.35rem;">Structured workflows, operations &amp; web visibility</h2>
-          <p class="section-subcopy">Practical, done-with-you setups that remove repetitive admin and give your business a clean digital storefront.</p>
+          <h2 id="biz-heading" style="margin:0 0 0.35rem;">Stop leaking leads, time, and sanity to messy backend work.</h2>
+          <p class="section-subcopy">When everything depends on your memory and manual hustle, growth feels like punishment.</p>
         </div>
-        <a href="#business-inquiry-card" class="btn btn-emerald">✉️ Start a Business Inquiry</a>
+        <button type="button" class="btn-emerald" data-go-view="contact">✉️ Custom Setup Inquiry</button>
       </div>
 
       <div class="three-card-grid">
         <article class="app-tile business-tile">
           <div>
             <div class="tile-meta-row">
-              <span class="tile-category">⚡ Workflow Automation</span>
-              <span class="app-status-pill status-live">Available</span>
+              <span class="tile-category">⚡ Workflow Relief</span>
+              <span class="app-status-pill status-live">Live</span>
             </div>
             <h3>Role Boosters</h3>
-            <p>Streamline repetitive follow-ups, intake forms, and routine handoffs so your team spends less time copy-pasting and more time serving clients.</p>
+            <p>Good leads go cold because you replied two days late—and your evenings vanish into repetitive admin you never get paid for. Take yourself off bottleneck duty.</p>
           </div>
           <div class="tile-action-row">
-            <button type="button" class="btn-emerald" data-biz-inquire="Role Boosters (Workflows)">Inquire About Role Boosters</button>
+            <a href="YOUR_ROLE_BOOSTERS_URL" target="_blank" rel="noopener noreferrer" class="btn btn-emerald">Stop Losing Hours →</a>
           </div>
         </article>
 
         <article class="app-tile business-tile">
           <div>
             <div class="tile-meta-row">
-              <span class="tile-category">🗂️ Operations &amp; Workspace</span>
-              <span class="app-status-pill status-live">Available</span>
+              <span class="tile-category">🗂️ Operational Sanity</span>
+              <span class="app-status-pill status-live">Live</span>
             </div>
             <h3>BusinessOS</h3>
-            <p>Centralize clients, active projects, SOPs, and delivery checklists inside one calm, easy-to-navigate operating hub tailored to how you work.</p>
+            <p>A client message is buried in WhatsApp, a deadline is on a sticky note, and you're terrified of dropping the ball on someone who already paid you. End the constant mental scramble.</p>
           </div>
           <div class="tile-action-row">
-            <button type="button" class="btn-emerald" data-biz-inquire="OS Setup / BusinessOS">Inquire About BusinessOS</button>
+            <a href="YOUR_BUSINESSOS_URL" target="_blank" rel="noopener noreferrer" class="btn btn-emerald">Fix the Chaos →</a>
           </div>
         </article>
 
         <article class="app-tile business-tile">
           <div>
             <div class="tile-meta-row">
-              <span class="tile-category">🪟 Storefront &amp; Presence</span>
-              <span class="app-status-pill status-live">Available</span>
+              <span class="tile-category">🪟 Credibility &amp; Reach</span>
+              <span class="app-status-pill status-live">Live</span>
             </div>
             <h3>SignBoard</h3>
-            <p>A crisp, fast, mobile-ready web storefront that clearly communicates what you offer, builds instant trust, and turns visitors into inquiries.</p>
+            <p>People check you out online, can't tell if you're legit or what you actually charge, and quietly hire your competitor instead. Stop losing buyers before they ever message you.</p>
           </div>
           <div class="tile-action-row">
-            <button type="button" class="btn-emerald" data-biz-inquire="SignBoard (Business Visibility)">Inquire About SignBoard</button>
+            <a href="YOUR_SIGNBOARD_URL" target="_blank" rel="noopener noreferrer" class="btn btn-emerald">Stop Losing Buyers →</a>
           </div>
         </article>
-      </div>
-
-      <!-- Business Inquiry Form -->
-      <div class="card" id="business-inquiry-card">
-        <div class="contact-grid">
-          <div class="contact-box business-contact-box">
-            <span class="eyebrow">📬 Direct Business Desk</span>
-            <h3 style="margin:0;">Tell Leah what you’re building</h3>
-            <p style="font-size:0.94rem;">Whether you need a clean SignBoard page, a central BusinessOS hub, or Role Boosters to automate repetitive steps, send a quick note below.</p>
-            <div>
-              <span style="font-size:0.8rem; font-weight:700; color:var(--emerald-dark); display:block; margin-bottom:0.3rem;">Direct Email:</span>
-              <div class="email-copy-row">
-                <span class="email-text" id="leah-email-biz">doyenwilfred@gmail.com</span>
-                <button type="button" class="btn-mint" id="btn-copy-email-biz" style="min-height:36px; padding:0.35rem 0.75rem; font-size:0.82rem;">📋 Copy</button>
-              </div>
-            </div>
-            <div id="biz-drafts-wrap" class="hidden">
-              <div style="display:flex; justify-content:space-between; align-items:center;">
-                <strong style="font-size:0.86rem; color:var(--plum-deep);">💾 Saved Browser Drafts</strong>
-                <span id="biz-drafts-count" style="font-size:0.78rem; color:var(--plum-muted);">0 saved</span>
-              </div>
-              <div class="jar-list" id="biz-drafts-list"></div>
-            </div>
-          </div>
-
-          <form id="biz-inquiry-form">
-            <div class="form-group">
-              <label for="biz-name">Your Name / Business Name</label>
-              <input type="text" id="biz-name" placeholder="e.g., Maya · Studio North" required />
-            </div>
-            <div class="form-group">
-              <label for="biz-email">Reply Email</label>
-              <input type="email" id="biz-email" placeholder="maya@studionorth.com" required />
-            </div>
-            <div class="form-group">
-              <label for="biz-topic">Service Area</label>
-              <select id="biz-topic">
-                <option value="SignBoard (Business Visibility)">SignBoard (Business Visibility)</option>
-                <option value="OS Setup / BusinessOS">OS Setup / BusinessOS</option>
-                <option value="Role Boosters (Workflows)">Role Boosters (Workflows)</option>
-                <option value="LeahAssist (Virtual Assistance)">LeahAssist (Virtual Assistance)</option>
-                <option value="Custom Bundle">Custom Bundle</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label for="biz-message">What would make your week run smoother?</label>
-              <textarea id="biz-message" placeholder="Share a quick overview of your current bottleneck or goals..." required></textarea>
-            </div>
-            <div style="display:flex; flex-wrap:wrap; gap:0.6rem;">
-              <button type="submit" class="btn-emerald">📋 Copy &amp; Log Inquiry</button>
-              <button type="button" class="btn-soft" id="btn-biz-save-draft">💾 Save Draft Locally</button>
-            </div>
-            <div id="biz-status" class="status-banner hidden" role="status"></div>
-          </form>
-        </div>
       </div>
     </section>
 
