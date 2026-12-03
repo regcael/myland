@@ -1,17 +1,4 @@
-
-
-  <!-- =======================================================================
-       FIREBASE AUTH & FIRESTORE SDK (SERVER-SIDE ADMIN + LIVE TINY BLOG)
-       ======================================================================= -->
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-
-  <!-- =======================================================================
-       INTERACTIVE LOGIC (VANILLA JS + FIREBASE ADMIN + GSHEET TESTIMONIALS)
-       ======================================================================= -->
-  <script>
-    (() => {
+(() => {
       'use strict';
 
       const $ = (id) => document.getElementById(id);
@@ -3151,4 +3138,4 @@
       // Always default to the clean Welcome/Hero landing page on initial load
       switchView('home');
     })();
-  </script>
+
