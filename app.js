@@ -3135,7 +3135,8 @@
 
       syncAdminUI();
 
-      // Always default to the clean Welcome/Hero landing page on initial load
-      switchView('home');
+     // Open requested hash view (#map, #maze, etc.) or default to Welcome/Hero
+      const initialHashView = window.location.hash.replace('#', '').trim();
+      switchView(VIEWS.includes(initialHashView) ? initialHashView : 'home');
     })();
 
