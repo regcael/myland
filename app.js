@@ -846,7 +846,7 @@
           hostName: 'Dave 🐕 · Runway Ground Crew',
           x: 675,
           y: 325,
-          speech: '“Brains aren’t light switches—they need a smooth runway! AuDHD Runway is warming up on the tarmac and will be free!”',
+          speech: '“You crashed again, and now you are calling yourself lazy. Check how overloaded you really are, calm your space, take one tiny step, and rest without guilt. It is not a character flaw. Your setup just needs adjusting. Brains aren’t light switches—they need a smooth runway! AuDHD Runway is warming up on the tarmac and will be free!”',
           desc: 'Coming soon (free): AuDHD Runway creates a low-friction transition ramp so neurodivergent brains can shift gears cleanly without jarring context-switch crashes.',
           widgetTitle: '🛫 Preview a Runway pre-flight check:',
           widgetOptions: [
@@ -866,7 +866,7 @@
           hostName: 'Dave 🐕 · Task Slicer Co-Pilot',
           x: 785,
           y: 215,
-          speech: '“Executive or decision paralysis hitting hard? LeahBuddy slices giant fuzzy mountains into tiny, bite-sized first moves!”',
+          speech: '“The task is so big you do not know where to start? Executive or decision paralysis hitting hard? LeahBuddy slices giant fuzzy mountains into tiny, bite-sized first moves!”',
           desc: 'Coming soon (paid): LeahBuddy is a dedicated Task Slicer built for moments when executive dysfunction or decision paralysis hits and you are unsure where to even begin.',
           widgetTitle: '🧩 Preview how LeahBuddy slices a stuck task:',
           widgetOptions: [
