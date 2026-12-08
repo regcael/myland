@@ -483,8 +483,8 @@
           const v = btn.dataset.view;
           switchView(v);
           if (v === 'ecosystem') {
-            daveSay('“Okay, while you’re here 👀 — explore all 6 personal tools from Study Tracker to LeahBuddy!”');
-            plushieSay('“*soft plushie hug* Take your time—no guilt spirals, small sessions count too.”');
+            daveSay('“Okay, while you’re here 👀  -  explore all 6 personal tools from Study Tracker to LeahBuddy!”');
+            plushieSay('“*soft plushie hug* Take your time-no guilt spirals, small sessions count too.”');
           } else if (v === 'map') {
             daveSay('“Tap any of the 8 stops on the Personal Map! Mr Plushie and I will guide you through every app.”');
           } else if (v === 'maze') {
@@ -528,7 +528,7 @@
         switchView('ecosystem');
         triggerDaveTailChase({ silentSpeech: true });
         triggerCuddlesGalore({ silentSpeech: true, countCuddle: false });
-        daveSay('“Stop 1/4: Welcome to the animated tour! I’m Dave 🐕—let’s check out Study Tracker, Leah Plan, Leah Nourish, Leah Lagom, AuDHD Runway, and LeahBuddy!”', true);
+        daveSay('“Stop 1/4: Welcome to the animated tour! I’m Dave 🐕-let’s check out Study Tracker, Leah Plan, Leah Nourish, Leah Lagom, AuDHD Runway, and LeahBuddy!”', true);
         plushieSay('“And I’m Mr Plushie 🧸🎀! Free cuddles galore while you explore your study era and gentle daily rhythms.”', false);
         window.scrollTo({ top: 0, behavior: 'smooth' });
       });
@@ -622,8 +622,8 @@
 
         if (!silentSpeech) {
           const zoomieLines = [
-            '“NYOOOM! Chasing my tail right now! Almost got it—WHOA dizzy doggo! 🐕🌀”',
-            '“BORK BORK! Tail-chase mode! Count how fast I spin—okay, getting dizzy!”',
+            '“NYOOOM! Chasing my tail right now! Almost got it. WHOA dizzy doggo! 🐕🌀”',
+            '“BORK BORK! Tail-chase mode! Count how fast I spin - okay, getting dizzy!”',
             '“*spins in a circle* Look at me go! Alright, settling back down now!”'
           ];
           const line = zoomieLines[daveIdx % zoomieLines.length];
@@ -672,7 +672,7 @@
         if (!silentSpeech) {
           const cuddleSpeeches = [
             '“*MEGA SQUISH* Cuddles galore! Sending warm mint-and-lavender hugs your way! 🧸🎀💚”',
-            '“*tight cozy squeeze* A soft hug for right now—zero rush, zero pressure.”',
+            '“*tight cozy squeeze* A soft hug for right now - zero rush, zero pressure.”',
             '“Mr Plushie 🎀 here with extra cuddles! You’re doing great.”',
             '“*softest plushie hug* Even Dave is giving a happy tail-wag from his spot! 🐕🧸”'
           ];
@@ -738,7 +738,7 @@
 
       const LANDMARKS = {
         burrow: {
-          title: '🏡 Cozy Burrow — Home Base & Hub',
+          title: '🏡 Cozy Burrow  -  Home Base & Hub',
           eyebrow: '🧸 Personal Ecosystem Hub',
           roomType: 'personal',
           host: 'plushie',
@@ -747,18 +747,18 @@
           x: 110,
           y: 125,
           speech: '“*velvety welcome hug* Welcome inside the Cozy Burrow! Tap along the trail to explore all 6 of Leah’s personal webapps with me and Dave 🐕.”',
-          desc: 'Leah’s central home base—bringing tools for your study era, soft planning, mindful eating, procrastination busting, and AuDHD-friendly task starts together in one calm meadow.',
+          desc: 'Leah’s central home base - bringing tools for your study era, soft planning, mindful eating, procrastination busting, and AuDHD-friendly task starts together in one calm meadow.',
           widgetTitle: '✨ Cozy Burrow Room Check-In:',
           widgetOptions: [
             { label: '📚 In My Study Era', response: 'Mr Plushie: “Start at Study Tracker or Leah Plan right down the path!”' },
             { label: '🧠 Need Help Starting', response: 'Mr Plushie: “Dave 🐕 is waving from Leah Lagom, AuDHD Runway, and LeahBuddy!”' },
-            { label: '🤗 Just Visiting & Cuddling', response: 'Mr Plushie: “*extra squishy hug* Zero pressure—enjoy wandering the map!”' }
+            { label: '🤗 Just Visiting & Cuddling', response: 'Mr Plushie: “*extra squishy hug* Zero pressure - enjoy wandering the map!”' }
           ],
           actionLabel: '✨ View All 6 Personal Apps',
           actionFn: () => switchView('ecosystem')
         },
         study: {
-          title: '⏱️ Study Tracker — Study & Focus (Live · Freemium)',
+          title: '⏱️ Study Tracker  -  Study & Focus (Live · Freemium)',
           eyebrow: '🧸 Personal App · Live · Freemium',
           roomType: 'personal',
           host: 'plushie',
@@ -778,7 +778,7 @@
           actionFn: () => window.open(APP_LINKS.study, '_blank', 'noopener,noreferrer')
         },
         plan: {
-          title: '🗓️ Leah Plan — Soft Planning (Live · Freemium)',
+          title: '🗓️ Leah Plan  -  Soft Planning (Live · Freemium)',
           eyebrow: '🧸 Personal App · Live · Freemium',
           roomType: 'personal',
           host: 'plushie',
@@ -787,18 +787,18 @@
           x: 335,
           y: 110,
           speech: '“Your to-do list is not your whole personality. Plan the week softly, change your mind freely!”',
-          desc: 'Leah Plan gives you a flexible, low-pressure space to shape your week around real energy levels—so shifting plans feels natural instead of like failure.',
+          desc: 'Leah Plan gives you a flexible, low-pressure space to shape your week around real energy levels - so shifting plans feels natural instead of like failure.',
           widgetTitle: '🗓️ Try a soft weekly adjustment:',
           widgetOptions: [
-            { label: '🌤️ Light Energy Day', response: 'Moved non-urgent tasks to Thursday—your week adapts to your energy!' },
+            { label: '🌤️ Light Energy Day', response: 'Moved non-urgent tasks to Thursday - your week adapts to your energy!' },
             { label: '🎯 1 Gentle Anchor', response: 'Picked one main intention for today. Everything else is a bonus.' },
-            { label: '🔄 Reshuffle Freely', response: 'Plans updated with zero guilt—your to-do list works for you.' }
+            { label: '🔄 Reshuffle Freely', response: 'Plans updated with zero guilt - your to-do list works for you.' }
           ],
           actionLabel: 'Plan it chill →',
           actionFn: () => window.open(APP_LINKS.plan, '_blank', 'noopener,noreferrer')
         },
         nourish: {
-          title: '🍵 Leah Nourish — Mindful Eating (Live · Free)',
+          title: '🍵 Leah Nourish  -  Mindful Eating (Live · Free)',
           eyebrow: '🧸 Personal App · Live · Free',
           roomType: 'personal',
           host: 'plushie',
@@ -807,7 +807,7 @@
           x: 445,
           y: 290,
           speech: '“For when food feels like a fight you keep losing. Gentle, mindful eating support without rigid food rules or all-or-nothing guilt!”',
-          desc: 'Leah Nourish offers calm, compassionate check-ins around meals, hunger cues, and hydration—free from strict tracking rules or shame.',
+          desc: 'Leah Nourish offers calm, compassionate check-ins around meals, hunger cues, and hydration - free from strict tracking rules or shame.',
           widgetTitle: '🍵 Choose a mindful nourishment check-in:',
           widgetOptions: [
             { label: '💧 Sip of Water', response: 'Hydration check complete! Gentle care for your body right now.' },
@@ -818,7 +818,7 @@
           actionFn: () => window.open(APP_LINKS.nourish, '_blank', 'noopener,noreferrer')
         },
         lagom: {
-          title: '🌿 Leah Lagom — Procrastination Killer (Live · Free)',
+          title: '🌿 Leah Lagom  -  Procrastination Killer (Live · Free)',
           eyebrow: '🐕 Personal App · Live · Free',
           roomType: 'personal',
           host: 'dave',
@@ -826,19 +826,19 @@
           hostName: 'Dave 🐕 · Momentum & Zoomies Guide',
           x: 565,
           y: 115,
-          speech: '“Staring at the task for an hour? Let’s do just-enough Lagom momentum—not too much, not too little, just begin!”',
-          desc: 'Leah Lagom is your live, free procrastination killer—designed to melt starting friction with calm, just-enough nudges instead of harsh hustle pressure.',
+          speech: '“Staring at the task for an hour? Let’s do just-enough Lagom momentum - not too much, not too little, just begin!”',
+          desc: 'Leah Lagom is your live, free procrastination killer - designed to melt starting friction with calm, just-enough nudges instead of harsh hustle pressure.',
           widgetTitle: '🌿 Try a Lagom anti-procrastination nudge:',
           widgetOptions: [
             { label: '🐾 2-Minute Tiny Start', response: 'Dave: “Boom! Opening the doc for two minutes breaks the freeze!”' },
-            { label: '⚖️ Just-Enough Goal', response: 'Dave: “No perfectionism allowed—done-and-calm beats never-started!”' },
-            { label: '🔄 Reset the Friction', response: 'Dave: “Shook off the overwhelm—ready for one tiny step.”' }
+            { label: '⚖️ Just-Enough Goal', response: 'Dave: “No perfectionism allowed - done-and-calm beats never-started!”' },
+            { label: '🔄 Reset the Friction', response: 'Dave: “Shook off the overwhelm - ready for one tiny step.”' }
           ],
           actionLabel: 'Try Leah Lagom →',
           actionFn: () => window.open(APP_LINKS.lagom, '_blank', 'noopener,noreferrer')
         },
         runway: {
-          title: '🛫 AuDHD Runway — Focus Takeoff (Coming Soon · Free)',
+          title: '🛫 AuDHD Runway  -  Focus Takeoff (Coming Soon · Free)',
           eyebrow: '🐕 Personal App · Coming Soon · Free',
           roomType: 'personal',
           host: 'dave',
@@ -846,11 +846,11 @@
           hostName: 'Dave 🐕 · Runway Ground Crew',
           x: 675,
           y: 325,
-          speech: '“You crashed again, and now you are calling yourself lazy. Check how overloaded you really are, calm your space, take one tiny step, and rest without guilt. It is not a character flaw. Your setup just needs adjusting. Brains aren’t light switches—they need a smooth runway! AuDHD Runway is warming up on the tarmac and will be free!”',
+          speech: '“You crashed again, and now you are calling yourself lazy. Check how overloaded you really are, calm your space, take one tiny step, and rest without guilt. It is not a character flaw. Your setup just needs adjusting. Brains aren’t light switches - they need a smooth runway! AuDHD Runway is warming up on the tarmac and will be free!”',
           desc: 'Coming soon (free): AuDHD Runway creates a low-friction transition ramp so neurodivergent brains can shift gears cleanly without jarring context-switch crashes. 5 quick steps: How overloaded am I? → Calm my space → Start tiny → Check my body → Rest, guilt-free.',
           widgetTitle: '🛫 Preview a Runway pre-flight check:',
           widgetOptions: [
-            { label: '🎧 Sensory Comfort Check', response: 'Dave: “Lighting, sound, and water bottle checked—clear for takeoff!”' },
+            { label: '🎧 Sensory Comfort Check', response: 'Dave: “Lighting, sound, and water bottle checked - clear for takeoff!”' },
             { label: '⏳ 3-Minute Warmup', response: 'Dave: “Easing into focus gently instead of forcing an instant sprint.”' },
             { label: '🛬 Soft Landing Cue', response: 'Dave: “Planned a gentle wrap-up cue so stopping feels safe too.”' }
           ],
@@ -858,7 +858,7 @@
           actionFn: () => window.open(APP_LINKS.runway, '_blank', 'noopener,noreferrer')
         },
         buddy: {
-          title: '🧩 LeahBuddy — Task Slicer (Coming Soon · Paid)',
+          title: '🧩 LeahBuddy  -  Task Slicer (Coming Soon · Paid)',
           eyebrow: '🐕 Personal App · Coming Soon · Paid',
           roomType: 'personal',
           host: 'dave',
@@ -871,7 +871,7 @@
           widgetTitle: '🧩 Preview how LeahBuddy slices a stuck task:',
           widgetOptions: [
             { label: '🧊 Frozen: Too Many Choices', response: 'Dave: “Picked ONE tiny low-stakes starter step so your brain doesn’t have to decide.”' },
-            { label: '🏔️ Task Feels Huge', response: 'Dave: “Sliced into 3 micro-steps—only Step 1 is shown right now!”' },
+            { label: '🏔️ Task Feels Huge', response: 'Dave: “Sliced into 3 micro-steps - only Step 1 is shown right now!”' },
             { label: '💌 Join Early Invites', response: 'Dave: “Drop your email in the Personal Ecosystem check-in box for launch news!”' }
           ],
           actionLabel: '💌 Join Launch Updates →',
@@ -881,7 +881,7 @@
           }
         },
         moon: {
-          title: '🌙 Moonlight Nook — Tiny Blog & Notes Room',
+          title: '🌙 Moonlight Nook  -  Tiny Blog & Notes Room',
           eyebrow: '🧸 Quiet Reflections & Notes',
           roomType: 'personal',
           host: 'plushie',
@@ -930,7 +930,7 @@
           toastWho: 'plushie',
           toastSpeaker: 'Mr Plushie 🧸🎀 · Encouragement Drop',
           toastAvatar: '🧸',
-          toastText: '“A Pocket Star! Small sessions count too—tuck this away for a low-energy day.”'
+          toastText: '“A Pocket Star! Small sessions count too - tuck this away for a low-energy day.”'
         },
         {
           id: 'mint',
@@ -940,7 +940,7 @@
           toastWho: 'dave',
           toastSpeaker: 'Dave 🐕 · Meadow Refresh',
           toastAvatar: '🐕',
-          toastText: '“Fresh Mint Leaf! Instant trail refresh—quick hydration check while you’re at it!”'
+          toastText: '“Fresh Mint Leaf! Instant trail refresh - quick hydration check while you’re at it!”'
         },
         {
           id: 'ribbon',
@@ -1004,7 +1004,7 @@
           discount: '20% off',
           discountBig: '20% OFF',
           cssClass: 'tier-gold',
-          scopeNotice: 'Valid on all offerings — Personal Apps & Business Services',
+          scopeNotice: 'Valid on all offerings  -  Personal Apps & Business Services',
           offerings: [...PERSONAL_OFFERINGS, ...BUSINESS_OFFERINGS]
         },
         platinum: {
@@ -1146,7 +1146,7 @@
 
         const owned = TRINKET_CATALOG.filter((item) => (mapState.satchel[item.id] || 0) > 0);
         if (!owned.length) {
-          shelf.innerHTML = '<span style="font-size:0.85rem; color:var(--plum-muted);">Your satchel is empty—tap “Find a Trinket” above to start collecting!</span>';
+          shelf.innerHTML = '<span style="font-size:0.85rem; color:var(--plum-muted);">Your satchel is empty - tap “Find a Trinket” above to start collecting!</span>';
         } else {
           shelf.innerHTML = owned.map((item) => {
             const qty = mapState.satchel[item.id] || 0;
@@ -1211,7 +1211,7 @@
         showCompanionToast({
           avatar: '💌',
           speaker: 'Dave 🐕 & Mr Plushie 🧸 · Rare Drop!',
-          text: '“WHOA! A Sealed Lavender Envelope just tucked itself into your Satchel—tap Open Envelope to scratch it!”'
+          text: '“WHOA! A Sealed Lavender Envelope just tucked itself into your Satchel - tap Open Envelope to scratch it!”'
         });
         return true;
       }
@@ -1225,7 +1225,7 @@
             mapState.tokens += setDef.bonusTokens;
             saveMapState();
             playChimeNotes([523.25, 659.25, 783.99, 1046.5]);
-            addChronicle(`🏆 Set Bonus Unlocked: ${setDef.name} (+${setDef.bonusTokens} ✨) — Earned title: “${setDef.title}”!`);
+            addChronicle(`🏆 Set Bonus Unlocked: ${setDef.name} (+${setDef.bonusTokens} ✨)  -  Earned title: “${setDef.title}”!`);
             showCompanionToast({
               avatar: '🏆',
               speaker: 'Set Bonus Unlocked! (+5 ✨)',
@@ -1595,7 +1595,7 @@
         $('reward-receipt-box')?.classList.remove('hidden');
         $('receipt-headline').textContent = `✅ ${tier.label} (${tier.discount}) Locked In!`;
         $('receipt-main-msg').textContent =
-          `Saved for ${rewardState.email} / ${rewardState.whatsapp} — Leah will reach out shortly with your discounted link.`;
+          `Saved for ${rewardState.email} / ${rewardState.whatsapp}  -  Leah will reach out shortly with your discounted link.`;
         $('receipt-meta').innerHTML = `
           <div><strong>Selected Offering:</strong> ${escapeHTML(rewardState.offering)}</div>
           <div><strong>Scope:</strong> ${escapeHTML(tier.scopeNotice)}</div>
@@ -1763,7 +1763,7 @@
       openStopRoom(mapState.current || 'burrow', { silent: true });
 
       /* =====================================================================
-         5. CHEEKY MAZE GAME ("BURROW DASH") — 3.5s CHIME & SPARKLE ANIMATION
+         5. CHEEKY MAZE GAME ("BURROW DASH")  -  3.5s CHIME & SPARKLE ANIMATION
          ===================================================================== */
       const canvas = $('burrowCanvas');
       const ctx = canvas ? canvas.getContext('2d') : null;
@@ -2155,7 +2155,7 @@
         }
         if (!listEl) return;
         if (!combined.length) {
-          listEl.innerHTML = '<div class="card"><p style="color:var(--plum-muted); margin:0;">No approved testimonials yet—be the first to share a note on the left!</p></div>';
+          listEl.innerHTML = '<div class="card"><p style="color:var(--plum-muted); margin:0;">No approved testimonials yet - be the first to share a note on the left!</p></div>';
           return;
         }
 
@@ -2272,7 +2272,7 @@
             status: 'Pending'
           });
           statusEl.textContent = row.synced
-            ? '✨ Thank you! Submitted — it will appear live for everyone right after a quick spam check.'
+            ? '✨ Thank you! Submitted  -  it will appear live for everyone right after a quick spam check.'
             : '✨ Saved locally! Your note is queued for spam check.';
         }
 
@@ -2499,7 +2499,7 @@
         try {
           await fbAuth.signInWithEmailAndPassword(email, password);
           $('admin-password-input').value = '';
-          if (msgEl) msgEl.textContent = 'Verified server-side via Firebase Auth — zero passcodes stored in this file.';
+          if (msgEl) msgEl.textContent = 'Verified server-side via Firebase Auth  -  zero passcodes stored in this file.';
           switchView('blog');
           window.scrollTo({ top: 0, behavior: 'smooth' });
           plushieSay('“*soft chime* Welcome back, Leah! Your server-verified ✍️ Tiny Blog composer is unlocked.”', true);
@@ -2741,7 +2741,7 @@
             <h3>1. Welcome &amp; Scope</h3>
             <p>Welcome to <strong>LeahOS</strong>. By browsing this website, exploring the interactive map, playing Burrow Dash, or using the Personal Ecosystem and Business Suite resources, you agree to these simple, human-readable Terms of Service.</p>
             <h3>2. Personal Ecosystem &amp; Wellness Disclaimer</h3>
-            <p>Tools in the Personal Ecosystem—including <strong>Study Tracker</strong>, <strong>Leah Plan</strong>, <strong>Leah Nourish</strong>, <strong>Leah Lagom</strong>, <strong>AuDHD Runway</strong>, and <strong>LeahBuddy</strong>—are designed for gentle personal organization, reflection, and mindful daily rhythms. They do not constitute medical, nutritional, psychological, or professional clinical advice.</p>
+            <p>Tools in the Personal Ecosystem - including <strong>Study Tracker</strong>, <strong>Leah Plan</strong>, <strong>Leah Nourish</strong>, <strong>Leah Lagom</strong>, <strong>AuDHD Runway</strong>, and <strong>LeahBuddy</strong> - are designed for gentle personal organization, reflection, and mindful daily rhythms. They do not constitute medical, nutritional, psychological, or professional clinical advice.</p>
             <h3>3. Business Suite Services</h3>
             <p><strong>Role Boosters</strong>, <strong>BusinessOS</strong>, and <strong>SignBoard</strong> represent workflow, operational, and web visibility offerings. Specific project deliverables, timelines, and commercial terms are confirmed separately in writing when engaging Leah for client work.</p>
             <h3>4. Intellectual Property &amp; Fair Use</h3>
@@ -2766,8 +2766,8 @@
             
             </ul>
             <h3>3. Direct Inquiries, Optional Email Check-Ins &amp; Email Removal</h3>
-            <p>When you voluntarily submit your email address through a Business Inquiry, Contact Note, Testimonial, or Updates check-in, your email address—paired with your pseudonymous visitor ID and device signature—may be recorded solely to respond to your inquiry or send requested updates.</p>
-            <p>Want your email removed from Leah’s sheet? Use the contact page with the subject <strong>Remove My Email</strong>—your email address will be deleted from private records, while any approved public testimonials remain live with your private email hidden.</p>
+            <p>When you voluntarily submit your email address through a Business Inquiry, Contact Note, Testimonial, or Updates check-in, your email address - paired with your pseudonymous visitor ID and device signature - may be recorded solely to respond to your inquiry or send requested updates.</p>
+            <p>Want your email removed from Leah’s sheet? Use the contact page with the subject <strong>Remove My Email</strong> - your email address will be deleted from private records, while any approved public testimonials remain live with your private email hidden.</p>
             <p><button type="button" class="btn-soft" data-open-remove-email style="min-height:38px; padding:0.4rem 0.85rem; font-size:0.84rem;">✉️ Open Contact Page (Remove My Email)</button></p>
             <h3>4. Clearing Your Local Data</h3>
             <p>You stay in complete control. Clearing your browser site data or local storage for this page immediately removes all locally saved notes, testimonials, map tokens, and preferences.</p>
@@ -2913,7 +2913,7 @@
             } else if (syncedIds.size > 0) {
               fb.textContent = `⚠️ Synced ${syncedIds.size} of ${attempted} pending row(s). Check your Web App URL or connection and retry.`;
             } else {
-              fb.textContent = '❌ Sync failed — verify your Google Apps Script Web App is deployed with access set to Anyone.';
+              fb.textContent = '❌ Sync failed  -  verify your Google Apps Script Web App is deployed with access set to Anyone.';
             }
           }
         } finally {
@@ -2983,7 +2983,7 @@
             }
             status.textContent = '🛡️ Your Remove My Email request has been sent to Leah. Your email will be deleted from private records, while any approved public testimonials remain live with your private email hidden.';
           } else {
-            status.textContent = '✉️ Message sent! Thank you for reaching out—Leah will get back to you soon.';
+            status.textContent = '✉️ Message sent! Thank you for reaching out - Leah will get back to you soon.';
           }
           $('contact-message').value = '';
           status.classList.remove('hidden');
