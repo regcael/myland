@@ -806,7 +806,7 @@
           hostName: 'Mr Plushie 🧸🎀 · Mindful Eating Guide',
           x: 445,
           y: 290,
-          speech: '“Gentle, mindful eating support without rigid food rules or all-or-nothing guilt!”',
+          speech: '“For when food feels like a fight you keep losing. Gentle, mindful eating support without rigid food rules or all-or-nothing guilt!”',
           desc: 'Leah Nourish offers calm, compassionate check-ins around meals, hunger cues, and hydration—free from strict tracking rules or shame.',
           widgetTitle: '🍵 Choose a mindful nourishment check-in:',
           widgetOptions: [
