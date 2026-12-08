@@ -1391,7 +1391,7 @@
 
         checkSetBonuses();
 
-        // Chance to discover the rare Sealed Lavender Envelope while foraging (guaranteed by 4th trinket)
+        // Chance to discover the rare Sealed Lavender Envelope while foraging (guaranteed by 24th trinket)
         const totalAfter = getTotalTrinketsCount();
         if (!rewardState && (totalAfter >= 24 || (totalAfter >= 2 && Math.random() < 0.35))) {
           discoverSealedEnvelope('foraging along the trail');
