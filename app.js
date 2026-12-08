@@ -11,6 +11,8 @@
           "'": '&#39;'
         }[ch]));
 
+
+      
       const STORAGE = {
         JAR: 'leahos_hub_biscuit_jar_v5',
         MAP: 'leahos_hub_map_progress_v6',
