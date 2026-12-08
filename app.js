@@ -847,7 +847,7 @@
           x: 675,
           y: 325,
           speech: '“You crashed again, and now you are calling yourself lazy. Check how overloaded you really are, calm your space, take one tiny step, and rest without guilt. It is not a character flaw. Your setup just needs adjusting. Brains aren’t light switches—they need a smooth runway! AuDHD Runway is warming up on the tarmac and will be free!”',
-          desc: 'Coming soon (free): AuDHD Runway creates a low-friction transition ramp so neurodivergent brains can shift gears cleanly without jarring context-switch crashes.',
+          desc: 'Coming soon (free): AuDHD Runway creates a low-friction transition ramp so neurodivergent brains can shift gears cleanly without jarring context-switch crashes. 5 quick steps: How overloaded am I? → Calm my space → Start tiny → Check my body → Rest, guilt-free.',
           widgetTitle: '🛫 Preview a Runway pre-flight check:',
           widgetOptions: [
             { label: '🎧 Sensory Comfort Check', response: 'Dave: “Lighting, sound, and water bottle checked—clear for takeoff!”' },
