@@ -1326,9 +1326,9 @@
               : `Stepped into ${place.title.split('—')[0].trim()} room.`
           );
 
-          // Also allow discovering the Sealed Lavender Envelope after exploring 4+ stops
-          if (!rewardState && mapState.visited.length >= 4) {
-            discoverSealedEnvelope('exploring 4 stops on the map');
+          // Also allow discovering the Sealed Lavender Envelope after exploring 6+ stops
+          if (!rewardState && mapState.visited.length >= 6) {
+            discoverSealedEnvelope('exploring 6 stops on the map');
           }
         }
       }
@@ -1393,7 +1393,7 @@
 
         // Chance to discover the rare Sealed Lavender Envelope while foraging (guaranteed by 4th trinket)
         const totalAfter = getTotalTrinketsCount();
-        if (!rewardState && (totalAfter >= 4 || (totalAfter >= 2 && Math.random() < 0.35))) {
+        if (!rewardState && (totalAfter >= 24 || (totalAfter >= 2 && Math.random() < 0.35))) {
           discoverSealedEnvelope('foraging along the trail');
         }
 
