@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Pantry — LeahOS</title>
+  <link rel="icon" type="image/png" href="DoyensLogo.png">
+  <link rel="apple-touch-icon" href="DoyensLogo.png">
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .pantry-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    @media (max-width: 920px) {
+      .pantry-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .pantry-card h2 {
+      margin: 0 0 0.3rem;
+      font-size: 1.45rem;
+    }
+
+    .pantry-tagline {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--plum-rich);
+    }
+
+    .treat-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+
+    .treat-btn {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      width: 100%;
+      min-height: 44px;
+      padding: 0.6rem 0.9rem;
+      text-align: left;
+      font: inherit;
+      color: var(--plum-deep);
+      background: var(--lav-bg);
+      border: 1px solid var(--lav-border);
+      border-radius: 14px;
+      cursor: pointer;
+    }
+
+    .treat-btn:hover:not(:disabled) {
+      background: var(--lav-soft);
+    }
+
+    .treat-btn[aria-pressed="true"] {
+      background: var(--plum-deep);
+      color: #ffffff;
+      border-color: var(--plum-deep);
+    }
+
+    .treat-btn:disabled {
+      cursor: default;
+      opacity: 0.65;
+    }
+
+    .treat-btn[aria-pressed="true"]:disabled {
+      opacity: 1;
+    }
+
+    .treat-emoji {
+      flex: 0 0 auto;
+      min-width: 6.4rem;
+      font-size: 1rem;
+      letter-spacing: 1px;
+    }
+
+    .treat-desc {
+      flex: 1;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .treat-count {
+      flex: 0 0 auto;
+      padding: 0.1rem 0.6rem;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--plum-deep);
+      background: #ffffff;
+      border-radius: 999px;
+    }
+
+    .pantry-state {
+      margin: 0.9rem 0 0;
+      font-size: 0.88rem;
+      color: var(--plum-muted);
+    }
+
+    .notes-card {
+      margin-top: 1.5rem;
+    }
+
+    .notes-card h2 {
+      margin: 0 0 0.3rem;
+      font-size: 1.45rem;
+    }
+
+    .note-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.6rem;
+      margin-top: 1rem;
+    }
+
+    @media (max-width: 920px) {
+      .note-list {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .note-option {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      padding: 0.7rem 0.9rem;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--plum-deep);
+      background: var(--lav-bg);
+      border: 1px solid var(--lav-border);
+      border-radius: 14px;
+      cursor: pointer;
+    }
+
+    .note-option input[type="checkbox"] {
+      flex: 0 0 auto;
+      width: 1.1rem;
+      height: 1.1rem;
+      min-height: 0;
+      margin: 0.15rem 0 0;
+      padding: 0;
+    }
+
+    .note-option.is-locked {
+      cursor: default;
+      opacity: 0.8;
+    }
+
+    .highlight-line {
+      margin: 0.5rem 0 0;
+      font-size: 0.9rem;
+      color: var(--plum-rich);
+    }
+
+    .pantry-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem;
+      margin-top: 1.25rem;
+    }
+
+    .pantry-links {
+      margin-top: 1.75rem;
+      font-size: 0.95rem;
+      color: var(--plum-rich);
+    }
+
+    .pantry-links p {
+      margin: 0 0 0.4rem;
+    }
+
+    .pantry-links a {
+      font-weight: 700;
+      color: var(--plum-deep);
+    }
+
+    /* Honeypot spam trap: invisible to people, tempting to bots */
+    .hp-field {
+      position: absolute !important;
+      left: -9999px;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body>
+  <!-- =======================================================================
+       STICKY TOP HEADER & NAVIGATION
+       ======================================================================= -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand-cluster" style="text-decoration:none;" aria-label="Back to LeahOS Home">
+        <div class="logo-slot">
+          <img src="DoyensLogo.png" alt="LeahOS Logo" onerror="this.style.display='none'; this.parentElement.textContent='🌿';" />
+        </div>
+        <div class="brand-title-wrap">
+          <div class="brand-name-row">
+            <span class="brand-name">LeahOS</span>
+            <span class="ecosystem-pill">The Pantry</span>
+          </div>
+          <p class="brand-sub">Gentle daily rhythms &amp; structured business clarity</p>
+        </div>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a href="index.html#business" class="btn" style="background:rgba(255,255,255,0.1); color:#4a2a5e; min-height:38px; padding:0.45rem 0.85rem; font-size:0.84rem; box-shadow:none;">💼 Business Suite</a>
+        <a href="index.html#ecosystem" class="btn" style="background:rgba(255,255,255,0.1); color:#4a2a5e; min-height:38px; padding:0.45rem 0.85rem; font-size:0.84rem; box-shadow:none;">🐶🧸 Personal Suite</a>
+        <a class="nav-tab" href="testimonials.html">💬 Testimonials</a>
+        <a class="nav-tab" href="blog.html">📝 Tiny Blog</a>
+        <a href="https://b0607ea4.sibforms.com/serve/MUIFAEMttxYyipHg8NgXSb7YAQEJC_s-GV7X_0lRmtvlcSzbsu3MMowHhzaAz40049bu2N6KlqC1_tMUG4-YbODFXhaLr9PY0WoO8VJ5gogdfdT_4Ts0RU_LYphNRcQzONrBGeqboSfWNDiTAEt55K6yK_BbAmymFtcUE6d8SvPXrcG7VfRca2FcEqK6qfW9pQRWrlnDNLDBwvbexQ==" target="_blank" class="btn" style="background:rgba(255,255,255,0.1); min-height:38px; padding:0.45rem 0.85rem; font-size:0.84rem; box-shadow:none;">📩 Join the Circle</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-wrap">
+    <section class="view-section" aria-labelledby="pantry-heading">
+      <div class="section-header-block">
+        <span class="eyebrow">🍪 Small Thank-Yous</span>
+        <h1 id="pantry-heading">The Pantry</h1>
+        <p class="section-subcopy">Like it here? Treat your favourites.</p>
+      </div>
+
+      <form id="pantry-form" novalidate>
+        <!-- Dave's Jar and Mr Plushie's Box -->
+        <div class="pantry-grid">
+          <div class="card pantry-card">
+            <h2>🍪 Jar for Dave 🐕</h2>
+            <p class="pantry-tagline">Dave accepts all biscuits. Enthusiastically.</p>
+            <div class="treat-list" id="rating-dave" role="group" aria-label="Treats for Dave"></div>
+            <p class="pantry-state" id="state-dave"></p>
+          </div>
+
+          <div class="card pantry-card">
+            <h2>🍫 Box for Mr Plushie 🧸🎀</h2>
+            <p class="pantry-tagline">Mr Plushie prefers his treats in a proper box.</p>
+            <div class="treat-list" id="rating-plushie" role="group" aria-label="Treats for Mr Plushie"></div>
+            <p class="pantry-state" id="state-plushie"></p>
+          </div>
+        </div>
+
+        <!-- Quick notes about the visit -->
+        <div class="card notes-card">
+          <h2>Tell us about your visit</h2>
+          <p class="pantry-tagline">Pick any that fit, or none.</p>
+          <div class="note-list" id="note-list"></div>
+          <div id="note-highlights"></div>
+        </div>
+
+        <!-- Honeypot: real visitors never see or fill this -->
+        <div class="hp-field" aria-hidden="true">
+          <label for="pantry-website">Leave this field empty</label>
+          <input type="text" id="pantry-website" name="website" tabindex="-1" autocomplete="off" />
+        </div>
+
+        <div class="pantry-actions">
+          <button type="submit" class="btn-emerald" id="btn-pantry-submit">Add to the Pantry</button>
+        </div>
+        <div id="pantry-status" class="status-banner hidden" role="status"></div>
+      </form>
+
+      <div class="pantry-links">
+        <p>Want to say a few words? <a href="testimonials.html">Leave a testimonial →</a></p>
+        <p>Something not working, or have a suggestion? <a href="index.html#contact">Use the contact form →</a></p>
+      </div>
+    </section>
+  </main>
+
+  <!-- =======================================================================
+       SITE FOOTER
+       ======================================================================= -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-top-row">
+        <div>
+          <strong style="color:#ffffff; font-family:var(--font-serif); font-size:1.15rem;">LeahOS</strong>
+          <span style="display:block; font-size:0.84rem; opacity:0.88;">Personal Ecosystem &amp; Business Suite</span>
+        </div>
+        <div class="footer-links">
+          <a href="testimonials.html" class="btn" style="background:rgba(255,255,255,0.1); color:#ffffff; min-height:38px; padding:0.45rem 0.85rem; font-size:0.84rem; box-shadow:none;">💬 Testimonials</a>
+          <a href="blog.html" class="btn" style="background:rgba(255,255,255,0.1); color:#ffffff; min-height:38px; padding:0.45rem 0.85rem; font-size:0.84rem; box-shadow:none;">📝 Tiny Blog</a>
+          <a href="index.html#ecosystem" class="btn" style="background:rgba(255,255,255,0.1); color:#ffffff; min-height:38px; padding:0.45rem 0.85rem; font-size:0.84rem; box-shadow:none;">🐶🧸 Personal Suite</a>
+          <a href="index.html#business" class="btn" style="background:rgba(255,255,255,0.1); color:#ffffff; min-height:38px; padding:0.45rem 0.85rem; font-size:0.84rem; box-shadow:none;">💼 Business Suite</a>
+          <a href="index.html#map" class="btn" style="background:rgba(255,255,255,0.1); color:#ffffff; min-height:38px; padding:0.45rem 0.85rem; font-size:0.84rem; box-shadow:none;">🗺️ Treasure Hunt Game</a>
+          <a href="index.html#maze" class="btn" style="background:rgba(255,255,255,0.1); color:#ffffff; min-height:38px; padding:0.45rem 0.85rem; font-size:0.84rem; box-shadow:none;">🌀 Play Burrow Dash Game</a>
+        </div>
+      </div>
+      <div class="footer-legal-row">
+        <span>© 2026 LeahOS · Built for calm clarity.</span>
+        <span>The Pantry collects no names or emails.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =======================================================================
+       PANTRY LOGIC
+       -----------------------------------------------------------------------
+       Apps Script contract (to be added later):
+         POST  { eventType: 'pantry_submission', id, timestamp, visitorId,
+                 daveRating (0-5), plushieRating (0-5), notes: ['tools-dog', ...] }
+         GET   ?action=pantry  ->
+               { dave: {"1":n,"2":n,"3":n,"4":n,"5":n},
+                 plushie: {"1":n,...,"5":n},
+                 notes: {"tools-dog":n,"plushie-day":n,"useful":n,"unexpected":n} }
+       Until the GET exists the page simply shows the "just getting started" lines.
+       ======================================================================= -->
+  <script>
+    (() => {
+      'use strict';
+
+      const WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbyw3WM3fAmu-KQ3JhRrajVGOPaHVS0ra39RKuqF8hns4lSX8JhC4kiV3S8eaoAZJ72S/exec';
+
+      // Counts stay hidden until a jar (or the notes) has at least this many entries
+      const MIN_TO_SHOW = 10;
+
+      const STORAGE = {
+        VISITOR_ID: 'leahos_visitor_id_v1',
+        PANTRY_DONE: 'leahos_pantry_done_v1'
+      };
+
+      const COMPANIONS = {
+        dave: {
+          emoji: '🍪',
+          jar: "Dave's jar",
+          startedLine: "Dave's jar is just getting started 🍪",
+          doneLine: "Your treat is in Dave's jar. Thank you! 🍪"
+        },
+        plushie: {
+          emoji: '🍫',
+          jar: "Mr Plushie's box",
+          startedLine: "Mr Plushie's box is just getting started 🍫",
+          doneLine: "Your treat is in Mr Plushie's box. Thank you! 🍫"
+        }
+      };
+
+      const LEVELS = [
+        { value: 1, text: 'A little something I enjoyed.' },
+        { value: 2, text: 'Quite lovely.' },
+        { value: 3, text: 'A good experience.' },
+        { value: 4, text: 'Really enjoyed my visit.' },
+        { value: 5, text: "I'm telling my friends!" }
+      ];
+
+      const NOTES = [
+        { key: 'tools-dog', text: 'I came for the tools, stayed for the dog.' },
+        { key: 'plushie-day', text: 'Mr Plushie made my day.' },
+        { key: 'useful', text: 'Found something useful here.' },
+        { key: 'unexpected', text: "I didn't expect to enjoy exploring this place." }
+      ];
+
+      const $ = (id) => document.getElementById(id);
+
+      function readJSON(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (_) {
+          return fallback;
+        }
+      }
+
+      function writeJSON(key, val) {
+        try {
+          localStorage.setItem(key, JSON.stringify(val));
+        } catch (_) {}
+      }
+
+      function getOrCreateVisitorId() {
+        let vid = readJSON(STORAGE.VISITOR_ID, '');
+        if (!vid) {
+          const rand = (window.crypto && crypto.randomUUID)
+            ? crypto.randomUUID().replace(/-/g, '').slice(0, 12)
+            : (Math.random().toString(36).slice(2, 10) + Date.now().toString(36));
+          vid = 'vis_' + rand;
+          writeJSON(STORAGE.VISITOR_ID, vid);
+        }
+        return vid;
+      }
+
+      const VISITOR_ID = getOrCreateVisitorId();
+
+      // What this browser has already added: { dave: 4, plushie: 5, notes: ['useful'] }
+      let done = readJSON(STORAGE.PANTRY_DONE, {});
+      if (!done || typeof done !== 'object' || Array.isArray(done)) done = {};
+
+      // What is currently picked but not yet submitted
+      const picked = { dave: 0, plushie: 0 };
+      const pickedNotes = new Set();
+
+      // Live counts from the sheet (null until the feed answers properly)
+      let counts = null;
+
+      // ---------- Ratings ----------
+      function jarTotal(key) {
+        if (!counts || !counts[key]) return 0;
+        return LEVELS.reduce((sum, lv) => sum + (Number(counts[key][lv.value]) || 0), 0);
+      }
+
+      function renderRatings(key) {
+        const box = $('rating-' + key);
+        const stateEl = $('state-' + key);
+        const cfg = COMPANIONS[key];
+        const locked = Boolean(done[key]);
+        const current = locked ? done[key] : picked[key];
+        const showCounts = jarTotal(key) >= MIN_TO_SHOW;
+
+        box.innerHTML = LEVELS.map((lv) => `
+          <button type="button" class="treat-btn" data-companion="${key}" data-level="${lv.value}"
+                  aria-pressed="${current === lv.value}" ${locked ? 'disabled' : ''}>
+            <span class="treat-emoji" aria-hidden="true">${cfg.emoji.repeat(lv.value)}</span>
+            <span class="treat-desc">${lv.text}</span>
+            ${showCounts ? `<span class="treat-count" title="Visitors who chose this">${Number(counts[key][lv.value]) || 0}</span>` : ''}
+          </button>
+        `).join('');
+
+        if (locked) {
+          stateEl.textContent = cfg.doneLine;
+        } else if (!showCounts) {
+          stateEl.textContent = cfg.startedLine;
+        } else {
+          stateEl.textContent = '';
+        }
+      }
+
+      // ---------- Notes ----------
+      function renderNotes() {
+        const locked = Array.isArray(done.notes);
+        const chosen = new Set(locked ? done.notes : [...pickedNotes]);
+
+        $('note-list').innerHTML = NOTES.map((n) => `
+          <label class="note-option ${locked ? 'is-locked' : ''}">
+            <input type="checkbox" data-note="${n.key}" ${chosen.has(n.key) ? 'checked' : ''} ${locked ? 'disabled' : ''} />
+            <span>${n.text}</span>
+          </label>
+        `).join('');
+
+        const hl = $('note-highlights');
+        const noteCounts = counts && counts.notes ? counts.notes : null;
+        const total = noteCounts
+          ? NOTES.reduce((sum, n) => sum + (Number(noteCounts[n.key]) || 0), 0)
+          : 0;
+
+        let html = '';
+        if (locked) {
+          html += '<p class="highlight-line">Your notes are in. Thank you! 🍪</p>';
+        }
+        if (noteCounts && total >= MIN_TO_SHOW) {
+          html += NOTES
+            .filter((n) => Number(noteCounts[n.key]) > 0)
+            .map((n) => `<p class="highlight-line"><strong>${Number(noteCounts[n.key])}</strong> visitors: ${n.text}</p>`)
+            .join('');
+        }
+        hl.innerHTML = html;
+      }
+
+      function updateSubmitState() {
+        const allDone = Boolean(done.dave && done.plushie && Array.isArray(done.notes));
+        const btn = $('btn-pantry-submit');
+        btn.disabled = allDone;
+        btn.textContent = allDone ? 'All treats added 🍪' : 'Add to the Pantry';
+      }
+
+      function renderAll() {
+        renderRatings('dave');
+        renderRatings('plushie');
+        renderNotes();
+        updateSubmitState();
+      }
+
+      // ---------- Events ----------
+      ['dave', 'plushie'].forEach((key) => {
+        $('rating-' + key).addEventListener('click', (e) => {
+          const btn = e.target.closest('.treat-btn');
+          if (!btn || btn.disabled) return;
+          const level = Number(btn.dataset.level);
+          // Clicking the chosen level again clears it: ratings are always optional
+          picked[key] = picked[key] === level ? 0 : level;
+          renderRatings(key);
+        });
+      });
+
+      $('note-list').addEventListener('change', (e) => {
+        const box = e.target.closest('[data-note]');
+        if (!box || box.disabled) return;
+        if (box.checked) pickedNotes.add(box.dataset.note);
+        else pickedNotes.delete(box.dataset.note);
+      });
+
+      function showStatus(message) {
+        const el = $('pantry-status');
+        el.textContent = message;
+        el.classList.remove('hidden');
+      }
+
+      async function sendSubmission(row) {
+        try {
+          const res = await fetch(WEBHOOK_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(row)
+          });
+          return Boolean(res && res.ok);
+        } catch (_) {
+          return false;
+        }
+      }
+
+      $('pantry-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        // Honeypot: if the hidden field has anything in it, a bot filled the form.
+        // Show the normal thank-you but send and save nothing.
+        const trap = $('pantry-website');
+        if (trap && trap.value.trim() !== '') {
+          showStatus('Thank you, your treat has been added. 🍪');
+          return;
+        }
+
+        const daveRating = done.dave ? 0 : picked.dave;
+        const plushieRating = done.plushie ? 0 : picked.plushie;
+        const notes = Array.isArray(done.notes) ? [] : [...pickedNotes];
+
+        if (!daveRating && !plushieRating && !notes.length) {
+          showStatus('Nothing picked yet. Choose a treat or a note, or skip it. 🍪');
+          return;
+        }
+
+        const btn = $('btn-pantry-submit');
+        btn.disabled = true;
+
+        const ok = await sendSubmission({
+          id: 'pantry_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+          timestamp: new Date().toISOString(),
+          visitorId: VISITOR_ID,
+          eventType: 'pantry_submission',
+          daveRating,
+          plushieRating,
+          notes
+        });
+
+        if (!ok) {
+          showStatus("Couldn't reach the Pantry just now. Please try again in a little while.");
+          updateSubmitState();
+          return;
+        }
+
+        if (daveRating) done.dave = daveRating;
+        if (plushieRating) done.plushie = plushieRating;
+        if (notes.length) done.notes = notes;
+        writeJSON(STORAGE.PANTRY_DONE, done);
+
+        picked.dave = 0;
+        picked.plushie = 0;
+        pickedNotes.clear();
+
+        showStatus('Thank you, your treat has been added. 🍪');
+        renderAll();
+      });
+
+      // ---------- Live counts ----------
+      function isCountMap(obj) {
+        return obj && typeof obj === 'object' && LEVELS.every((lv) => lv.value in obj);
+      }
+
+      async function loadCounts() {
+        try {
+          const sep = WEBHOOK_URL.includes('?') ? '&' : '?';
+          const res = await fetch(`${WEBHOOK_URL}${sep}action=pantry`, { method: 'GET' });
+          if (!res.ok) throw new Error('Pantry GET failed');
+          const data = await res.json();
+          if (data && isCountMap(data.dave) && isCountMap(data.plushie)) {
+            counts = {
+              dave: data.dave,
+              plushie: data.plushie,
+              notes: data.notes && typeof data.notes === 'object' ? data.notes : {}
+            };
+          }
+        } catch (_) {
+          // Feed not available yet: the "just getting started" lines stay
+        }
+        renderAll();
+      }
+
+      renderAll();
+      loadCounts();
+    })();
+  </script>
+</body>
+</html>

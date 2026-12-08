@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Testimonials — LeahOS</title>
+  <link rel="icon" type="image/png" href="DoyensLogo.png">
+  <link rel="apple-touch-icon" href="DoyensLogo.png">
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* Ensure testimonials take ~65% width on desktop and stack cleanly on tablet/mobile */
+    .testimonial-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(300px, 0.85fr);
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    @media (max-width: 920px) {
+      .testimonial-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Honeypot spam trap: invisible to people, tempting to bots */
+    .hp-field {
+      position: absolute !important;
+      left: -9999px;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body>
+  <!-- =======================================================================
+       STICKY TOP HEADER & NAVIGATION
+       ======================================================================= -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand-cluster" style="text-decoration:none;" aria-label="Back to LeahOS Home">
+        <div class="logo-slot">
+          <img src="DoyensLogo.png" alt="LeahOS Logo" onerror="this.style.display='none'; this.parentElement.textContent='🌿';" />
+        </div>
+        <div class="brand-title-wrap">
+          <div class="brand-name-row">
+            <span class="brand-name">LeahOS</span>
+            <span class="ecosystem-pill">Testimonials</span>
+          </div>
+          <p class="brand-sub">Gentle daily rhythms &amp; structured business clarity</p>
+        </div>
+      </a>
+
+ <nav class="main-nav" aria-label="Primary Navigation">
+        <a href="index.html#business" class="btn" style="background:rgba(255,255,255,0.1); color:#4a2a5e; min-height:38px; padding:0.45rem 0.85rem; font-size:0.84rem; box-shadow:none;">💼 Business Suite</a>
+        <a href="index.html#ecosystem" class="btn" style="background:rgba(255,255,255,0.1); color:#4a2a5e; min-height:38px; padding:0.45rem 0.85rem; font-size:0.84rem; box-shadow:none;">🐶🧸 Personal Suite</a>
+        <a class="nav-tab active" href="testimonials.html" aria-current="page">💬 Testimonials</a>
+        <a class="nav-tab" href="blog.html">📝 Tiny Blog</a>
+   <a href="https://b0607ea4.sibforms.com/serve/MUIFAEMttxYyipHg8NgXSb7YAQEJC_s-GV7X_0lRmtvlcSzbsu3MMowHhzaAz40049bu2N6KlqC1_tMUG4-YbODFXhaLr9PY0WoO8VJ5gogdfdT_4Ts0RU_LYphNRcQzONrBGeqboSfWNDiTAEt55K6yK_BbAmymFtcUE6d8SvPXrcG7VfRca2FcEqK6qfW9pQRWrlnDNLDBwvbexQ==" target="_blank" class="btn" style="background:rgba(255,255,255,0.1);  min-height:38px; padding:0.45rem 0.85rem; font-size:0.84rem; box-shadow:1px;">📩 Join the Circle</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-wrap">
+    <section class="view-section" aria-labelledby="testimonials-page-heading">
+      <div class="section-header-block">
+        <span class="eyebrow">💬 Kind Words &amp; Notes</span>
+        <h1 id="testimonials-page-heading">What people say about LeahOS</h1>
+        <p class="section-subcopy">Real experiences from folks using Personal Ecosystem tools and Business Suite setups. If you have used any of the apps please tell us about your experience.</p>
+      </div>
+
+      <div class="testimonial-layout">
+        <!-- Left Column: Live Approved & Pending Feed -->
+        <div>
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.6rem; margin-bottom:0.85rem;">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.5rem;">
+              <span class="stat-pill" id="testimonial-count-pill">0 live</span>
+              <span id="testimonials-feed-status" style="font-size:0.82rem; color:var(--plum-muted);"></span>
+            </div>
+            <button type="button" class="btn-soft" id="btn-refresh-testimonials" style="min-height:36px; padding:0.35rem 0.8rem; font-size:0.82rem;">
+              ↻ Refresh
+            </button>
+          </div>
+
+          <div class="testimonial-grid" id="testimonials-list" aria-live="polite">
+            <div class="card">
+              <p style="color:var(--plum-rich); margin:0;">⏳ Loading testimonials…</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Submit / Edit Testimonial Form -->
+        <div class="card">
+          <span class="eyebrow eyebrow-plum" id="testimonial-form-eyebrow" style="margin-bottom:0.4rem;">✍️ Share Your Experience</span>
+          <h2 id="testimonial-form-heading" style="margin:0 0 0.45rem; font-size:1.45rem;">Submit a Testimonial</h2>
+          <p style="font-size:0.92rem; color:var(--plum-rich); margin-bottom:1rem;">
+            Your note goes live right after a quick spam check. You can edit your pending note anytime from this browser.
+          </p>
+
+          <form id="testimonial-form">
+            <div class="form-group">
+              <label for="testi-name">Your Name</label>
+              <input type="text" id="testi-name" placeholder="e.g., Riya S." required />
+            </div>
+
+            <div class="form-group">
+              <label for="testi-role">Role or Context (optional)</label>
+              <input type="text" id="testi-role" placeholder="e.g., CS Aspirant · Freelance Designer" />
+            </div>
+
+            <div class="form-group">
+              <label for="testi-email">Email (private, never displayed publicly)</label>
+              <input type="email" id="testi-email" placeholder="you@example.com (optional)" />
+            </div>
+
+            <div class="form-group">
+              <label for="testi-area">Tool or Service</label>
+              <select id="testi-area">
+                <option value="Study Tracker">Study Tracker</option>
+                <option value="Leah Plan">Leah Plan</option>
+                <option value="Leah Nourish">Leah Nourish</option>
+                <option value="Leah Lagom">Leah Lagom</option>
+                <option value="AuDHD Runway">AuDHD Runway</option>
+                <option value="LeahBuddy">LeahBuddy</option>
+                <option value="Role Boosters">Role Boosters (Business)</option>
+                <option value="BusinessOS">BusinessOS (Business)</option>
+                <option value="SignBoard">SignBoard (Business)</option>
+                <option value="LeahOS Ecosystem">LeahOS Ecosystem</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="testi-quote">Your Note</label>
+              <textarea id="testi-quote" placeholder="How did LeahOS help your study rhythm, focus, or business workflow?" required></textarea>
+            </div>
+
+            <!-- Honeypot: real visitors never see or fill this -->
+            <div class="hp-field" aria-hidden="true">
+              <label for="testi-website">Leave this field empty</label>
+              <input type="text" id="testi-website" name="website" tabindex="-1" autocomplete="off" />
+            </div>
+
+            <div style="display:flex; flex-wrap:wrap; gap:0.55rem;">
+              <button type="submit" class="btn-emerald" id="btn-submit-testimonial">✨ Submit Testimonial</button>
+              <button type="button" class="btn-soft hidden" id="btn-cancel-edit-testimonial">✕ Cancel Edit</button>
+            </div>
+
+            <div id="testimonial-status" class="status-banner hidden" role="status"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =======================================================================
+       SITE FOOTER
+       ======================================================================= -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-top-row">
+        <div>
+          <strong style="color:#ffffff; font-family:var(--font-serif); font-size:1.15rem;">LeahOS</strong>
+          <span style="display:block; font-size:0.84rem; opacity:0.88;">Personal Ecosystem &amp; Business Suite</span>
+        </div>
+        <div class="footer-links">
+          <a href="blog.html" class="btn" style="background:rgba(255,255,255,0.1); color:#ffffff; min-height:38px; padding:0.45rem 0.85rem; font-size:0.84rem; box-shadow:none;">📝 Tiny Blog</a>
+          <a href="index.html#ecosystem" class="btn" style="background:rgba(255,255,255,0.1); color:#ffffff; min-height:38px; padding:0.45rem 0.85rem; font-size:0.84rem; box-shadow:none;">🐶🧸 Personal Suite</a>
+          <a href="index.html#business" class="btn" style="background:rgba(255,255,255,0.1); color:#ffffff; min-height:38px; padding:0.45rem 0.85rem; font-size:0.84rem; box-shadow:none;">💼 Business Suite</a>
+          <a href="index.html#map" class="btn" style="background:rgba(255,255,255,0.1); color:#ffffff; min-height:38px; padding:0.45rem 0.85rem; font-size:0.84rem; box-shadow:none;">🗺️ Treasure Hunt Game</a>
+          <a href="index.html#maze" class="btn" style="background:rgba(255,255,255,0.1); color:#ffffff; min-height:38px; padding:0.45rem 0.85rem; font-size:0.84rem; box-shadow:none;">🌀 Play Burrow Dash Game</a>
+          
+          
+        </div>
+      </div>
+      <div class="footer-legal-row">
+        <span>© 2026 LeahOS · Built for calm clarity.</span>
+        <span>Private emails are never shown publicly.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =======================================================================
+       TESTIMONIALS SYNC, SUBMISSION & EDIT LOGIC
+       ======================================================================= -->
+  <script>
+    (() => {
+      'use strict';
+
+      const DEFAULT_SHEET_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbyw3WM3fAmu-KQ3JhRrajVGOPaHVS0ra39RKuqF8hns4lSX8JhC4kiV3S8eaoAZJ72S/exec';
+
+      const STORAGE = {
+        TESTIMONIALS_PENDING: 'leahos_hub_testimonials_pending_v2',
+        VISITOR_ID: 'leahos_visitor_id_v1',
+        DEVICE_FP: 'leahos_device_fp_v1',
+        VISITOR_EMAIL: 'leahos_visitor_email_v1',
+        SHEET_URL: 'leahos_sheet_webhook_url_v1',
+        SHEET_LOG: 'leahos_visitor_sheet_log_v1'
+      };
+
+      const $ = (id) => document.getElementById(id);
+      const escapeHTML = (str) =>
+        String(str ?? '').replace(/[&<>"']/g, (ch) => ({
+          '&': '&amp;',
+          '<': '&lt;',
+          '>': '&gt;',
+          '"': '&quot;',
+          "'": '&#39;'
+        }[ch]));
+
+      function readJSON(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (_) {
+          return fallback;
+        }
+      }
+
+      function writeJSON(key, val) {
+        try {
+          localStorage.setItem(key, JSON.stringify(val));
+        } catch (_) {}
+      }
+
+      function hashStringFNV1a(str) {
+        let h = 0x811c9dc5;
+        for (let i = 0; i < str.length; i++) {
+          h ^= str.charCodeAt(i);
+          h = Math.imul(h, 0x01000193);
+        }
+        return (h >>> 0).toString(16).padStart(8, '0');
+      }
+
+      function getDeviceFingerprint() {
+        const existing = readJSON(STORAGE.DEVICE_FP, '');
+        if (existing) return existing;
+        const signals = [
+          navigator.userAgent || '',
+          navigator.language || '',
+          navigator.platform || '',
+          `${screen.width}x${screen.height}x${screen.colorDepth}`,
+          Intl.DateTimeFormat().resolvedOptions().timeZone || ''
+        ].join('|');
+        const fp = 'fp_' + hashStringFNV1a(signals) + hashStringFNV1a(signals.split('').reverse().join(''));
+        writeJSON(STORAGE.DEVICE_FP, fp);
+        return fp;
+      }
+
+      function getOrCreateVisitorId() {
+        let vid = readJSON(STORAGE.VISITOR_ID, '');
+        if (!vid) {
+          const rand = (window.crypto && crypto.randomUUID)
+            ? crypto.randomUUID().replace(/-/g, '').slice(0, 12)
+            : (Math.random().toString(36).slice(2, 10) + Date.now().toString(36));
+          vid = 'vis_' + rand;
+          writeJSON(STORAGE.VISITOR_ID, vid);
+        }
+        return vid;
+      }
+
+      const VISITOR_ID = getOrCreateVisitorId();
+      const DEVICE_FINGERPRINT = getDeviceFingerprint();
+
+      function getSheetWebhookUrl() {
+        const saved = readJSON(STORAGE.SHEET_URL, '');
+        return (saved || DEFAULT_SHEET_WEBHOOK_URL || '').trim();
+      }
+
+      async function sendRowToGoogleSheet(row, webhookUrl) {
+        if (!webhookUrl) return false;
+        try {
+          const res = await fetch(webhookUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(row)
+          });
+          return Boolean(res && res.ok);
+        } catch (_) {
+          return false;
+        }
+      }
+
+      async function recordTestimonialRow({ eventType, email = '', name = '', details = '', extra = {} }) {
+        const cleanEmail = (email || '').trim();
+        if (cleanEmail) writeJSON(STORAGE.VISITOR_EMAIL, cleanEmail);
+        const effectiveEmail = cleanEmail || readJSON(STORAGE.VISITOR_EMAIL, '') || '';
+        const webhookUrl = getSheetWebhookUrl();
+
+        const row = {
+          id: 'row_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+          timestamp: new Date().toISOString(),
+          visitorId: VISITOR_ID,
+          deviceFingerprint: DEVICE_FINGERPRINT,
+          email: effectiveEmail,
+          eventType,
+          name: (name || '').trim(),
+          details: (details || '').trim(),
+          timezone: Intl.DateTimeFormat().resolvedOptions().timeZone || '',
+          screen: `${screen.width}x${screen.height}`,
+          platform: navigator.platform || '',
+          ...extra,
+          synced: false
+        };
+
+        if (webhookUrl) {
+          row.synced = await sendRowToGoogleSheet(row, webhookUrl);
+        }
+
+        const logs = readJSON(STORAGE.SHEET_LOG, []);
+        if (Array.isArray(logs)) {
+          logs.unshift(row);
+          writeJSON(STORAGE.SHEET_LOG, logs.slice(0, 250));
+        }
+        return row;
+      }
+
+      let approvedTestimonials = [];
+      let pendingOwnTestimonials = readJSON(STORAGE.TESTIMONIALS_PENDING, []);
+      if (!Array.isArray(pendingOwnTestimonials)) pendingOwnTestimonials = [];
+      let editingTestimonialId = null;
+
+      function resetTestimonialForm() {
+        editingTestimonialId = null;
+        $('testi-name').value = '';
+        $('testi-role').value = '';
+        $('testi-email').value = '';
+        $('testi-area').value = 'Study Tracker';
+        $('testi-quote').value = '';
+        $('testimonial-form-eyebrow').textContent = '✍️ Share Your Experience';
+        $('testimonial-form-heading').textContent = 'Submit a Testimonial';
+        $('btn-submit-testimonial').textContent = '✨ Submit Testimonial';
+        $('btn-cancel-edit-testimonial').classList.add('hidden');
+      }
+
+      function getCombinedTestimonials() {
+        const approvedIds = new Set(approvedTestimonials.map((t) => t.id));
+        const stillPending = pendingOwnTestimonials.filter((p) => !approvedIds.has(p.id));
+        if (stillPending.length !== pendingOwnTestimonials.length) {
+          pendingOwnTestimonials = stillPending;
+          writeJSON(STORAGE.TESTIMONIALS_PENDING, pendingOwnTestimonials);
+        }
+        return [...stillPending, ...approvedTestimonials];
+      }
+
+      function renderTestimonials() {
+        const listEl = $('testimonials-list');
+        const countPill = $('testimonial-count-pill');
+        const combined = getCombinedTestimonials();
+
+        if (countPill) {
+          countPill.textContent = `${approvedTestimonials.length} live${pendingOwnTestimonials.length ? ` · ${pendingOwnTestimonials.length} pending` : ''}`;
+        }
+        if (!listEl) return;
+
+        if (!combined.length) {
+          listEl.innerHTML = `
+            <div class="card">
+              <p style="color:var(--plum-muted); margin:0;">No approved testimonials yet—be the first to share a note on the right!</p>
+            </div>
+          `;
+          return;
+        }
+
+        listEl.innerHTML = combined.map((item) => {
+          const isEditing = item.id === editingTestimonialId;
+          const isPending = item.status === 'Pending';
+          const canEdit = Boolean(isPending && item.ownerVisitorId && item.ownerVisitorId === VISITOR_ID);
+          return `
+            <article class="testimonial-card ${isEditing ? 'editing-highlight' : ''}">
+              <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.5rem;">
+                <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.4rem;">
+                  <span class="blog-tag-pill">${escapeHTML(item.area)}</span>
+                  ${isPending ? '<span class="app-status-pill status-pending">⏳ Pending Spam-Check Approval</span>' : ''}
+                </div>
+                <span style="font-size:0.78rem; font-weight:700; color:var(--plum-muted);">${escapeHTML(item.date)}</span>
+              </div>
+              <p class="testimonial-quote">“${escapeHTML(item.quote)}”</p>
+              <div class="testimonial-footer">
+                <div class="testimonial-author-block">
+                  <span class="testimonial-author">${escapeHTML(item.name)}</span>
+                  ${item.role ? `<span class="testimonial-role">${escapeHTML(item.role)}</span>` : ''}
+                </div>
+                ${canEdit ? `
+                  <button type="button" class="btn-soft" data-edit-testimonial="${escapeHTML(item.id)}" style="min-height: 36px; padding: 0.35rem 0.8rem; font-size: 0.82rem;">
+                    ✏️ Edit
+                  </button>
+                ` : ''}
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      async function loadApprovedTestimonialsFromSheet() {
+        const url = getSheetWebhookUrl();
+        const feedStatus = $('testimonials-feed-status');
+        if (!url) {
+          if (feedStatus) feedStatus.textContent = 'Showing local notes.';
+          renderTestimonials();
+          return;
+        }
+        if (feedStatus) feedStatus.textContent = '⏳ Syncing approved notes…';
+        try {
+          const sep = url.includes('?') ? '&' : '?';
+          const res = await fetch(`${url}${sep}action=testimonials`, { method: 'GET' });
+          if (!res.ok) throw new Error('Sheet GET failed');
+          const data = await res.json();
+          if (data && Array.isArray(data.testimonials)) {
+            approvedTestimonials = data.testimonials.map((t) => ({ ...t, status: 'Approved' }));
+            if (feedStatus) feedStatus.textContent = '✓ Live approved testimonials synced.';
+          } else if (feedStatus) {
+            feedStatus.textContent = 'Connected (no approved notes returned yet).';
+          }
+        } catch (_) {
+          if (feedStatus) feedStatus.textContent = 'Could not reach live feed right now.';
+        }
+        renderTestimonials();
+      }
+
+      $('btn-refresh-testimonials')?.addEventListener('click', loadApprovedTestimonialsFromSheet);
+
+      $('testimonial-form')?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        // Honeypot: if the hidden field has anything in it, a bot filled the form.
+        // Show the normal thank-you but send and save nothing.
+        const trap = $('testi-website');
+        if (trap && trap.value.trim() !== '') {
+          const trapStatus = $('testimonial-status');
+          trapStatus.textContent = '✨ Thank you! Submitted — it will appear live for everyone right after a quick spam check.';
+          trapStatus.classList.remove('hidden');
+          resetTestimonialForm();
+          return;
+        }
+
+        const name = $('testi-name').value.trim();
+        const role = $('testi-role').value.trim();
+        const email = $('testi-email').value.trim();
+        const area = $('testi-area').value;
+        const quote = $('testi-quote').value.trim();
+        if (!name || !quote) return;
+
+        const submitBtn = $('btn-submit-testimonial');
+        if (submitBtn) submitBtn.disabled = true;
+
+        const isEdit = Boolean(editingTestimonialId);
+        const testimonialId = isEdit ? editingTestimonialId : ('testi-' + Date.now());
+
+        try {
+          const row = await recordTestimonialRow({
+            eventType: isEdit ? 'testimonial_edited' : 'testimonial_submitted',
+            email,
+            name: role ? `${name} (${role})` : name,
+            details: `${area}: ${quote}`,
+            extra: {
+              testimonialId,
+              rawName: name,
+              role,
+              area,
+              quote
+            }
+          });
+
+          const dateLabel = new Date().toLocaleDateString([], { month: 'short', day: 'numeric', year: 'numeric' });
+          const statusEl = $('testimonial-status');
+
+          if (isEdit) {
+            pendingOwnTestimonials = pendingOwnTestimonials.map((t) =>
+              t.id === testimonialId
+                ? { ...t, name, role, area, quote, date: `Edited · ${dateLabel}`, status: 'Pending' }
+                : t
+            );
+            statusEl.textContent = row.synced
+              ? '✓ Updated! Your edited testimonial has been sent to Leah for quick approval.'
+              : '✓ Updated locally! It will sync when connection is available.';
+          } else {
+            pendingOwnTestimonials.unshift({
+              id: testimonialId,
+              ownerVisitorId: VISITOR_ID,
+              name,
+              role,
+              area,
+              quote,
+              date: `Submitted · ${dateLabel}`,
+              status: 'Pending'
+            });
+            statusEl.textContent = row.synced
+              ? '✨ Thank you! Submitted — it will appear live for everyone right after a quick spam check.'
+              : '✨ Saved locally! Your note is queued for spam check.';
+          }
+
+          resetTestimonialForm();
+          statusEl.classList.remove('hidden');
+          writeJSON(STORAGE.TESTIMONIALS_PENDING, pendingOwnTestimonials);
+          renderTestimonials();
+        } finally {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = '✨ Submit Testimonial';
+          }
+        }
+      });
+
+      $('testimonials-list')?.addEventListener('click', (e) => {
+        const editBtn = e.target.closest('[data-edit-testimonial]');
+        if (!editBtn) return;
+        const item = pendingOwnTestimonials.find((t) => t.id === editBtn.dataset.editTestimonial);
+        if (!item || item.ownerVisitorId !== VISITOR_ID) return;
+
+        editingTestimonialId = item.id;
+        $('testi-name').value = item.name;
+        $('testi-role').value = item.role || '';
+        $('testi-area').value = item.area || 'LeahOS Ecosystem';
+        $('testi-quote').value = item.quote;
+
+        $('testimonial-form-eyebrow').textContent = '✏️ Editing Your Pending Testimony';
+        $('testimonial-form-heading').textContent = 'Edit Testimonial';
+        $('btn-submit-testimonial').textContent = '💾 Save & Resubmit for Approval';
+        $('btn-cancel-edit-testimonial').classList.remove('hidden');
+        $('testimonial-status').classList.add('hidden');
+
+        renderTestimonials();
+        $('testimonial-form').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        $('testi-quote').focus();
+      });
+
+      $('btn-cancel-edit-testimonial')?.addEventListener('click', () => {
+        resetTestimonialForm();
+        $('testimonial-status').classList.add('hidden');
+        renderTestimonials();
+      });
+
+      renderTestimonials();
+      loadApprovedTestimonialsFromSheet();
+    })();
+  </script>
+</body>
+</html>
