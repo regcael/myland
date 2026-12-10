@@ -28,10 +28,11 @@
         </div>
       </div>
 
-      <nav class="main-nav" aria-label="Primary Navigation">
+<nav class="main-nav" aria-label="Primary Navigation">
         <button type="button" class="nav-tab active" id="tab-home" data-view="home">🏡 Home</button>
         <button type="button" class="nav-tab" id="tab-ecosystem" data-view="ecosystem">🧸🐕 Personal Suite</button>
         <button type="button" class="nav-tab nav-business" id="tab-business" data-view="business">💼 Business Suite</button>
+     
         <a class="nav-tab" href="testimonials.html">💬 Testimonials</a>
         <a class="nav-tab" href="blog.html">📝 Tiny Blog</a>
       </nav>
@@ -100,9 +101,10 @@
       <div class="guide-controls-bar">
         <div class="guide-buttons-group">
           <button type="button" class="btn-mint" id="btn-chase-tail">🐕 Chase Tail</button>
-          <button type="button" class="btn-soft" id="btn-cuddles-galore">🤗 Cuddles Galore</button>
+          <button type="button" class="btn-soft" id="btn-cuddles-galore">🤗 Need a hug? Cuddles Galore</button>
           <button type="button" class="btn-mint" id="btn-hydration-patrol">🥤 Hydration Patrol</button>
-          <button type="button" class="btn-emerald" id="btn-take-tour">✨ Next Tour Stop (2/4)</button>
+          <button type="button" class="btn-emerald" id="btn-take-tour">📍 Tour Stop 1 of 4 · Next →</button>
+        </div>
         </div>
         <button type="button" class="btn-ghost" id="btn-toggle-voice" aria-pressed="false" style="color:#ffffff;">
           🔇 Voice: Off (Tap for Sound)
@@ -365,8 +367,8 @@
         </div>
       </div>
 
-      <div class="world-frame">
-        <svg class="world-svg" viewBox="0 0 900 400" role="img" aria-label="Interactive map of The Land of LeahOS with 9 stops">
+     <div class="world-frame">
+        <svg class="world-svg" viewBox="0 0 1040 410" role="img" aria-label="Interactive map of The Land of LeahOS with 9 stops">
           <defs>
             <linearGradient id="meadowGrad" x1="0%" y1="0%" x2="100%" y2="100%">
               <stop offset="0%" stop-color="#f3ebff" />
@@ -374,80 +376,88 @@
               <stop offset="100%" stop-color="#efe6ff" />
             </linearGradient>
           </defs>
-          <rect width="900" height="400" fill="url(#meadowGrad)" />
-          <path d="M 110 125 Q 165 240 225 300 T 335 110 T 445 290 T 565 115 T 675 325 T 785 215 L 775 80 L 845 145"
-                fill="none" stroke="#ffffff" stroke-width="16" stroke-linecap="round" opacity="0.85" />
-          <path d="M 110 125 Q 165 240 225 300 T 335 110 T 445 290 T 565 115 T 675 325 T 785 215 L 775 80 L 845 145"
+          <rect width="1040" height="410" fill="url(#meadowGrad)" />
+          <path d="M 80 115 C 135 115, 135 295, 190 295 C 245 295, 245 115, 300 115 C 355 115, 355 295, 410 295 C 465 295, 465 115, 520 115 C 575 115, 575 295, 630 295 C 685 295, 685 115, 740 115 C 795 115, 795 295, 850 295 C 905 295, 905 115, 960 115"
+                fill="none" stroke="#ffffff" stroke-width="16" stroke-linecap="round" opacity="0.88" />
+          <path d="M 80 115 C 135 115, 135 295, 190 295 C 245 295, 245 115, 300 115 C 355 115, 355 295, 410 295 C 465 295, 465 115, 520 115 C 575 115, 575 295, 630 295 C 685 295, 685 115, 740 115 C 795 115, 795 295, 850 295 C 905 295, 905 115, 960 115"
                 fill="none" stroke="#8b72b0" stroke-width="4" stroke-dasharray="10 10" stroke-linecap="round" />
 
-          <!-- 9 Landmarks -->
+          <!-- Stop 1: Cozy Burrow -->
           <g class="map-landmark visited-node active-node" id="node-burrow" data-place="burrow" tabindex="0" role="button" aria-label="Cozy Burrow">
-            <circle class="node-ring" cx="110" cy="125" r="30" fill="#ffffff" stroke="#654d86" stroke-width="3" />
-            <text class="map-emoji" x="110" y="133">🏡</text>
-            <text class="map-label" x="110" y="172">Cozy Burrow</text>
-            <text class="map-sublabel" x="110" y="185">Home Base</text>
+            <circle class="node-ring" cx="80" cy="115" r="28" fill="#ffffff" stroke="#654d86" stroke-width="3" />
+            <text class="map-emoji" x="80" y="123">🏡</text>
+            <text class="map-label" x="80" y="160">Cozy Burrow</text>
+            <text class="map-sublabel" x="80" y="173">Home Base</text>
           </g>
 
+          <!-- Stop 2: Study Tracker -->
           <g class="map-landmark" id="node-study" data-place="study" tabindex="0" role="button" aria-label="Study Tracker">
-            <circle class="node-ring" cx="225" cy="300" r="30" fill="#ffffff" stroke="#654d86" stroke-width="3" />
-            <text class="map-emoji" x="225" y="308">⏱️</text>
-            <text class="map-label" x="225" y="347">Study Tracker</text>
-            <text class="map-sublabel" x="225" y="360">Study &amp; Focus</text>
+            <circle class="node-ring" cx="190" cy="295" r="28" fill="#ffffff" stroke="#654d86" stroke-width="3" />
+            <text class="map-emoji" x="190" y="303">⏱️</text>
+            <text class="map-label" x="190" y="340">Study Tracker</text>
+            <text class="map-sublabel" x="190" y="353">Study &amp; Focus</text>
           </g>
 
+          <!-- Stop 3: Leah Plan -->
           <g class="map-landmark" id="node-plan" data-place="plan" tabindex="0" role="button" aria-label="Leah Plan">
-            <circle class="node-ring" cx="335" cy="110" r="30" fill="#ffffff" stroke="#654d86" stroke-width="3" />
-            <text class="map-emoji" x="335" y="118">🗓️</text>
-            <text class="map-label" x="335" y="157">Leah Plan</text>
-            <text class="map-sublabel" x="335" y="170">Soft Planning</text>
+            <circle class="node-ring" cx="300" cy="115" r="28" fill="#ffffff" stroke="#654d86" stroke-width="3" />
+            <text class="map-emoji" x="300" y="123">🗓️</text>
+            <text class="map-label" x="300" y="160">Leah Plan</text>
+            <text class="map-sublabel" x="300" y="173">Soft Planning</text>
           </g>
 
+          <!-- Stop 4: Leah Nourish -->
           <g class="map-landmark" id="node-nourish" data-place="nourish" tabindex="0" role="button" aria-label="Leah Nourish">
-            <circle class="node-ring" cx="445" cy="290" r="30" fill="#ffffff" stroke="#654d86" stroke-width="3" />
-            <text class="map-emoji" x="445" y="298">🍵</text>
-            <text class="map-label" x="445" y="337">Leah Nourish</text>
-            <text class="map-sublabel" x="445" y="350">Mindful Eating</text>
+            <circle class="node-ring" cx="410" cy="295" r="28" fill="#ffffff" stroke="#654d86" stroke-width="3" />
+            <text class="map-emoji" x="410" y="303">🍵</text>
+            <text class="map-label" x="410" y="340">Leah Nourish</text>
+            <text class="map-sublabel" x="410" y="353">Mindful Eating</text>
           </g>
 
+          <!-- Stop 5: Leah Lagom -->
           <g class="map-landmark" id="node-lagom" data-place="lagom" tabindex="0" role="button" aria-label="Leah Lagom">
-            <circle class="node-ring" cx="565" cy="115" r="30" fill="#ffffff" stroke="#654d86" stroke-width="3" />
-            <text class="map-emoji" x="565" y="123">🌿</text>
-            <text class="map-label" x="565" y="162">Leah Lagom</text>
-            <text class="map-sublabel" x="565" y="175">Procrastination</text>
+            <circle class="node-ring" cx="520" cy="115" r="28" fill="#ffffff" stroke="#654d86" stroke-width="3" />
+            <text class="map-emoji" x="520" y="123">🌿</text>
+            <text class="map-label" x="520" y="160">Leah Lagom</text>
+            <text class="map-sublabel" x="520" y="173">Procrastination</text>
           </g>
 
+          <!-- Stop 6: AuDHD Runway -->
           <g class="map-landmark" id="node-runway" data-place="runway" tabindex="0" role="button" aria-label="AuDHD Runway">
-            <circle class="node-ring" cx="675" cy="325" r="30" fill="#ffffff" stroke="#654d86" stroke-width="3" />
-            <text class="map-emoji" x="675" y="333">🛫</text>
-            <text class="map-label" x="675" y="372">AuDHD Runway</text>
-            <text class="map-sublabel" x="675" y="385">Focus Takeoff</text>
+            <circle class="node-ring" cx="630" cy="295" r="28" fill="#ffffff" stroke="#654d86" stroke-width="3" />
+            <text class="map-emoji" x="630" y="303">🛫</text>
+            <text class="map-label" x="630" y="340">AuDHD Runway</text>
+            <text class="map-sublabel" x="630" y="353">Focus Takeoff</text>
           </g>
 
+          <!-- Stop 7: LeahBuddy -->
           <g class="map-landmark" id="node-buddy" data-place="buddy" tabindex="0" role="button" aria-label="LeahBuddy">
-            <circle class="node-ring" cx="785" cy="215" r="30" fill="#ffffff" stroke="#654d86" stroke-width="3" />
-            <text class="map-emoji" x="785" y="223">🧩</text>
-            <text class="map-label" x="785" y="262">LeahBuddy</text>
-            <text class="map-sublabel" x="785" y="275">Task Slicer</text>
+            <circle class="node-ring" cx="740" cy="115" r="28" fill="#ffffff" stroke="#654d86" stroke-width="3" />
+            <text class="map-emoji" x="740" y="123">🧩</text>
+            <text class="map-label" x="740" y="160">LeahBuddy</text>
+            <text class="map-sublabel" x="740" y="173">Task Slicer</text>
           </g>
 
+          <!-- Stop 8: Moonlight Nook -->
           <g class="map-landmark" id="node-moon" data-place="moon" tabindex="0" role="button" aria-label="Moonlight Nook">
-            <circle class="node-ring" cx="775" cy="80" r="30" fill="#ffffff" stroke="#654d86" stroke-width="3" />
-            <text class="map-emoji" x="775" y="88">🌙</text>
-            <text class="map-label" x="775" y="127">Moonlight Nook</text>
-            <text class="map-sublabel" x="775" y="140">Tiny Blog</text>
+            <circle class="node-ring" cx="850" cy="295" r="28" fill="#ffffff" stroke="#654d86" stroke-width="3" />
+            <text class="map-emoji" x="850" y="303">🌙</text>
+            <text class="map-label" x="850" y="340">Moonlight Nook</text>
+            <text class="map-sublabel" x="850" y="353">Tiny Blog</text>
           </g>
 
+          <!-- Stop 9: LeahAnchor -->
           <g class="map-landmark" id="node-anchor" data-place="anchor" tabindex="0" role="button" aria-label="LeahAnchor">
-            <circle class="node-ring" cx="845" cy="145" r="30" fill="#ffffff" stroke="#654d86" stroke-width="3" />
-            <text class="map-emoji" x="845" y="153">⚓</text>
-            <text class="map-label" x="845" y="192">LeahAnchor</text>
-            <text class="map-sublabel" x="845" y="205">Daily Wins</text>
+            <circle class="node-ring" cx="960" cy="115" r="28" fill="#ffffff" stroke="#654d86" stroke-width="3" />
+            <text class="map-emoji" x="960" y="123">⚓</text>
+            <text class="map-label" x="960" y="160">LeahAnchor</text>
+            <text class="map-sublabel" x="960" y="173">Daily Wins</text>
           </g>
 
           <!-- Traveling Trio Marker -->
-          <g class="traveler-group" id="map-travelers" transform="translate(110, 125)">
-            <circle cx="0" cy="-28" r="18" fill="#3c214e" stroke="#ffffff" stroke-width="2" />
-            <text x="0" y="-23" font-size="12" text-anchor="middle">🐕🧸🐦</text>
+          <g class="traveler-group" id="map-travelers" transform="translate(80, 115)">
+            <circle cx="0" cy="-34" r="18" fill="#3c214e" stroke="#ffffff" stroke-width="2" />
+            <text x="0" y="-29" font-size="12" text-anchor="middle">🐕🧸🐦</text>
           </g>
         </svg>
       </div>
@@ -580,8 +590,88 @@
       </div>
     </section>
 
+
     <!-- =====================================================================
-         VIEW 6: DEDICATED CONTACT PAGE
+         VIEW 6: ABOUT & COMMUNITY (STOP 4 OF THE PERSONAL TOUR)
+         ===================================================================== -->
+    <section class="view-section hidden" id="view-about" aria-labelledby="about-heading">
+      <div class="section-header-block">
+        <span class="eyebrow eyebrow-plum">🌿 About &amp; Community</span>
+        <h2 id="about-heading">Built between study blocks, client builds &amp; real energy levels.</h2>
+        <p class="section-subcopy">Why LeahOS exists—and where to read, leave treats, share feedback, or say hello.</p>
+      </div>
+
+      <div class="card" style="background: linear-gradient(145deg, #ffffff 0%, var(--lav-bg) 60%, var(--mint-bg) 100%); margin-top: 0; margin-bottom: 1.35rem;">
+        <span class="eyebrow">📖 The Story Behind LeahOS</span>
+        <h3 style="font-size: 1.4rem; margin-bottom: 0.6rem;">Low-friction tools for brains that don’t run on rigid streaks.</h3>
+        <p style="font-size: 0.98rem; color: var(--ink);">
+          LeahOS grew out of balancing long exam study sessions with freelance web development and automation work. Most productivity tools punish you the second you miss a day or lose momentum—leaving you staring at a wall of overdue tasks or convinced you accomplished nothing at all.
+        </p>
+        <p style="font-size: 0.98rem; color: var(--ink); margin-bottom: 0;">
+          Every tool here—from tracking real study hours without shame and logging three concrete daily wins, to taking repetitive admin off a business owner’s plate—is designed to lower starting friction, protect your bandwidth, and let small, steady progress count.
+        </p>
+      </div>
+
+      <div class="three-card-grid">
+        <article class="app-tile personal-tile">
+          <div>
+            <div class="tile-meta-row">
+              <span class="tile-category">📝 Short Notes &amp; Build Logs</span>
+              <span class="app-status-pill status-live">Updated</span>
+            </div>
+            <h3>Tiny Blog</h3>
+            <p>Bite-sized reflections on calm pacing, neurodivergent-friendly workflows, and behind-the-scenes build notes from LeahOS.</p>
+          </div>
+          <div class="tile-action-row">
+            <a href="blog.html" class="btn btn-plum">Read Tiny Blog →</a>
+          </div>
+        </article>
+
+        <article class="app-tile personal-tile">
+          <div>
+            <div class="tile-meta-row">
+              <span class="tile-category">🍪 Companion Treat Corner</span>
+              <span class="app-status-pill status-live">Interactive</span>
+            </div>
+            <h3>The Pantry</h3>
+            <p>Drop a crunchy oat biscuit for Dave 🐕 or a square of chocolate for Mr Plushie 🧸🎀 after your tour or study session.</p>
+          </div>
+          <div class="tile-action-row">
+            <a href="pantry.html" class="btn btn-mint">Visit The Pantry →</a>
+          </div>
+        </article>
+
+        <article class="app-tile personal-tile">
+          <div>
+            <div class="tile-meta-row">
+              <span class="tile-category">💬 Community Wall</span>
+              <span class="app-status-pill status-live">Open</span>
+            </div>
+            <h3>Testimonials</h3>
+            <p>Read kind notes from fellow students, builders, and clients—or leave your own note about a LeahOS app.</p>
+          </div>
+          <div class="tile-action-row">
+            <a href="testimonials.html" class="btn btn-soft">View Testimonials →</a>
+          </div>
+        </article>
+
+        <article class="app-tile business-tile">
+          <div>
+            <div class="tile-meta-row">
+              <span class="tile-category">📩 Live Hangout</span>
+              <span class="app-status-pill status-live">Community</span>
+            </div>
+            <h3>Leah’s Discord Server</h3>
+            <p>Join quiet co-working check-ins, share app feedback, or chat about study rhythms and calm digital setups.</p>
+          </div>
+          <div class="tile-action-row">
+            <a href="https://discord.gg/rE2TgwdazX" target="_blank" rel="noopener noreferrer" class="btn btn-emerald">Join Discord →</a>
+          </div>
+        </article>
+      </div>
+    </section>
+    <!-- =====================================================================
+         VIEW 7: DEDICATED CONTACT PAGE
          ===================================================================== -->
     <section class="view-section hidden" id="view-contact" aria-labelledby="contact-heading">
       <div class="section-header-block">
