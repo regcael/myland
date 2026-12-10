@@ -50,7 +50,7 @@
         nourish: 'https://b0607ea4.sibforms.com/serve/MUIFAOEGQAbkt7lj6ncITmX6kPPRs5xK7t8fCeYXfXQma4MxdLcpHbylhSxI_F0KZ903FxWgB3pteCom7GR0N94_hl17hi7tM6Z69Ttg0i4_51SxUSuHkBzfs8k0cOS66PMGFlFHJEpfQdP7i3W_bq7YiWGIBJ2NmVW2OR9dmZwsH7DjgKkftNAyGk6JlUrjUS0h2APpQXZU7lIFLg==',
         lagom: 'https://leahlagom.web.app',
         runway: 'https://b0607ea4.sibforms.com/serve/MUIFAEiZ0bnK088eq_-vYaB0g_-aaRH31Yw7kd3yd0x5gR_kEIbj4BD6fq9OCZWihVyTkYcZmqOU9AONiq5rkv8MPSWdJOr1vgPzU0Z1LbxOuQtzGvBqD-2XVANSYLLNPuTfO9j-0RtTEKLr9gedSdlcDbZu2HmYpSNy9uckGhgOksMNZDlB4qlf_ifZTrn18sdwEoonPYHrrGloYQ==',
-        buddy: ''
+        buddy: 'https://b0607ea4.sibforms.com/serve/MUIFAKGMdLSoTddRPD7s2qgMgXftGeUXZ6VHzdKP2Eg114olL9opRlBBrcCDP-p_R0VtU_EpacTlRiGDchOjqWUdKdG9gKFVdFAWGrY6cHFdkiYqpSUxPm797mwLjDpach7XNyDn2CBeDt0Xz2GunXGMovEFPz5SrdGqUy7A91WgPGlHZgHpL9wH57ytFoe8BbCoprInYWXAnS7gWw=='
       };
 
       let fbAuth = null;
