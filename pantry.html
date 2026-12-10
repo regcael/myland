@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Pantry — LeahOS</title>
+  <link rel="icon" type="image/png" href="DoyensLogo.png">
+  <link rel="apple-touch-icon" href="DoyensLogo.png">
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .pantry-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    @media (max-width: 1120px) {
+      .pantry-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 760px) {
+      .pantry-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .pantry-card {
+      position: relative;
+    }
+
+    .pantry-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.35rem;
+    }
+
+    .pantry-card h2 {
+      margin: 0;
+      font-size: 1.28rem;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    /* Companion Avatar & 3D Flip Animation */
+    .companion-avatar {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.55rem;
+      line-height: 1;
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+
+    .companion-avatar.is-flipping {
+      animation: companionFlip 0.75s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes companionFlip {
+      0% { transform: perspective(400px) rotateY(0deg) translateY(0) scale(1); }
+      45% { transform: perspective(400px) rotateY(180deg) translateY(-10px) scale(1.22); }
+      100% { transform: perspective(400px) rotateY(360deg) translateY(0) scale(1); }
+    }
+
+    /* Robin's Status Pill */
+    .siren-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.22rem 0.6rem;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: #065f46;
+      background: #d1fae5;
+      border: 1px solid #6ee7b7;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+
+    .siren-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #10b981;
+      animation: pulseSiren 1.4s infinite ease-in-out;
+    }
+
+    @keyframes pulseSiren {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.8); }
+    }
+
+    .pantry-tagline {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--plum-rich);
+    }
+
+    /* Speech Bubble for Voice Gratitude + Nudge */
+    .speech-bubble {
+      margin-top: 0.75rem;
+      padding: 0.55rem 0.85rem;
+      font-size: 0.84rem;
+      font-weight: 600;
+      line-height: 1.4;
+      color: var(--plum-deep);
+      background: #ffffff;
+      border: 1.5px solid var(--lav-border);
+      border-radius: 14px;
+      position: relative;
+      box-shadow: 0 4px 12px rgba(74, 42, 94, 0.06);
+      animation: popBubble 0.3s ease forwards;
+    }
+
+    .speech-bubble.hidden {
+      display: none;
+    }
+
+    @keyframes popBubble {
+      from { opacity: 0; transform: translateY(6px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Dropdown + Feed Button Controls */
+    .feed-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      margin-top: 0.9rem;
+    }
+
+    .treat-select {
+      width: 100%;
+      min-height: 44px;
+      padding: 0.6rem 0.85rem;
+      font: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--plum-deep);
+      background: var(--lav-bg);
+      border: 1px solid var(--lav-border);
+      border-radius: 14px;
+      cursor: pointer;
+    }
+
+    .treat-select:focus {
+      outline: 2px solid var(--plum-deep);
+      outline-offset: 2px;
+    }
+
+    .feed-action-btn {
+      width: 100%;
+      min-height: 44px;
+      padding: 0.65rem 1rem;
+      font: inherit;
+      font-size: 0.88rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: #ffffff;
+      background: var(--plum-deep);
+      border: none;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.2s ease, background 0.2s ease;
+    }
+
+    .feed-action-btn.is-robin-btn {
+      background: #0f766e;
+    }
+
+    .feed-action-btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+      opacity: 0.94;
+    }
+
+    .feed-action-btn:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+
+    /* Magic Animation Stage */
+    .magic-stage {
+      margin-top: 0.95rem;
+      min-height: 150px;
+      padding: 1.35rem 0.75rem 0.75rem;
+      border-radius: 16px;
+      background: var(--lav-bg);
+      border: 1px dashed var(--lav-border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .magic-stage.is-empty {
+      justify-content: center;
+      color: var(--plum-muted);
+      font-size: 0.84rem;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .treat-container {
+      width: 124px;
+      height: 104px;
+      position: relative;
+      display: flex;
+      flex-wrap: wrap-reverse;
+      align-content: flex-start;
+      justify-content: center;
+      gap: 4px;
+      padding: 10px 8px;
+      opacity: 0;
+      transform: scale(0.65) translateY(16px);
+      animation: popContainer 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    /* Dave's Glass Biscuit Jar */
+    .jar-style {
+      background: rgba(255, 255, 255, 0.85);
+      border: 3px solid var(--plum-rich);
+      border-radius: 14px 14px 26px 26px;
+      box-shadow: inset 0 0 14px rgba(255, 255, 255, 0.95), 0 6px 14px rgba(74, 42, 94, 0.08);
+    }
+
+    .jar-style::before {
+      content: "";
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 10px;
+      background: var(--plum-deep);
+      border-radius: 5px;
+    }
+
+    /* Mr Plushie's Chocolate Box */
+    .box-style {
+      background: #ffffff;
+      border: 3px solid var(--plum-deep);
+      border-radius: 10px;
+      box-shadow: 0 6px 14px rgba(74, 42, 94, 0.12);
+    }
+
+    .box-style::before {
+      content: "🎁";
+      position: absolute;
+      top: -24px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 1.45rem;
+      animation: bounceLid 0.6s ease;
+    }
+
+    /* Robin's Hydration Canteen / Cup */
+    .cup-style {
+      background: linear-gradient(180deg, rgba(236, 253, 245, 0.9) 0%, rgba(209, 250, 229, 0.95) 100%);
+      border: 3px solid #0f766e;
+      border-radius: 10px 10px 24px 24px;
+      box-shadow: inset 0 0 14px rgba(255, 255, 255, 0.9), 0 6px 14px rgba(15, 118, 110, 0.14);
+    }
+
+    .cup-style::before {
+      content: "🥤";
+      position: absolute;
+      top: -24px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 1.4rem;
+      animation: bounceLid 0.6s ease;
+    }
+
+    .treat-item {
+      font-size: 1.4rem;
+      line-height: 1;
+      opacity: 0;
+      transform: translateY(-38px) scale(0.25) rotate(-20deg);
+      animation: magicFill 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .treat-item.is-static {
+      opacity: 1;
+      transform: none;
+      animation: none;
+    }
+
+    .magic-sparkles {
+      position: absolute;
+      top: 0.45rem;
+      font-size: 1.15rem;
+      pointer-events: none;
+      animation: floatSparkle 1.25s ease-out forwards;
+    }
+
+    @keyframes popContainer {
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    @keyframes magicFill {
+      65% {
+        opacity: 1;
+        transform: translateY(3px) scale(1.15) rotate(6deg);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1) rotate(0deg);
+      }
+    }
+
+    @keyframes floatSparkle {
+      0% {
+        opacity: 0;
+        transform: translateY(12px) scale(0.6);
+      }
+      35% {
+        opacity: 1;
+        transform: translateY(-4px) scale(1.15);
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(-22px) scale(0.95);
+      }
+    }
+
+    @keyframes bounceLid {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(-7px) rotate(6deg); }
+    }
+
+    .pantry-state {
+      margin: 0.8rem 0 0;
+      font-size: 0.86rem;
+      color: var(--plum-muted);
+    }
+
+    /* Breakdown Tally Table */
+    .tally-wrap {
+      margin-top: 0.9rem;
+      border: 1px solid var(--lav-border);
+      border-radius: 14px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+
+    .tally-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+    }
+
+    .tally-table th {
+      padding: 0.45rem 0.8rem;
+      text-align: left;
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--plum-rich);
+      background: var(--lav-bg);
+      border-bottom: 1px solid var(--lav-border);
+    }
+
+    .tally-table th:last-child,
+    .tally-table td:last-child {
+      text-align: right;
+    }
+
+    .tally-table td {
+      padding: 0.4rem 0.8rem;
+      color: var(--plum-deep);
+      font-weight: 600;
+      border-bottom: 1px solid var(--lav-border);
+    }
+
+    .tally-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .tally-table tr.is-highlighted td {
+      background: var(--lav-bg);
+      font-weight: 800;
+    }
+
+    .tally-count-pill {
+      display: inline-block;
+      min-width: 1.7rem;
+      padding: 0.08rem 0.45rem;
+      text-align: center;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--plum-deep);
+      background: var(--lav-bg);
+      border: 1px solid var(--lav-border);
+      border-radius: 999px;
+    }
+
+    .notes-card {
+      margin-top: 1.5rem;
+    }
+
+    .notes-card h2 {
+      margin: 0 0 0.3rem;
+      font-size: 1.45rem;
+    }
+
+    .note-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.6rem;
+      margin-top: 1rem;
+    }
+
+    @media (max-width: 920px) {
+      .note-list {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .note-option {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      padding: 0.7rem 0.9rem;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--plum-deep);
+      background: var(--lav-bg);
+      border: 1px solid var(--lav-border);
+      border-radius: 14px;
+      cursor: pointer;
+    }
+
+    .note-option input[type="checkbox"] {
+      flex: 0 0 auto;
+      width: 1.1rem;
+      height: 1.1rem;
+      min-height: 0;
+      margin: 0.15rem 0 0;
+      padding: 0;
+    }
+
+    .highlight-line {
+      margin: 0.5rem 0 0;
+      font-size: 0.9rem;
+      color: var(--plum-rich);
+    }
+
+    /* Sticky / Visible Viewport Action Bar for Add to the Pantry */
+    .sticky-pantry-bar {
+      position: sticky;
+      bottom: 1rem;
+      z-index: 40;
+      margin-top: 1.5rem;
+      padding: 0.85rem 1.1rem;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 2px solid #a7f3d0;
+      border-radius: 18px;
+      box-shadow: 0 10px 28px rgba(74, 42, 94, 0.16);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .sticky-bar-summary {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--plum-deep);
+    }
+
+    .sticky-bar-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .voice-toggle-btn {
+      min-height: 40px;
+      padding: 0.45rem 0.8rem;
+      font: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--plum-deep);
+      background: var(--lav-bg);
+      border: 1px solid var(--lav-border);
+      border-radius: 12px;
+      cursor: pointer;
+    }
+
+    .pantry-links {
+      margin-top: 1.75rem;
+      font-size: 0.95rem;
+      color: var(--plum-rich);
+    }
+
+    .pantry-links p {
+      margin: 0 0 0.4rem;
+    }
+
+    .pantry-links a {
+      font-weight: 700;
+      color: var(--plum-deep);
+    }
+
+    /* Honeypot spam trap: invisible to people, tempting to bots */
+    .hp-field {
+      position: absolute !important;
+      left: -9999px;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body>
+  <!-- =======================================================================
+       STICKY TOP HEADER & NAVIGATION
+       ======================================================================= -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand-cluster" style="text-decoration:none;" aria-label="Back to LeahOS Home">
+        <div class="logo-slot">
+          <img src="DoyensLogo.png" alt="LeahOS Logo" onerror="this.style.display='none'; this.parentElement.textContent='🌿';" />
+        </div>
+        <div class="brand-title-wrap">
+          <div class="brand-name-row">
+            <span class="brand-name">LeahOS</span>
+            <span class="ecosystem-pill">The Pantry</span>
+          </div>
+          <p class="brand-sub">Gentle daily rhythms &amp; structured business clarity</p>
+        </div>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a href="index.html#business" class="btn" style="background:rgba(255,255,255,0.1); color:#4a2a5e; min-height:38px; padding:0.45rem 0.85rem; font-size:0.84rem; box-shadow:none;">💼 Business Suite</a>
+        <a href="index.html#ecosystem" class="btn" style="background:rgba(255,255,255,0.1); color:#4a2a5e; min-height:38px; padding:0.45rem 0.85rem; font-size:0.84rem; box-shadow:none;">🐶🧸 Personal Suite</a>
+        <a class="nav-tab" href="testimonials.html">💬 Testimonials</a>
+        <a class="nav-tab" href="blog.html">📝 Tiny Blog</a>
+        <a href="https://discord.gg/rE2TgwdazX" target="_blank" class="btn" style="background:rgba(255,255,255,0.1); color:#4a2a5e; min-height:38px; padding:0.45rem 0.85rem; font-size:0.84rem; box-shadow:none;">📩 Let's Connect on Discord</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-wrap">
+    <section class="view-section" aria-labelledby="pantry-heading">
+      <div class="section-header-block">
+        <span class="eyebrow">🍪 Small Thank-Yous</span>
+        <h1 id="pantry-heading">The Pantry</h1>
+        <p class="section-subcopy">Like it here? Treat your favourites.</p>
+      </div>
+
+      <form id="pantry-form" novalidate>
+        <!-- Dave's Jar, Mr Plushie's Box, and Rob the Cup Cop -->
+        <div class="pantry-grid">
+          <!-- DAVE -->
+          <div class="card pantry-card">
+            <div class="pantry-card-top">
+              <h2>
+                <span class="companion-avatar" id="avatar-dave" aria-hidden="true">🐕</span>
+                <span>Jar for Dave</span>
+              </h2>
+            </div>
+            <p class="pantry-tagline">Dave accepts all biscuits. Enthusiastically.</p>
+            <div class="feed-controls">
+              <select class="treat-select" id="select-dave" aria-label="Choose biscuits for Dave"></select>
+              <button type="button" class="feed-action-btn" id="btn-feed-dave">FEED DAVE</button>
+            </div>
+            <div class="speech-bubble hidden" id="bubble-dave" role="status"></div>
+            <div class="magic-stage is-empty" id="stage-dave" aria-live="polite">
+              Pick a treat above and press FEED DAVE
+            </div>
+            <div class="tally-wrap" id="tally-dave"></div>
+            <p class="pantry-state" id="state-dave"></p>
+          </div>
+
+          <!-- MR PLUSHIE -->
+          <div class="card pantry-card">
+            <div class="pantry-card-top">
+              <h2>
+                <span class="companion-avatar" id="avatar-plushie" aria-hidden="true">🧸</span>
+                <span>Box for Mr Plushie 🎀</span>
+              </h2>
+            </div>
+            <p class="pantry-tagline">Mr Plushie prefers his treats in a proper box.</p>
+            <div class="feed-controls">
+              <select class="treat-select" id="select-plushie" aria-label="Choose chocolates for Mr Plushie"></select>
+              <button type="button" class="feed-action-btn" id="btn-feed-plushie">FEED MR PLUSHIE</button>
+            </div>
+            <div class="speech-bubble hidden" id="bubble-plushie" role="status"></div>
+            <div class="magic-stage is-empty" id="stage-plushie" aria-live="polite">
+              Pick a treat above and press FEED MR PLUSHIE
+            </div>
+            <div class="tally-wrap" id="tally-plushie"></div>
+            <p class="pantry-state" id="state-plushie"></p>
+          </div>
+
+          <!-- ROBIN — HYDRATION OFFICER -->
+          <div class="card pantry-card">
+            <div class="pantry-card-top">
+              <h2>
+                <span class="companion-avatar" id="avatar-robin" aria-hidden="true">🐬</span>
+                <span>ROB THE CUP COP 🐦 · HYDRATION PATROL</span>
+              </h2>
+              <span class="siren-badge"><span class="siren-dot" aria-hidden="true"></span> SIREN ARMED</span>
+            </div>
+            <p class="pantry-tagline">Robin the Blue Hydration Menace enforces crisp sips.</p>
+            <div class="feed-controls">
+              <select class="treat-select" id="select-robin" aria-label="Choose hydration drops for Robin"></select>
+              <button type="button" class="feed-action-btn is-robin-btn" id="btn-feed-robin">HYDRATE ROBIN</button>
+            </div>
+            <div class="speech-bubble hidden" id="bubble-robin" role="status"></div>
+            <div class="magic-stage is-empty" id="stage-robin" aria-live="polite">
+              Pick a sip above and press HYDRATE ROBIN
+            </div>
+            <div class="tally-wrap" id="tally-robin"></div>
+            <p class="pantry-state" id="state-robin"></p>
+          </div>
+        </div>
+
+        <!-- Sticky Visible Viewport Bar for "Add to the Pantry" -->
+        <div class="sticky-pantry-bar" id="sticky-pantry-bar">
+          <div class="sticky-bar-summary" id="sticky-summary">
+            Feed a companion above, then save to the Pantry ✨
+          </div>
+          <div class="sticky-bar-actions">
+            <button type="button" class="voice-toggle-btn" id="btn-voice-toggle" aria-pressed="true" title="Toggle companion voice lines">
+              🔊 Voice On
+            </button>
+            <button type="submit" class="btn-emerald" id="btn-pantry-submit">Add to the Pantry</button>
+          </div>
+        </div>
+        <div id="pantry-status" class="status-banner hidden" role="status" style="margin-top:0.85rem;"></div>
+
+        <!-- Quick notes about the visit -->
+        <div class="card notes-card">
+          <h2>Tell us about your visit</h2>
+          <p class="pantry-tagline">Pick any that fit, or none.</p>
+          <div class="note-list" id="note-list"></div>
+          <div id="note-highlights"></div>
+        </div>
+
+        <!-- Honeypot: real visitors never see or fill this -->
+        <div class="hp-field" aria-hidden="true">
+          <label for="pantry-website">Leave this field empty</label>
+          <input type="text" id="pantry-website" name="website" tabindex="-1" autocomplete="off" />
+        </div>
+      </form>
+
+      <div class="pantry-links">
+        <p>Want to say a few words? <a href="testimonials.html">Leave a testimonial →</a></p>
+        <p>Something not working, or have a suggestion? <a href="index.html#contact">Use the contact form →</a></p>
+      </div>
+    </section>
+  </main>
+
+  <!-- =======================================================================
+       SITE FOOTER
+       ======================================================================= -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-top-row">
+        <div>
+          <strong style="color:#ffffff; font-family:var(--font-serif); font-size:1.15rem;">LeahOS</strong>
+          <span style="display:block; font-size:0.84rem; opacity:0.88;">Personal Ecosystem &amp; Business Suite</span>
+        </div>
+        <div class="footer-links">
+          <a href="testimonials.html" class="btn" style="background:rgba(255,255,255,0.1); color:#ffffff; min-height:38px; padding:0.45rem 0.85rem; font-size:0.84rem; box-shadow:none;">💬 Testimonials</a>
+          <a href="blog.html" class="btn" style="background:rgba(255,255,255,0.1); color:#ffffff; min-height:38px; padding:0.45rem 0.85rem; font-size:0.84rem; box-shadow:none;">📝 Tiny Blog</a>
+          <a href="index.html#map" class="btn" style="background:rgba(255,255,255,0.1); color:#ffffff; min-height:38px; padding:0.45rem 0.85rem; font-size:0.84rem; box-shadow:none;">🗺️ Treasure Hunt</a>
+          <a href="index.html#maze" class="btn" style="background:rgba(255,255,255,0.1); color:#ffffff; min-height:38px; padding:0.45rem 0.85rem; font-size:0.84rem; box-shadow:none;">🌀 Burrow Dash</a>
+        </div>
+      </div>
+      <div class="footer-legal-row">
+        <span>© 2026 LeahOS · Built for calm clarity.</span>
+        <span>The Pantry collects no names or emails.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =======================================================================
+       PANTRY LOGIC
+       ======================================================================= -->
+  <script>
+    (() => {
+      'use strict';
+
+      const WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbyw3WM3fAmu-KQ3JhRrajVGOPaHVS0ra39RKuqF8hns4lSX8JhC4kiV3S8eaoAZJ72S/exec';
+
+      // Counts stay hidden until a jar (or the notes) has at least this many entries
+      const MIN_TO_SHOW = 10;
+
+      const STORAGE = {
+        VISITOR_ID: 'leahos_visitor_id_v1',
+        PANTRY_DONE: 'leahos_pantry_done_v2',
+        SUBMISSION_ID: 'leahos_pantry_sub_id_v1',
+        VOICE_ENABLED: 'leahos_pantry_voice_v1'
+      };
+
+      const COMPANIONS = {
+        dave: {
+          emoji: '🍪',
+          unit: 'biscuits',
+          unitSingle: 'biscuit',
+          containerClass: 'jar-style',
+          feedLabel: 'FEED DAVE',
+          idleHint: 'Pick a treat above and press FEED DAVE',
+          startedLine: "Dave's jar is just getting started 🍪",
+          doneLine: "Saved in Dave's jar! Feed again anytime to update 🍪",
+          voice: { pitch: 0.95, rate: 1.08 },
+          gratitude: 'Woof! Crunchy biscuit secured, thank you!',
+          levels: [
+            { value: 1, text: 'A little something I enjoyed.' },
+            { value: 2, text: 'Quite lovely.' },
+            { value: 3, text: 'A good experience.' },
+            { value: 4, text: 'Really enjoyed my visit.' },
+            { value: 5, text: "I'm telling my friends!" }
+          ]
+        },
+        plushie: {
+          emoji: '🍫',
+          unit: 'chocolates',
+          unitSingle: 'chocolate',
+          containerClass: 'box-style',
+          feedLabel: 'FEED MR PLUSHIE',
+          idleHint: 'Pick a treat above and press FEED MR PLUSHIE',
+          startedLine: "Mr Plushie's box is just getting started 🍫",
+          doneLine: "Saved in Mr Plushie's box! Feed again anytime to update 🍫",
+          voice: { pitch: 1.25, rate: 0.98 },
+          gratitude: 'Delightful! Proper chocolates in a proper box, thank you!',
+          levels: [
+            { value: 1, text: 'A little something I enjoyed.' },
+            { value: 2, text: 'Quite lovely.' },
+            { value: 3, text: 'A good experience.' },
+            { value: 4, text: 'Really enjoyed my visit.' },
+            { value: 5, text: "I'm telling my friends!" }
+          ]
+        },
+        robin: {
+          emoji: '💧',
+          unit: 'dew drops',
+          unitSingle: 'dew drop',
+          containerClass: 'cup-style',
+          feedLabel: 'HYDRATE ROBIN',
+          idleHint: 'Pick a sip above and press HYDRATE ROBIN',
+          startedLine: "Robin's patrol cup is standing by 🥤",
+          doneLine: "Hydration logged on Robin's patrol! Update anytime 🥤",
+          voice: { pitch: 1.38, rate: 1.15 },
+          gratitude: 'Siren cleared! Hydration secured, citizen!',
+          levels: [
+            { value: 1, text: '1 Dew Drop — Quick sip check.' },
+            { value: 2, text: '2 Ice Cubes — Chilled & crisp.' },
+            { value: 3, text: '3 Mineral Pellets — Balanced patrol.' },
+            { value: 4, text: '4 Frost Sips — Peak cup compliance.' },
+            { value: 5, text: '5 Full Canteens — Hydration menace appeased!' }
+          ]
+        }
+      };
+
+      const NOTES = [
+        { key: 'tools-dog', text: 'I came for the tools, stayed for the dog.' },
+        { key: 'plushie-day', text: 'Mr Plushie made my day.' },
+        { key: 'useful', text: 'Found something useful here.' },
+        { key: 'unexpected', text: "I didn't expect to enjoy exploring this place." }
+      ];
+
+      const $ = (id) => document.getElementById(id);
+
+      function readJSON(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (_) {
+          return fallback;
+        }
+      }
+
+      function writeJSON(key, val) {
+        try {
+          localStorage.setItem(key, JSON.stringify(val));
+        } catch (_) {}
+      }
+
+      function getOrCreateVisitorId() {
+        let vid = readJSON(STORAGE.VISITOR_ID, '');
+        if (!vid) {
+          const rand = (window.crypto && crypto.randomUUID)
+            ? crypto.randomUUID().replace(/-/g, '').slice(0, 12)
+            : (Math.random().toString(36).slice(2, 10) + Date.now().toString(36));
+          vid = 'vis_' + rand;
+          writeJSON(STORAGE.VISITOR_ID, vid);
+        }
+        return vid;
+      }
+
+      function getOrCreateSubmissionId() {
+        let sid = readJSON(STORAGE.SUBMISSION_ID, '');
+        if (!sid) {
+          sid = 'pantry_' + VISITOR_ID + '_' + Date.now().toString(36);
+          writeJSON(STORAGE.SUBMISSION_ID, sid);
+        }
+        return sid;
+      }
+
+      const VISITOR_ID = getOrCreateVisitorId();
+      const SUBMISSION_ID = getOrCreateSubmissionId();
+
+      // Saved state on this browser: { dave: 4, plushie: 5, robin: 3, notes: ['useful'], submitted: true }
+      let saved = readJSON(STORAGE.PANTRY_DONE, {});
+      if (!saved || typeof saved !== 'object' || Array.isArray(saved)) saved = {};
+
+      // Current session selections (pre-filled with saved values if returning to update)
+      const picked = {
+        dave: Number(saved.dave) || 0,
+        plushie: Number(saved.plushie) || 0,
+        robin: Number(saved.robin) || 0
+      };
+      const pickedNotes = new Set(Array.isArray(saved.notes) ? saved.notes : []);
+
+      // Live counts from the sheet
+      let counts = null;
+
+      // Voice toggle state
+      let voiceEnabled = readJSON(STORAGE.VOICE_ENABLED, true) !== false;
+
+      function updateVoiceToggleUI() {
+        const btn = $('btn-voice-toggle');
+        btn.setAttribute('aria-pressed', String(voiceEnabled));
+        btn.textContent = voiceEnabled ? '🔊 Voice On' : '🔇 Voice Muted';
+      }
+
+      $('btn-voice-toggle').addEventListener('click', () => {
+        voiceEnabled = !voiceEnabled;
+        writeJSON(STORAGE.VOICE_ENABLED, voiceEnabled);
+        updateVoiceToggleUI();
+        if (!voiceEnabled && 'speechSynthesis' in window) {
+          window.speechSynthesis.cancel();
+        }
+      });
+
+      // ---------- Native Speech Synthesis + Nudge ----------
+      function speakCompanionLines(key) {
+        const cfg = COMPANIONS[key];
+        const nudgeLine = saved.submitted
+          ? "Don't forget to hit 'Add to the Pantry' to update my tally!"
+          : "Don't forget to hit 'Add to the Pantry' to keep me around!";
+
+        // Show speech bubble on the card
+        const bubble = $('bubble-' + key);
+        bubble.textContent = `💬 "${cfg.gratitude} ${nudgeLine}"`;
+        bubble.classList.remove('hidden');
+
+        if (!voiceEnabled || !('speechSynthesis' in window)) return;
+
+        try {
+          window.speechSynthesis.cancel();
+
+          const utter1 = new SpeechSynthesisUtterance(cfg.gratitude);
+          utter1.pitch = cfg.voice.pitch;
+          utter1.rate = cfg.voice.rate;
+
+          const utter2 = new SpeechSynthesisUtterance(nudgeLine);
+          utter2.pitch = cfg.voice.pitch;
+          utter2.rate = cfg.voice.rate;
+
+          window.speechSynthesis.speak(utter1);
+          window.speechSynthesis.speak(utter2);
+        } catch (_) {}
+      }
+
+      // ---------- 3D/2D Flip Animation ----------
+      function triggerCompanionFlip(key) {
+        const avatar = $('avatar-' + key);
+        if (!avatar) return;
+        avatar.classList.remove('is-flipping');
+        void avatar.offsetWidth;
+        avatar.classList.add('is-flipping');
+      }
+
+      // ---------- Tier Breakdown Table (1..5) ----------
+      function getTierCount(key, levelValue) {
+        let count = (counts && counts[key]) ? (Number(counts[key][levelValue]) || 0) : 0;
+        const savedLevel = Number(saved[key]) || 0;
+        const currentLevel = Number(picked[key]) || 0;
+
+        // Reflect unsaved changes live in the tally preview
+        if (counts) {
+          if (saved.submitted && savedLevel === levelValue && currentLevel !== savedLevel) {
+            count = Math.max(0, count - 1);
+          }
+          if (currentLevel === levelValue && (!saved.submitted || currentLevel !== savedLevel)) {
+            count += 1;
+          }
+        } else if (currentLevel === levelValue) {
+          count += 1;
+        }
+        return count;
+      }
+
+      function renderTallyTable(key) {
+        const wrap = $('tally-' + key);
+        const cfg = COMPANIONS[key];
+        const activeLevel = picked[key] || 0;
+
+        const rowsHtml = cfg.levels.map((lv) => {
+          const unitWord = lv.value === 1 ? cfg.unitSingle : cfg.unit;
+          const num = getTierCount(key, lv.value);
+          const isHighlight = activeLevel === lv.value;
+          return `
+            <tr class="${isHighlight ? 'is-highlighted' : ''}">
+              <td>${cfg.emoji} ${lv.value} ${unitWord}</td>
+              <td><span class="tally-count-pill">${num}</span></td>
+            </tr>
+          `;
+        }).join('');
+
+        wrap.innerHTML = `
+          <table class="tally-table" aria-label="${cfg.unit} collected breakdown">
+            <thead>
+              <tr>
+                <th>Treat</th>
+                <th>Visitors</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${rowsHtml}
+            </tbody>
+          </table>
+        `;
+      }
+
+      // ---------- Magic Jar / Box / Cup Animation ----------
+      function conjureTreats(key, level, animate = true) {
+        const stage = $('stage-' + key);
+        const cfg = COMPANIONS[key];
+
+        if (!level) {
+          stage.classList.add('is-empty');
+          stage.textContent = cfg.idleHint;
+          return;
+        }
+
+        stage.classList.remove('is-empty');
+        stage.innerHTML = '';
+
+        if (animate) {
+          const sparkles = document.createElement('div');
+          sparkles.className = 'magic-sparkles';
+          sparkles.textContent = key === 'robin' ? '💦 ✨ 🫧' : '🪄 ✨ ✨';
+          stage.appendChild(sparkles);
+        }
+
+        const container = document.createElement('div');
+        container.className = `treat-container ${cfg.containerClass}`;
+        if (!animate) {
+          container.style.animation = 'none';
+          container.style.opacity = '1';
+          container.style.transform = 'none';
+        }
+
+        for (let i = 0; i < level; i++) {
+          const item = document.createElement('span');
+          item.className = animate ? 'treat-item' : 'treat-item is-static';
+          item.textContent = cfg.emoji;
+          if (animate) {
+            item.style.animationDelay = `${0.25 + i * 0.1}s`;
+          }
+          container.appendChild(item);
+        }
+
+        stage.appendChild(container);
+      }
+
+      // ---------- Ratings Dropdown & Status ----------
+      function jarEntries(key) {
+        if (!counts || !counts[key]) return 0;
+        return COMPANIONS[key].levels.reduce((sum, lv) => sum + (Number(counts[key][lv.value]) || 0), 0);
+      }
+
+      function renderRatings(key) {
+        const selectEl = $('select-' + key);
+        const stateEl = $('state-' + key);
+        const cfg = COMPANIONS[key];
+        const current = picked[key] || Number(selectEl.value) || 3;
+        const showCounts = jarEntries(key) >= MIN_TO_SHOW;
+
+        selectEl.innerHTML = cfg.levels.map((lv) => {
+          return `<option value="${lv.value}" ${current === lv.value ? 'selected' : ''}>${cfg.emoji.repeat(lv.value)} — ${lv.text}</option>`;
+        }).join('');
+
+        renderTallyTable(key);
+
+        if (saved[key]) {
+          stateEl.textContent = cfg.doneLine;
+          if (picked[key]) conjureTreats(key, picked[key], false);
+        } else {
+          stateEl.textContent = showCounts ? '' : cfg.startedLine;
+          if (picked[key]) {
+            conjureTreats(key, picked[key], false);
+          } else {
+            conjureTreats(key, 0, false);
+          }
+        }
+      }
+
+      // ---------- Notes ----------
+      function renderNotes() {
+        $('note-list').innerHTML = NOTES.map((n) => `
+          <label class="note-option">
+            <input type="checkbox" data-note="${n.key}" ${pickedNotes.has(n.key) ? 'checked' : ''} />
+            <span>${n.text}</span>
+          </label>
+        `).join('');
+
+        const hl = $('note-highlights');
+        const noteCounts = counts && counts.notes ? counts.notes : null;
+        const total = noteCounts
+          ? NOTES.reduce((sum, n) => sum + (Number(noteCounts[n.key]) || 0), 0)
+          : 0;
+
+        let html = '';
+        if (saved.submitted && Array.isArray(saved.notes) && saved.notes.length) {
+          html += '<p class="highlight-line">Your notes are saved! Check or uncheck anytime and hit Add to the Pantry to update. 🍪</p>';
+        }
+        if (noteCounts && total >= MIN_TO_SHOW) {
+          html += NOTES
+            .filter((n) => Number(noteCounts[n.key]) > 0)
+            .map((n) => `<p class="highlight-line"><strong>${Number(noteCounts[n.key])}</strong> visitors: ${n.text}</p>`)
+            .join('');
+        }
+        hl.innerHTML = html;
+      }
+
+      function updateStickySummary() {
+        const parts = [];
+        if (picked.dave) parts.push(`🐕 ${picked.dave}🍪`);
+        if (picked.plushie) parts.push(`🧸 ${picked.plushie}🍫`);
+        if (picked.robin) parts.push(`🐬 ${picked.robin}💧`);
+        if (pickedNotes.size) parts.push(`📝 ${pickedNotes.size} note${pickedNotes.size > 1 ? 's' : ''}`);
+
+        const sumEl = $('sticky-summary');
+        const btn = $('btn-pantry-submit');
+
+        if (parts.length) {
+          sumEl.textContent = `Ready to save: ${parts.join(' · ')}`;
+        } else {
+          sumEl.textContent = 'Feed a companion above, then save to the Pantry ✨';
+        }
+
+        btn.textContent = saved.submitted ? 'Update the Pantry' : 'Add to the Pantry';
+      }
+
+      function renderAll() {
+        renderRatings('dave');
+        renderRatings('plushie');
+        renderRatings('robin');
+        renderNotes();
+        updateStickySummary();
+        updateVoiceToggleUI();
+      }
+
+      // ---------- Events ----------
+      ['dave', 'plushie', 'robin'].forEach((key) => {
+        $('btn-feed-' + key).addEventListener('click', () => {
+          const level = Number($('select-' + key).value) || 1;
+          picked[key] = level;
+
+          // 1. Companion 3D/2D flip
+          triggerCompanionFlip(key);
+
+          // 2. Magic container & treat fill
+          conjureTreats(key, level, true);
+
+          // 3. Native Speech Synthesis gratitude + Add to the Pantry nudge
+          speakCompanionLines(key);
+
+          // 4. Update tally table & sticky bar
+          renderTallyTable(key);
+          updateStickySummary();
+
+          const cfg = COMPANIONS[key];
+          const unitWord = level === 1 ? cfg.unitSingle : cfg.unit;
+          const placeName = key === 'dave' ? "Dave's jar" : (key === 'plushie' ? "Mr Plushie's box" : "Robin's cup");
+          $('state-' + key).textContent = `Poof! ${level} ${unitWord} ${cfg.emoji.repeat(level)} ready in ${placeName}!`;
+        });
+      });
+
+      $('note-list').addEventListener('change', (e) => {
+        const box = e.target.closest('[data-note]');
+        if (!box) return;
+        if (box.checked) pickedNotes.add(box.dataset.note);
+        else pickedNotes.delete(box.dataset.note);
+        updateStickySummary();
+      });
+
+      function showStatus(message) {
+        const el = $('pantry-status');
+        el.textContent = message;
+        el.classList.remove('hidden');
+      }
+
+      async function sendSubmission(row) {
+        try {
+          const res = await fetch(WEBHOOK_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(row)
+          });
+          return Boolean(res && res.ok);
+        } catch (_) {
+          return false;
+        }
+      }
+
+      $('pantry-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        const trap = $('pantry-website');
+        if (trap && trap.value.trim() !== '') {
+          showStatus('Thank you, your Pantry visit has been saved. 🍪');
+          return;
+        }
+
+        const daveRating = picked.dave || 0;
+        const plushieRating = picked.plushie || 0;
+        const robinRating = picked.robin || 0;
+        const notes = [...pickedNotes];
+
+        if (!daveRating && !plushieRating && !robinRating && !notes.length) {
+          showStatus('Feed Dave, Mr Plushie, or Robin—or pick a note first. 🍪');
+          return;
+        }
+
+        const btn = $('btn-pantry-submit');
+        btn.disabled = true;
+
+        const isUpdate = Boolean(saved.submitted);
+
+        const ok = await sendSubmission({
+          id: SUBMISSION_ID,
+          timestamp: new Date().toISOString(),
+          visitorId: VISITOR_ID,
+          eventType: 'pantry_submission',
+          isUpdate,
+          daveRating,
+          plushieRating,
+          robinRating,
+          notes
+        });
+
+        btn.disabled = false;
+
+        if (!ok) {
+          showStatus("Couldn't reach the Pantry just now. Please try again in a little while.");
+          return;
+        }
+
+        saved = {
+          dave: daveRating,
+          plushie: plushieRating,
+          robin: robinRating,
+          notes,
+          submitted: true
+        };
+        writeJSON(STORAGE.PANTRY_DONE, saved);
+
+        // Hide the reminder bubbles once saved
+        ['dave', 'plushie', 'robin'].forEach((k) => {
+          $('bubble-' + k).classList.add('hidden');
+        });
+
+        showStatus(
+          isUpdate
+            ? 'Updated! Your existing Pantry row has been refreshed. 🍪'
+            : 'Thank you! Your treats have been added to the Pantry. 🍪'
+        );
+
+        await loadCounts();
+      });
+
+      // ---------- Live counts ----------
+      function isCountMap(obj, levelsArr) {
+        return obj && typeof obj === 'object' && levelsArr.every((lv) => lv.value in obj);
+      }
+
+      async function loadCounts() {
+        try {
+          const sep = WEBHOOK_URL.includes('?') ? '&' : '?';
+          const res = await fetch(`${WEBHOOK_URL}${sep}action=pantry`, { method: 'GET' });
+          if (!res.ok) throw new Error('Pantry GET failed');
+          const data = await res.json();
+          if (data && isCountMap(data.dave, COMPANIONS.dave.levels) && isCountMap(data.plushie, COMPANIONS.plushie.levels)) {
+            counts = {
+              dave: data.dave,
+              plushie: data.plushie,
+              robin: isCountMap(data.robin, COMPANIONS.robin.levels)
+                ? data.robin
+                : { "1": 0, "2": 0, "3": 0, "4": 0, "5": 0 },
+              notes: data.notes && typeof data.notes === 'object' ? data.notes : {}
+            };
+          }
+        } catch (_) {
+          // Feed not available yet: local count still shows
+        }
+        renderAll();
+      }
+
+      renderAll();
+      loadCounts();
+    })();
+  </script>
+</body>
+</html>
