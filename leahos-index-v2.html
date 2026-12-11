@@ -1,0 +1,1687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LeahOS — Personal Rhythms &amp; Business Clarity</title>
+  <meta name="description" content="LeahOS brings gentle personal tools for studying, soft weekly planning, and daily wins together with practical business setups and online store fronts." />
+  <style>
+    :root {
+      --lavender-bg: #f7f3ff;
+      --lavender-soft: #efe7ff;
+      --lavender-border: #d9c8f7;
+      --purple-primary: #6b46c1;
+      --purple-deep: #4c2a85;
+      --plum-rich: #3c214e;
+      --plum-muted: #6c567d;
+      --emerald-primary: #1f7a53;
+      --emerald-deep: #15593c;
+      --mint-soft: #e6f7ef;
+      --mint-border: #b8e6cf;
+      --card-bg: #ffffff;
+      --shadow-soft: 0 10px 28px rgba(60, 33, 78, 0.08);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-pill: 999px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(180deg, var(--lavender-bg) 0%, #fcfaff 48%, #f3fbf7 100%);
+      color: var(--plum-rich);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+
+    a {
+      color: var(--purple-primary);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      border: 0;
+    }
+
+    /* Header & Navigation */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(247, 243, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--lavender-border);
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0.75rem 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .brand-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-family: Georgia, serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--plum-rich);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--purple-primary), var(--emerald-primary));
+      color: #fff;
+      font-size: 1rem;
+    }
+
+    .nav-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .nav-tab {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--plum-rich);
+      font-weight: 600;
+      font-size: 0.88rem;
+      padding: 0.45rem 0.8rem;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .nav-tab:hover {
+      background: var(--lavender-soft);
+    }
+
+    .nav-tab.active {
+      background: var(--plum-rich);
+      color: #ffffff;
+      border-color: var(--plum-rich);
+    }
+
+    /* Single-Row Slim Companion Bar */
+    .companion-guide-bar {
+      position: sticky;
+      top: 58px;
+      z-index: 35;
+      background: linear-gradient(90deg, #f3ebff 0%, #eaf9f1 100%);
+      border-bottom: 1px solid var(--lavender-border);
+      padding: 0.45rem 0.75rem;
+    }
+
+    .companion-row {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      overflow-x: auto;
+      scrollbar-width: thin;
+    }
+
+    .character-pod {
+      flex: 1 1 0;
+      min-width: 175px;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid var(--lavender-border);
+      border-radius: var(--radius-md);
+      padding: 0.35rem 0.6rem;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .character-pod:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(60, 33, 78, 0.08);
+    }
+
+    .character-pod.robin-pod {
+      border-color: var(--mint-border);
+      background: rgba(242, 252, 247, 0.94);
+    }
+
+    .mascot-arena {
+      flex: 0 0 auto;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--lavender-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      user-select: none;
+    }
+
+    .robin-pod .mascot-arena {
+      background: var(--mint-soft);
+    }
+
+    .mascot-arena.chasing-tail {
+      animation: spinZoom 0.65s linear infinite;
+    }
+
+    .mascot-arena.cuddle-burst,
+    .mascot-arena.patrol-burst {
+      animation: bouncePop 0.5s ease infinite alternate;
+    }
+
+    @keyframes spinZoom {
+      from { transform: rotate(0deg) scale(1.08); }
+      to { transform: rotate(360deg) scale(1.08); }
+    }
+
+    @keyframes bouncePop {
+      from { transform: scale(1); }
+      to { transform: scale(1.18); }
+    }
+
+    .pod-copy {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .pod-meta {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--plum-muted);
+      white-space: nowrap;
+    }
+
+    .pod-pill {
+      background: var(--lavender-soft);
+      color: var(--purple-deep);
+      padding: 0.08rem 0.42rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.65rem;
+    }
+
+    .robin-pod .pod-pill {
+      background: var(--mint-soft);
+      color: var(--emerald-deep);
+    }
+
+    .pod-speech {
+      font-size: 0.76rem;
+      color: var(--plum-rich);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .bubble-pop {
+      animation: bubblePopIn 0.25s ease;
+    }
+
+    @keyframes bubblePopIn {
+      0% { opacity: 0.3; transform: scale(0.97); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    .companion-controls {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .is-pulsing {
+      animation: pulseGlow 1.3s ease-in-out infinite;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(107, 70, 193, 0.45); }
+      50% { box-shadow: 0 0 0 7px rgba(107, 70, 193, 0); }
+    }
+
+    .floating-cuddle-particle {
+      position: fixed;
+      z-index: 999;
+      pointer-events: none;
+      font-size: 1.35rem;
+      animation: floatUpFade 2.4s ease-out forwards;
+    }
+
+    @keyframes floatUpFade {
+      0% { opacity: 1; transform: translateY(0) scale(0.85); }
+      100% { opacity: 0; transform: translateY(-95px) scale(1.25); }
+    }
+
+    /* Buttons */
+    .btn-plum, .btn-emerald, .btn-soft, .btn-mint, .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      min-height: 40px;
+      padding: 0.5rem 1rem;
+      border-radius: var(--radius-pill);
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      text-decoration: none !important;
+      transition: transform 0.14s ease, background 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .btn-plum {
+      background: linear-gradient(135deg, var(--purple-primary), var(--plum-rich));
+      color: #ffffff;
+    }
+
+    .btn-plum:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(76, 42, 133, 0.24);
+    }
+
+    .btn-emerald {
+      background: linear-gradient(135deg, var(--emerald-primary), var(--emerald-deep));
+      color: #ffffff;
+    }
+
+    .btn-emerald:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(21, 89, 60, 0.24);
+    }
+
+    .btn-soft {
+      background: var(--lavender-soft);
+      color: var(--plum-rich);
+      border-color: var(--lavender-border);
+    }
+
+    .btn-soft:hover {
+      background: #e4d6ff;
+    }
+
+    .btn-mint {
+      background: var(--mint-soft);
+      color: var(--emerald-deep);
+      border-color: var(--mint-border);
+    }
+
+    .btn-mint:hover {
+      background: #d5f2e4;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--plum-muted);
+      border-color: var(--lavender-border);
+    }
+
+    .btn-ghost:hover {
+      background: var(--lavender-soft);
+      color: var(--plum-rich);
+    }
+
+    /* Main Container & Cards */
+    .main-wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 1.5rem 1rem 3.5rem;
+    }
+
+    .view-section {
+      animation: fadeView 0.22s ease;
+    }
+
+    @keyframes fadeView {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-card {
+      background: linear-gradient(135deg, #ffffff 0%, #f5eeff 55%, #eaf9f1 100%);
+      border: 1px solid var(--lavender-border);
+      border-radius: 26px;
+      padding: 2rem 1.75rem;
+      box-shadow: var(--shadow-soft);
+      margin-bottom: 1.5rem;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 0.25rem 0.7rem;
+      border-radius: var(--radius-pill);
+      background: var(--mint-soft);
+      color: var(--emerald-deep);
+      margin-bottom: 0.65rem;
+    }
+
+    .eyebrow-plum {
+      background: var(--lavender-soft);
+      color: var(--purple-deep);
+    }
+
+    h1, h2, h3 {
+      font-family: Georgia, serif;
+      color: var(--plum-rich);
+      line-height: 1.25;
+    }
+
+    .hero-title {
+      font-size: clamp(1.75rem, 3.6vw, 2.55rem);
+      margin: 0 0 0.75rem;
+    }
+
+    .hero-sub {
+      font-size: 1.05rem;
+      color: var(--plum-muted);
+      max-width: 68ch;
+      margin: 0 0 1.25rem;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+      align-items: center;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.15rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+      gap: 1.1rem;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--lavender-border);
+      border-radius: var(--radius-lg);
+      padding: 1.35rem;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .card-mint {
+      background: linear-gradient(180deg, #ffffff 0%, #f2fbf6 100%);
+      border-color: var(--mint-border);
+    }
+
+    .app-status-pill {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 0.2rem 0.6rem;
+      border-radius: var(--radius-pill);
+      background: var(--mint-soft);
+      color: var(--emerald-deep);
+    }
+
+    .app-status-pill.status-soon {
+      background: var(--lavender-soft);
+      color: var(--purple-deep);
+    }
+
+    .app-status-pill.status-pending {
+      background: #fff6db;
+      color: #7c5600;
+    }
+
+    /* Forms */
+    .field-group {
+      margin-bottom: 0.9rem;
+    }
+
+    .field-group label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.86rem;
+      margin-bottom: 0.3rem;
+      color: var(--plum-rich);
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    input[type="url"],
+    input[type="tel"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 0.6rem 0.8rem;
+      border-radius: 12px;
+      border: 1px solid var(--lavender-border);
+      background: #ffffff;
+      color: var(--plum-rich);
+      font-family: inherit;
+      font-size: 0.94rem;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: 2px solid var(--purple-primary);
+      border-color: transparent;
+    }
+
+    /* Interactive Map */
+    .map-hud {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      background: #ffffff;
+      border: 1px solid var(--lavender-border);
+      border-radius: var(--radius-lg);
+      padding: 0.9rem 1.15rem;
+      margin-bottom: 1rem;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .hud-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .hud-pill {
+      background: var(--lavender-soft);
+      color: var(--plum-rich);
+      font-weight: 700;
+      font-size: 0.84rem;
+      padding: 0.35rem 0.75rem;
+      border-radius: var(--radius-pill);
+    }
+
+    .map-svg-wrap {
+      background: linear-gradient(180deg, #f3ebff 0%, #e7f8ef 100%);
+      border: 1px solid var(--lavender-border);
+      border-radius: var(--radius-lg);
+      padding: 0.75rem;
+      overflow-x: auto;
+      margin-bottom: 1rem;
+    }
+
+    .map-landmark {
+      cursor: pointer;
+    }
+
+    .map-landmark circle.node-ring {
+      fill: #ffffff;
+      stroke: var(--purple-primary);
+      stroke-width: 3;
+      transition: all 0.2s ease;
+    }
+
+    .map-landmark.visited-node circle.node-ring {
+      stroke: var(--emerald-primary);
+      fill: #f0fbf5;
+    }
+
+    .map-landmark.active-node circle.node-ring {
+      stroke: var(--plum-rich);
+      stroke-width: 4.5;
+      fill: #efe5ff;
+    }
+
+    .stop-room-panel {
+      background: #ffffff;
+      border: 2px solid var(--lavender-border);
+      border-radius: var(--radius-lg);
+      padding: 1.35rem;
+      margin-bottom: 1rem;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .stop-room-panel.business-room {
+      border-color: var(--mint-border);
+      background: #f7fcf9;
+    }
+
+    .room-host-box {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      background: var(--lavender-bg);
+      border-radius: var(--radius-md);
+      padding: 0.85rem 1rem;
+      margin: 0.85rem 0;
+    }
+
+    .room-chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 0.6rem 0;
+    }
+
+    .room-chip {
+      border: 1px solid var(--lavender-border);
+      background: #ffffff;
+      color: var(--plum-rich);
+      border-radius: var(--radius-pill);
+      padding: 0.4rem 0.85rem;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .room-chip.selected {
+      background: var(--plum-rich);
+      color: #ffffff;
+      border-color: var(--plum-rich);
+    }
+
+    .trinket-shelf {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 0.7rem 0;
+    }
+
+    .trinket-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: var(--lavender-soft);
+      border: 1px solid var(--lavender-border);
+      padding: 0.3rem 0.7rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    .trinket-badge.satchel-pop {
+      animation: bouncePop 0.35s ease 2 alternate;
+    }
+
+    .trinket-qty {
+      background: var(--plum-rich);
+      color: #fff;
+      font-size: 0.72rem;
+      padding: 0.08rem 0.42rem;
+      border-radius: var(--radius-pill);
+    }
+
+    .set-bonus-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-top: 0.65rem;
+    }
+
+    .set-bonus-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      background: #faf7ff;
+      border: 1px dashed var(--lavender-border);
+      border-radius: 12px;
+      padding: 0.4rem 0.75rem;
+      font-size: 0.82rem;
+    }
+
+    .set-bonus-pill.set-complete {
+      background: var(--mint-soft);
+      border: 1px solid var(--mint-border);
+      color: var(--emerald-deep);
+    }
+
+    .chronicle-title-pill {
+      display: inline-block;
+      background: var(--mint-soft);
+      color: var(--emerald-deep);
+      border: 1px solid var(--mint-border);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.25rem 0.65rem;
+      border-radius: var(--radius-pill);
+      margin-right: 0.4rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .envelope-callout {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      background: linear-gradient(135deg, #f2e8ff 0%, #e7f8ef 100%);
+      border: 2px solid var(--purple-primary);
+      border-radius: var(--radius-md);
+      padding: 0.85rem 1rem;
+      margin-top: 0.85rem;
+    }
+
+    .envelope-callout.claimed-callout {
+      border-color: var(--emerald-primary);
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(34, 18, 46, 0.56);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .modal-card {
+      background: #ffffff;
+      border: 1px solid var(--lavender-border);
+      border-radius: 22px;
+      max-width: 540px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 1.5rem;
+      box-shadow: 0 20px 50px rgba(34, 18, 46, 0.25);
+    }
+
+    .scratch-stage {
+      position: relative;
+      width: 100%;
+      max-width: 420px;
+      height: 190px;
+      margin: 0.85rem auto;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 2px solid var(--lavender-border);
+    }
+
+    .scratch-underlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 1rem;
+      background: linear-gradient(135deg, #fff9e6, #f3ebff);
+    }
+
+    .scratch-underlay.tier-platinum {
+      background: linear-gradient(135deg, #eef7ff, #efe7ff);
+    }
+
+    .scratch-underlay.tier-titanium {
+      background: linear-gradient(135deg, #e6f7ef, #e8e2ff);
+    }
+
+    #scratchCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+      cursor: crosshair;
+      transition: opacity 0.35s ease;
+    }
+
+    #scratchCanvas.cleared {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* Companion Toast */
+    .companion-toast {
+      position: fixed;
+      bottom: 1rem;
+      right: 1rem;
+      z-index: 60;
+      max-width: 340px;
+      background: #ffffff;
+      border: 2px solid var(--lavender-border);
+      border-radius: 18px;
+      padding: 0.85rem 1rem;
+      box-shadow: 0 12px 30px rgba(60, 33, 78, 0.18);
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+    }
+
+    /* Maze */
+    .maze-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    #burrowCanvas {
+      max-width: 100%;
+      height: auto;
+      border-radius: 16px;
+      border: 2px solid var(--plum-rich);
+      box-shadow: var(--shadow-soft);
+      touch-action: none;
+    }
+
+    .dpad-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 52px);
+      gap: 0.4rem;
+      justify-content: center;
+    }
+
+    /* Blog & Testimonials */
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 1rem;
+    }
+
+    .tag-btn {
+      border: 1px solid var(--lavender-border);
+      background: #ffffff;
+      color: var(--plum-rich);
+      border-radius: var(--radius-pill);
+      padding: 0.38rem 0.85rem;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .tag-btn.active {
+      background: var(--plum-rich);
+      color: #ffffff;
+      border-color: var(--plum-rich);
+    }
+
+    .blog-card, .testimonial-card {
+      background: #ffffff;
+      border: 1px solid var(--lavender-border);
+      border-radius: var(--radius-lg);
+      padding: 1.25rem;
+      margin-bottom: 1rem;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .blog-card.future-note-card {
+      border-style: dashed;
+      background: #fcfaff;
+    }
+
+    .testimonial-card.editing-highlight {
+      border: 2px solid var(--emerald-primary);
+    }
+
+    .blog-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.55rem;
+      font-size: 0.82rem;
+    }
+
+    .blog-tag-pill {
+      background: var(--lavender-soft);
+      color: var(--purple-deep);
+      font-weight: 700;
+      padding: 0.18rem 0.6rem;
+      border-radius: var(--radius-pill);
+    }
+
+    .future-status-pill {
+      background: var(--mint-soft);
+      color: var(--emerald-deep);
+      font-weight: 700;
+      padding: 0.18rem 0.6rem;
+      border-radius: var(--radius-pill);
+    }
+
+    .blog-body-full {
+      margin-top: 0.75rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--lavender-soft);
+    }
+
+    .testimonial-quote {
+      font-size: 1rem;
+      color: var(--plum-rich);
+      margin: 0.65rem 0;
+    }
+
+    .testimonial-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.86rem;
+    }
+
+    .testimonial-author {
+      font-weight: 700;
+      color: var(--plum-rich);
+    }
+
+    .testimonial-role {
+      display: block;
+      color: var(--plum-muted);
+      font-size: 0.8rem;
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--lavender-border);
+      background: #f5effe;
+      padding: 1.5rem 1rem;
+      margin-top: 2rem;
+    }
+
+    .footer-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.85rem;
+      font-size: 0.86rem;
+      color: var(--plum-muted);
+    }
+
+    @media (max-width: 640px) {
+      .companion-guide-bar {
+        top: 96px;
+      }
+      .character-pod {
+        min-width: 155px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div id="brand-home-trigger" class="brand-logo" role="button" tabindex="0" aria-label="LeahOS Home">
+        <span class="brand-badge">🌿</span>
+        <span>LeahOS</span>
+      </div>
+
+      <nav class="nav-strip" aria-label="Main Navigation">
+        <button type="button" id="tab-home" class="nav-tab active" data-view="home">Home</button>
+        <button type="button" id="tab-ecosystem" class="nav-tab" data-view="ecosystem">Personal Ecosystem</button>
+        <button type="button" id="tab-business" class="nav-tab" data-view="business">Business Suite</button>
+        <button type="button" id="tab-map" class="nav-tab" data-view="map">Map</button>
+        <button type="button" id="tab-maze" class="nav-tab" data-view="maze">Burrow Dash</button>
+        <button type="button" id="tab-about" class="nav-tab" data-view="about">About</button>
+        <button type="button" id="tab-testimonials" class="nav-tab" data-view="testimonials">Testimonials</button>
+        <button type="button" id="tab-blog" class="nav-tab" data-view="blog">Tiny Blog</button>
+        <button type="button" id="tab-contact" class="nav-tab" data-view="contact">Contact</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Single-Row Companion Bar (visible on ecosystem, map, maze, about, blog) -->
+  <aside id="companion-guide-bar" class="companion-guide-bar hidden" aria-hidden="true" aria-label="Interactive Companions">
+    <div class="companion-row">
+      <div class="character-pod" title="Click Dave for zoomies">
+        <div id="dave-arena" class="mascot-arena" role="button" tabindex="0" aria-label="Dave the dog">🐕</div>
+        <div class="pod-copy">
+          <div class="pod-meta">
+            <span>Dave</span>
+            <span id="dave-status-badge" class="pod-pill">READY FOR ZOOMIES</span>
+          </div>
+          <div id="dave-speech-bubble" class="pod-speech">“Click me anytime to watch me chase my tail!”</div>
+        </div>
+      </div>
+
+      <div class="character-pod" title="Click Mr Plushie for cuddles">
+        <div id="plushie-arena" class="mascot-arena" role="button" tabindex="0" aria-label="Mr Plushie">🧸</div>
+        <div class="pod-copy">
+          <div class="pod-meta">
+            <span>Mr Plushie 🎀</span>
+            <span id="cuddle-counter-pill" class="pod-pill">🤗 0 cuddles</span>
+          </div>
+          <div id="plushie-speech-bubble" class="pod-speech">“Free cuddles galore — zero rush, zero pressure.”</div>
+        </div>
+      </div>
+
+      <div class="character-pod robin-pod" title="Click Rob the Cup Cop for a hydration check">
+        <div id="robin-arena" class="mascot-arena" role="button" tabindex="0" aria-label="Rob the Cup Cop">🐦</div>
+        <div class="pod-copy">
+          <div class="pod-meta">
+            <span>Rob the Cup Cop</span>
+            <span id="robin-status-badge" class="pod-pill">SIREN ARMED</span>
+          </div>
+          <div id="robin-speech-bubble" class="pod-speech">“Hydration Patrol on duty — sip some water!”</div>
+        </div>
+      </div>
+
+      <div class="companion-controls">
+        <button type="button" id="btn-take-tour" class="btn-plum" style="min-height: 36px; padding: 0.35rem 0.78rem; font-size: 0.82rem; white-space: nowrap;">
+          📍 Tour Stop 1 of 4 · Next →
+        </button>
+        <button type="button" id="btn-toggle-voice" class="btn-soft" aria-pressed="false" style="min-height: 36px; padding: 0.35rem 0.75rem; font-size: 0.82rem; white-space: nowrap;" title="Toggle Mascot Voice &amp; Chimes">
+          🔇 Off
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main-wrap">
+    <!-- ==================== 1. HOME ==================== -->
+    <section id="view-home" class="view-section">
+      <div class="hero-card">
+        <span class="eyebrow">🌿 Calm Tools &amp; Clear Workflows</span>
+        <h1 class="hero-title">Gentle personal rhythms on one side. Practical business setups on the other.</h1>
+        <p class="hero-sub">
+          Welcome to <strong>LeahOS</strong> — a quiet hub built around how real brains study, plan, and get work done without burnout, paired with straightforward workflow and online store front setups for small businesses.
+        </p>
+        <div class="cta-row">
+          <button type="button" id="btn-hero-start-tour" class="btn-plum">✨ Explore Personal Ecosystem</button>
+          <button type="button" id="btn-hero-business" class="btn-emerald">💼 Explore Business Suite</button>
+          <button type="button" class="btn-soft" data-go-view="map">🗺️ Open 9-Stop Map</button>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <span class="eyebrow eyebrow-plum">🧸 For Your Study &amp; Daily Era</span>
+          <h2>Personal Ecosystem (7 Tools)</h2>
+          <p>
+            Track study hours without guilt spirals, plan weeks around real energy levels, log 3 concrete daily wins, and break huge tasks into calm first steps.
+          </p>
+          <div class="cta-row" style="margin-top: 1rem;">
+            <button type="button" class="btn-plum" data-go-view="ecosystem">See All 7 Apps →</button>
+            <button type="button" class="btn-soft" data-go-view="maze">🎮 Play Burrow Dash</button>
+          </div>
+        </div>
+
+        <div class="card card-mint">
+          <span class="eyebrow">💼 For Small Businesses &amp; Solo Founders</span>
+          <h2>Business Suite &amp; Online Store Fronts</h2>
+          <p>
+            Fixed-scope support, clean online store fronts, lead capture setups, and repeatable workflows so daily operations stop living in scattered notes.
+          </p>
+          <div class="cta-row" style="margin-top: 1rem;">
+            <button type="button" class="btn-emerald" data-go-view="business">View Business Services →</button>
+            <button type="button" class="btn-mint" data-go-view="contact">✉️ Ask a Question</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. PERSONAL ECOSYSTEM ==================== -->
+    <section id="view-ecosystem" class="view-section hidden">
+      <div class="hero-card" style="padding: 1.5rem;">
+        <span class="eyebrow eyebrow-plum">🧸 7 Personal Apps &amp; Tools</span>
+        <h1 style="margin: 0 0 0.5rem;">Personal Ecosystem</h1>
+        <p style="margin: 0; color: var(--plum-muted);">
+          Built for steady study sessions, flexible weekly plans, mindful eating, and low-friction task starts.
+        </p>
+      </div>
+
+      <div class="grid-3">
+        <article class="card">
+          <span class="app-status-pill">Live · Freemium</span>
+          <h3>⏱️ Study Tracker</h3>
+          <p>See where your study hours actually went—no guilt spirals, and small sessions count too.</p>
+          <div class="cta-row">
+            <a href="https://ss-orpin-beta.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn-plum">Go track it →</a>
+            <button type="button" class="btn-soft" data-go-view="map" data-focus-place="study">Map Stop</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <span class="app-status-pill">Live · Freemium</span>
+          <h3>🗓️ Leah Plan</h3>
+          <p>Your to-do list is not your whole personality. Shape your week softly and change your mind freely.</p>
+          <div class="cta-row">
+            <a href="https://leahplan.web.app" target="_blank" rel="noopener noreferrer" class="btn-plum">Plan it chill →</a>
+            <button type="button" class="btn-soft" data-go-view="map" data-focus-place="plan">Map Stop</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <span class="app-status-pill">Live · Free</span>
+          <h3>🍵 Leah Nourish</h3>
+          <p>Gentle, mindful eating check-ins without rigid food rules or all-or-nothing guilt.</p>
+          <div class="cta-row">
+            <a href="https://b0607ea4.sibforms.com/serve/MUIFAOEGQAbkt7lj6ncITmX6kPPRs5xK7t8fCeYXfXQma4MxdLcpHbylhSxI_F0KZ903FxWgB3pteCom7GR0N94_hl17hi7tM6Z69Ttg0i4_51SxUSuHkBzfs8k0cOS66PMGFlFHJEpfQdP7i3W_bq7YiWGIBJ2NmVW2OR9dmZwsH7DjgKkftNAyGk6JlUrjUS0h2APpQXZU7lIFLg==" target="_blank" rel="noopener noreferrer" class="btn-plum">Explore LeahNourish →</a>
+            <button type="button" class="btn-soft" data-go-view="map" data-focus-place="nourish">Map Stop</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <span class="app-status-pill">Live · Free</span>
+          <h3>🌿 Leah Lagom</h3>
+          <p>A calm procrastination killer built around just-enough momentum—not too much, not too little.</p>
+          <div class="cta-row">
+            <a href="https://leahlagom.web.app" target="_blank" rel="noopener noreferrer" class="btn-plum">Try Leah Lagom →</a>
+            <button type="button" class="btn-soft" data-go-view="map" data-focus-place="lagom">Map Stop</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <span class="app-status-pill">Live · Free Forever</span>
+          <h3>⚓ LeahAnchor</h3>
+          <p>Log 3 concrete daily wins before bedtime so hard evidence overrides end-of-day amnesia.</p>
+          <div class="cta-row">
+            <a href="leahanchor_leahos_daily_concrete_wins_log.html" target="_blank" rel="noopener noreferrer" class="btn-emerald">Open LeahAnchor →</a>
+            <button type="button" class="btn-soft" data-go-view="map" data-focus-place="anchor">Map Stop</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <span class="app-status-pill status-soon">Coming Soon · Free</span>
+          <h3>🛫 AuDHD Runway</h3>
+          <p>A 5-step transition ramp to check overload, calm your space, take one tiny step, and rest guilt-free.</p>
+          <div class="cta-row">
+            <a href="https://b0607ea4.sibforms.com/serve/MUIFAEiZ0bnK088eq_-vYaB0g_-aaRH31Yw7kd3yd0x5gR_kEIbj4BD6fq9OCZWihVyTkYcZmqOU9AONiq5rkv8MPSWdJOr1vgPzU0Z1LbxOuQtzGvBqD-2XVANSYLLNPuTfO9j-0RtTEKLr9gedSdlcDbZu2HmYpSNy9uckGhgOksMNZDlB4qlf_ifZTrn18sdwEoonPYHrrGloYQ==" target="_blank" rel="noopener noreferrer" class="btn-soft">Join Early Access →</a>
+            <button type="button" class="btn-ghost" data-go-view="map" data-focus-place="runway">Map Stop</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <span class="app-status-pill status-soon">Coming Soon · Paid</span>
+          <h3>🧩 LeahBuddy</h3>
+          <p>Task Slicer for moments of decision freeze—turning giant fuzzy projects into one tiny first move.</p>
+          <div class="cta-row">
+            <a href="https://b0607ea4.sibforms.com/serve/MUIFAKGMdLSoTddRPD7s2qgMgXftGeUXZ6VHzdKP2Eg114olL9opRlBBrcCDP-p_R0VtU_EpacTlRiGDchOjqWUdKdG9gKFVdFAWGrY6cHFdkiYqpSUxPm797mwLjDpach7XNyDn2CBeDt0Xz2GunXGMovEFPz5SrdGqUy7A91WgPGlHZgHpL9wH57ytFoe8BbCoprInYWXAnS7gWw==" target="_blank" rel="noopener noreferrer" class="btn-soft">Join Waitlist →</a>
+            <button type="button" class="btn-ghost" data-go-view="map" data-focus-place="buddy">Map Stop</button>
+          </div>
+        </article>
+      </div>
+
+      <div id="footer-optin-box" class="card card-mint" style="margin-top: 1.35rem;">
+        <h3 style="margin-top: 0;">💌 Gentle Launch &amp; App Updates</h3>
+        <p style="color: var(--plum-muted); margin-bottom: 0.75rem;">
+          Leave your email for occasional updates when new personal tools open up. No spam ever.
+        </p>
+        <form id="visitor-email-form" style="display: flex; flex-wrap: wrap; gap: 0.6rem; max-width: 520px;">
+          <label for="visitor-checkin-email" class="sr-only">Email address</label>
+          <input type="email" id="visitor-checkin-email" placeholder="you@example.com" required style="flex: 1 1 240px;" />
+          <button type="submit" class="btn-emerald">Keep Me Posted</button>
+        </form>
+        <p id="visitor-checkin-status" class="hidden" style="margin: 0.65rem 0 0; font-weight: 700; color: var(--emerald-deep);"></p>
+      </div>
+    </section>
+
+    <!-- ==================== 3. BUSINESS SUITE ==================== -->
+    <section id="view-business" class="view-section hidden">
+      <div class="hero-card" style="padding: 1.5rem;">
+        <span class="eyebrow">💼 Practical Systems &amp; Online Store Fronts</span>
+        <h1 style="margin: 0 0 0.5rem;">Business Suite</h1>
+        <p style="margin: 0; color: var(--plum-muted);">
+          Clear, fixed-scope support and tidy digital setups for small businesses and independent founders.
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <article class="card card-mint">
+          <span class="app-status-pill">Live · Workflows</span>
+          <h3>⚡ Role Boosters</h3>
+          <p>Ready-to-use workflows and checklists that take repetitive admin and follow-up work off your plate.</p>
+          <a href="https://regcael.github.io/RB/" target="_blank" rel="noopener noreferrer" class="btn-emerald">Open Role Boosters →</a>
+        </article>
+
+        <article class="card card-mint">
+          <span class="app-status-pill">Live · Operations</span>
+          <h3>🗂️ BusinessOS</h3>
+          <p>Centralize client tracking, leads, and day-to-day operations in one organized workspace instead of scattered tabs.</p>
+          <a href="https://reginacaeliekm.wordpress.com/automation/" target="_blank" rel="noopener noreferrer" class="btn-emerald">Explore BusinessOS →</a>
+        </article>
+
+        <article class="card card-mint">
+          <span class="app-status-pill">Live · Visibility</span>
+          <h3>🪧 SignBoard (Online Store Front)</h3>
+          <p>A clean, fast-loading online store front that clearly explains what you offer and makes it easy for clients to reach you.</p>
+          <a href="https://reginacaeliekm.wordpress.com" target="_blank" rel="noopener noreferrer" class="btn-emerald">View SignBoard →</a>
+        </article>
+
+        <article class="card">
+          <span class="app-status-pill status-soon">Fixed-Scope Support</span>
+          <h3>🤝 LeahAssist</h3>
+          <p>Hands-on setup help for forms, inbox triage, client onboarding sheets, and lightweight automations.</p>
+          <button type="button" class="btn-plum" data-go-view="contact">Inquire About Setup →</button>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== 4. INTERACTIVE 9-STOP MAP ==================== -->
+    <section id="view-map" class="view-section hidden">
+      <div class="map-hud">
+        <div class="hud-stats">
+          <span class="hud-pill">✨ Tokens: <strong id="map-tokens">0</strong></span>
+          <span class="hud-pill">📍 Visited: <strong id="map-visited">1</strong> / 9</span>
+          <span class="hud-pill">🎒 Satchel: <strong id="map-trinkets-count">0</strong></span>
+        </div>
+        <div class="cta-row">
+          <button type="button" id="btn-map-trinket" class="btn-plum">🎁 Find a Trinket</button>
+          <button type="button" id="btn-map-cuddle" class="btn-mint">🤗 Deploy Cuddle</button>
+        </div>
+      </div>
+
+      <div class="map-svg-wrap">
+        <svg viewBox="0 0 1040 400" width="1040" height="400" role="img" aria-label="The Land of LeahOS 9-Stop Trail Map">
+          <path d="M 80 115 Q 135 205 190 295 T 300 115 T 410 295 T 520 115 T 630 295 T 740 115 T 850 295 T 960 115"
+                fill="none" stroke="#c8b3ee" stroke-width="8" stroke-linecap="round" stroke-dasharray="10 10" />
+
+          <g id="node-burrow" class="map-landmark active-node" data-place="burrow" tabindex="0" role="button" aria-label="Stop 1: Cozy Burrow">
+            <circle class="node-ring" cx="80" cy="115" r="28" />
+            <text x="80" y="121" text-anchor="middle" font-size="22">🏡</text>
+            <text x="80" y="162" text-anchor="middle" font-size="12" font-weight="700" fill="#3c214e">1. Burrow</text>
+          </g>
+
+          <g id="node-study" class="map-landmark" data-place="study" tabindex="0" role="button" aria-label="Stop 2: Study Tracker">
+            <circle class="node-ring" cx="190" cy="295" r="28" />
+            <text x="190" y="301" text-anchor="middle" font-size="22">⏱️</text>
+            <text x="190" y="342" text-anchor="middle" font-size="12" font-weight="700" fill="#3c214e">2. Study</text>
+          </g>
+
+          <g id="node-plan" class="map-landmark" data-place="plan" tabindex="0" role="button" aria-label="Stop 3: Leah Plan">
+            <circle class="node-ring" cx="300" cy="115" r="28" />
+            <text x="300" y="121" text-anchor="middle" font-size="22">🗓️</text>
+            <text x="300" y="162" text-anchor="middle" font-size="12" font-weight="700" fill="#3c214e">3. Leah Plan</text>
+          </g>
+
+          <g id="node-nourish" class="map-landmark" data-place="nourish" tabindex="0" role="button" aria-label="Stop 4: Leah Nourish">
+            <circle class="node-ring" cx="410" cy="295" r="28" />
+            <text x="410" y="301" text-anchor="middle" font-size="22">🍵</text>
+            <text x="410" y="342" text-anchor="middle" font-size="12" font-weight="700" fill="#3c214e">4. Nourish</text>
+          </g>
+
+          <g id="node-lagom" class="map-landmark" data-place="lagom" tabindex="0" role="button" aria-label="Stop 5: Leah Lagom">
+            <circle class="node-ring" cx="520" cy="115" r="28" />
+            <text x="520" y="121" text-anchor="middle" font-size="22">🌿</text>
+            <text x="520" y="162" text-anchor="middle" font-size="12" font-weight="700" fill="#3c214e">5. Lagom</text>
+          </g>
+
+          <g id="node-runway" class="map-landmark" data-place="runway" tabindex="0" role="button" aria-label="Stop 6: AuDHD Runway">
+            <circle class="node-ring" cx="630" cy="295" r="28" />
+            <text x="630" y="301" text-anchor="middle" font-size="22">🛫</text>
+            <text x="630" y="342" text-anchor="middle" font-size="12" font-weight="700" fill="#3c214e">6. Runway</text>
+          </g>
+
+          <g id="node-buddy" class="map-landmark" data-place="buddy" tabindex="0" role="button" aria-label="Stop 7: LeahBuddy">
+            <circle class="node-ring" cx="740" cy="115" r="28" />
+            <text x="740" y="121" text-anchor="middle" font-size="22">🧩</text>
+            <text x="740" y="162" text-anchor="middle" font-size="12" font-weight="700" fill="#3c214e">7. LeahBuddy</text>
+          </g>
+
+          <g id="node-moon" class="map-landmark" data-place="moon" tabindex="0" role="button" aria-label="Stop 8: Moonlight Nook">
+            <circle class="node-ring" cx="850" cy="295" r="28" />
+            <text x="850" y="301" text-anchor="middle" font-size="22">🌙</text>
+            <text x="850" y="342" text-anchor="middle" font-size="12" font-weight="700" fill="#3c214e">8. Moon Nook</text>
+          </g>
+
+          <g id="node-anchor" class="map-landmark" data-place="anchor" tabindex="0" role="button" aria-label="Stop 9: LeahAnchor">
+            <circle class="node-ring" cx="960" cy="115" r="28" />
+            <text x="960" y="121" text-anchor="middle" font-size="22">⚓</text>
+            <text x="960" y="162" text-anchor="middle" font-size="12" font-weight="700" fill="#3c214e">9. LeahAnchor</text>
+          </g>
+
+          <g id="map-travelers" transform="translate(80, 115)">
+            <circle cx="0" cy="-34" r="16" fill="#3c214e" />
+            <text x="0" y="-29" text-anchor="middle" font-size="14">🐕</text>
+          </g>
+        </svg>
+      </div>
+
+      <!-- Stop Room Detail Panel -->
+      <article id="stop-room-panel" class="stop-room-panel">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem;">
+          <span id="room-eyebrow" class="eyebrow eyebrow-plum">🧸 Personal Ecosystem Hub</span>
+          <span id="room-stop-counter" style="font-weight: 700; font-size: 0.84rem; color: var(--plum-muted);">Stop 1 of 9</span>
+        </div>
+        <h2 id="room-title" style="margin: 0.25rem 0 0.5rem;">🏡 Cozy Burrow - Home Base &amp; Hub</h2>
+
+        <div class="room-host-box">
+          <div id="room-host-avatar" style="font-size: 1.65rem;">🧸🎀</div>
+          <div>
+            <div id="room-host-name" style="font-weight: 700; font-size: 0.85rem; color: var(--purple-deep);">Mr Plushie 🧸🎀 · Personal Ecosystem Host</div>
+            <p id="room-host-speech" style="margin: 0.25rem 0 0;"></p>
+          </div>
+        </div>
+
+        <p id="room-detail-desc"></p>
+
+        <div style="margin-top: 0.85rem;">
+          <strong id="room-widget-title" style="font-size: 0.9rem;">✨ Cozy Burrow Room Check-In:</strong>
+          <div id="room-widget-controls" class="room-chip-row"></div>
+          <p id="room-widget-feedback" style="font-size: 0.88rem; color: var(--emerald-deep); font-weight: 600; margin: 0.35rem 0 0;"></p>
+        </div>
+
+        <div class="cta-row" style="margin-top: 1.1rem; justify-content: space-between;">
+          <div class="cta-row">
+            <button type="button" id="btn-room-prev" class="btn-soft">← Previous Stop</button>
+            <button type="button" id="btn-room-next" class="btn-soft">Next Stop →</button>
+          </div>
+          <button type="button" id="btn-room-launch" class="btn-plum">✨ View All 7 Personal Apps</button>
+        </div>
+      </article>
+
+      <!-- Satchel & Sealed Envelope -->
+      <div class="grid-2">
+        <div class="card">
+          <h3 style="margin-top: 0;">🎒 Pocket Satchel &amp; Set Bonuses</h3>
+          <div id="trinket-shelf" class="trinket-shelf"></div>
+          <div id="set-bonus-strip" class="set-bonus-strip"></div>
+
+          <div id="envelope-callout" class="envelope-callout hidden">
+            <div>
+              <strong id="envelope-callout-title" style="display: block;">💌 You found a Sealed Lavender Envelope!</strong>
+              <span id="envelope-callout-sub" style="font-size: 0.84rem; color: var(--plum-muted);">Scratch off the foil to reveal your exclusive LeahOS reward tier.</span>
+            </div>
+            <button type="button" id="btn-open-envelope" class="btn-plum">💌 Scratch Envelope</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-top: 0;">📜 Trail Chronicle</h3>
+          <div id="earned-titles-row"></div>
+          <ul id="map-chronicle" style="padding-left: 1.15rem; margin: 0.5rem 0 0; max-height: 210px; overflow-y: auto; font-size: 0.88rem;"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. BURROW DASH MAZE ==================== -->
+    <section id="view-maze" class="view-section hidden">
+      <div class="card maze-wrap">
+        <div style="text-align: center;">
+          <span class="eyebrow eyebrow-plum">🎮 Mini-Game</span>
+          <h1 style="margin: 0.2rem 0;">Burrow Dash</h1>
+          <div class="cta-row" style="justify-content: center; margin-top: 0.4rem;">
+            <span id="maze-level-label" class="hud-pill">🌿 Level 1 · Meadow Path</span>
+            <span id="maze-sparkle-label" class="hud-pill">✨ 0 / 5 sparkles · 🔒 Portal sleeping</span>
+          </div>
+        </div>
+
+        <canvas id="burrowCanvas" width="468" height="324" aria-label="Burrow Dash Maze Board"></canvas>
+
+        <p id="maze-speech" style="text-align: center; max-width: 54ch; margin: 0; font-weight: 600;">
+          “Dave and Mr Plushie are ready! Scoop up all 5 sparkles to wake up the portal in the bottom-right corner. 🐕🧸✨”
+        </p>
+
+        <div class="dpad-grid" aria-label="Maze Directional Controls">
+          <span></span>
+          <button type="button" class="btn-soft" data-maze-move="0,-1" aria-label="Move Up">↑</button>
+          <span></span>
+          <button type="button" class="btn-soft" data-maze-move="-1,0" aria-label="Move Left">←</button>
+          <button type="button" class="btn-soft" data-maze-move="0,1" aria-label="Move Down">↓</button>
+          <button type="button" class="btn-soft" data-maze-move="1,0" aria-label="Move Right">→</button>
+        </div>
+
+        <div class="cta-row">
+          <button type="button" id="btn-maze-restart" class="btn-soft">↺ Restart Level</button>
+          <button type="button" id="btn-maze-new" class="btn-plum">🌱 Start From Level 1</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. ABOUT & COMMUNITY ==================== -->
+    <section id="view-about" class="view-section hidden">
+      <div class="hero-card" style="padding: 1.5rem;">
+        <span class="eyebrow eyebrow-plum">🌿 Behind LeahOS</span>
+        <h1 style="margin: 0 0 0.6rem;">Built Between Exam Prep &amp; Freelance Client Work</h1>
+        <p style="margin: 0 0 0.85rem;">
+          Hi, I’m Leah. I build calm, low-friction web apps and practical business workflows—shaped around real study schedules, solo freelance work, and days when brain bandwidth runs low.
+        </p>
+        <p style="margin: 0 0 1.15rem; color: var(--plum-muted);">
+          Everything here uses plain, everyday language and skips rigid all-or-nothing rules: small study sessions count, plans can shift freely, and small businesses deserve clean online store fronts without bloated tech overhead.
+        </p>
+        <div class="cta-row">
+          <button type="button" class="btn-plum" data-go-view="blog">📝 Read Tiny Blog</button>
+          <button type="button" class="btn-emerald" data-go-view="testimonials">💬 Read Testimonials</button>
+          <button type="button" class="btn-soft" data-go-view="contact">✉️ Say Hello</button>
+        </div>
+      </div>
+
+      <details class="card" style="margin-top: 1rem;">
+        <summary style="cursor: pointer; font-weight: 700;">📊 Visitor Activity &amp; Sheet Sync Controls</summary>
+        <p style="font-size: 0.88rem; color: var(--plum-muted); margin-top: 0.65rem;">
+          Local session log counter: <span id="sheet-log-count-pill" class="hud-pill">0 rows logged</span>
+        </p>
+        <div class="field-group">
+          <label for="sheet-webhook-url">Google Apps Script Web App URL</label>
+          <input type="url" id="sheet-webhook-url" placeholder="https://script.google.com/macros/s/..." />
+        </div>
+        <div class="cta-row">
+          <button type="button" id="btn-save-sheet-url" class="btn-soft">💾 Save URL</button>
+          <button type="button" id="btn-sync-pending-sheet" class="btn-emerald">🔄 Sync Pending Rows</button>
+          <button type="button" id="btn-export-sheet-csv" class="btn-mint">⬇ Export CSV</button>
+        </div>
+        <p id="sheet-sync-feedback" style="font-size: 0.85rem; margin: 0.65rem 0 0; color: var(--plum-rich);"></p>
+      </details>
+    </section>
+
+    <!-- ==================== 7. TESTIMONIALS ==================== -->
+    <section id="view-testimonials" class="view-section hidden">
+      <div class="grid-2" style="align-items: start;">
+        <div class="card">
+          <span id="testimonial-form-eyebrow" class="eyebrow eyebrow-plum">✍️ Share Your Experience</span>
+          <h2 id="testimonial-form-heading" style="margin-top: 0.25rem;">Submit a Testimonial</h2>
+          <form id="testimonial-form">
+            <div class="field-group">
+              <label for="testi-name">Your Name</label>
+              <input type="text" id="testi-name" required placeholder="e.g., Ananya R." />
+            </div>
+            <div class="field-group">
+              <label for="testi-role">Role or Context (Optional)</label>
+              <input type="text" id="testi-role" placeholder="e.g., CS Student or Studio Owner" />
+            </div>
+            <div class="field-group">
+              <label for="testi-email">Email (Kept Private)</label>
+              <input type="email" id="testi-email" placeholder="you@example.com" />
+            </div>
+            <div class="field-group">
+              <label for="testi-area">Which App or Service?</label>
+              <select id="testi-area">
+                <option value="Study Tracker">Study Tracker</option>
+                <option value="Leah Plan">Leah Plan</option>
+                <option value="Leah Nourish">Leah Nourish</option>
+                <option value="Leah Lagom">Leah Lagom</option>
+                <option value="LeahAnchor">LeahAnchor</option>
+                <option value="LeahOS Ecosystem">LeahOS Ecosystem</option>
+                <option value="Business Suite">Business Suite</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="testi-quote">Your Note</label>
+              <textarea id="testi-quote" rows="4" required placeholder="How did this tool or setup help you?"></textarea>
+            </div>
+            <div class="cta-row">
+              <button type="submit" id="btn-submit-testimonial" class="btn-plum">✨ Submit Testimonial</button>
+              <button type="button" id="btn-cancel-edit-testimonial" class="btn-ghost hidden">Cancel Edit</button>
+            </div>
+          </form>
+          <p id="testimonial-status" class="hidden" style="margin: 0.75rem 0 0; font-weight: 700; color: var(--emerald-deep);"></p>
+        </div>
+
+        <div>
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.85rem;">
+            <div>
+              <h2 style="margin: 0;">Community Notes</h2>
+              <span id="testimonials-feed-status" style="font-size: 0.82rem; color: var(--plum-muted);"></span>
+            </div>
+            <div class="cta-row">
+              <span id="testimonial-count-pill" class="hud-pill">0 live</span>
+              <button type="button" id="btn-refresh-testimonials" class="btn-soft" style="min-height: 36px; padding: 0.35rem 0.75rem; font-size: 0.82rem;">↻ Refresh</button>
+            </div>
+          </div>
+          <div id="testimonials-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 8. TINY BLOG & FUTURE NOTES ==================== -->
+    <section id="view-blog" class="view-section hidden">
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; margin-bottom: 1rem;">
+        <div>
+          <span class="eyebrow eyebrow-plum">📝 Bite-Sized Reflections</span>
+          <h1 style="margin: 0.2rem 0 0;">Tiny Blog &amp; Future Notes</h1>
+        </div>
+        <div class="cta-row">
+          <button type="button" id="btn-export-notes-json" class="btn-mint hidden">⬇ Export JSON</button>
+          <button type="button" id="btn-toggle-admin-gate" class="btn-soft" aria-expanded="false">🔒 Blog Admin</button>
+        </div>
+      </div>
+
+      <!-- Admin Sign-In Gate -->
+      <div id="admin-gate-box" class="card hidden" style="margin-bottom: 1rem;">
+        <h3 style="margin-top: 0;">🔐 Leah’s Blog Admin Sign-In</h3>
+        <form id="admin-unlock-form" class="grid-2">
+          <div class="field-group">
+            <label for="admin-email-input">Admin Email</label>
+            <input type="email" id="admin-email-input" required placeholder="doyenwilfred@gmail.com" />
+          </div>
+          <div class="field-group">
+            <label for="admin-password-input">Password</label>
+            <input type="password" id="admin-password-input" required />
+          </div>
+          <div class="cta-row">
+            <button type="submit" id="btn-admin-signin" class="btn-plum">Unlock Composer</button>
+            <button type="button" id="btn-close-admin-gate" class="btn-ghost">Close</button>
+          </div>
+        </form>
+        <p id="admin-gate-msg" style="font-size: 0.85rem; margin: 0.6rem 0 0; color: var(--plum-muted);"></p>
+      </div>
+
+      <!-- Admin Note Composer -->
+      <div id="admin-blog-panel" class="card card-mint hidden" style="margin-bottom: 1.15rem;">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.75rem;">
+          <span id="admin-signedin-pill" class="hud-pill">🔐 Admin</span>
+          <button type="button" id="btn-admin-lock" class="btn-ghost" style="min-height: 34px; padding: 0.3rem 0.75rem; font-size: 0.8rem;">Sign Out</button>
+        </div>
+        <form id="blog-composer-form">
+          <div class="grid-3">
+            <div class="field-group">
+              <label for="new-note-title">Note Title</label>
+              <input type="text" id="new-note-title" required />
+            </div>
+            <div class="field-group">
+              <label for="new-note-tag">Category Tag</label>
+              <select id="new-note-tag">
+                <option value="LeahOS">LeahOS</option>
+                <option value="Personal Suite">Personal Suite</option>
+                <option value="Business Suite">Business Suite</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="new-note-status">Visibility Status</label>
+              <select id="new-note-status">
+                <option value="Published">Published</option>
+                <option value="Future Note">Future Note</option>
+              </select>
+            </div>
+          </div>
+          <div class="field-group">
+            <label for="new-note-body">Note Body</label>
+            <textarea id="new-note-body" rows="4" required></textarea>
+          </div>
+          <div class="cta-row">
+            <button type="submit" id="btn-submit-note" class="btn-emerald">💾 Save Post</button>
+            <button type="button" id="btn-cancel-edit-note" class="btn-ghost hidden">Cancel Edit</button>
+          </div>
+          <p id="note-composer-feedback" style="font-size: 0.85rem; margin: 0.6rem 0 0; font-weight: 700;"></p>
+        </form>
+      </div>
+
+      <div class="tag-row" role="group" aria-label="Filter blog posts by tag">
+        <button type="button" class="tag-btn active" data-blog-tag="All">All Notes</button>
+        <button type="button" class="tag-btn" data-blog-tag="Personal Suite">Personal Suite</button>
+        <button type="button" class="tag-btn" data-blog-tag="LeahOS">LeahOS</button>
+        <button type="button" class="tag-btn" data-blog-tag="Business Suite">Business Suite</button>
+      </div>
+
+      <div id="blog-posts-container"></div>
+    </section>
+
+    <!-- ==================== 9. CONTACT ==================== -->
+    <section id="view-contact" class="view-section hidden">
+      <div class="grid-2" style="align-items: start;">
+        <div class="card">
+          <span class="eyebrow">✉️ Direct Message</span>
+          <h1 style="margin: 0.25rem 0 0.6rem;">Get in Touch</h1>
+          <p style="color: var(--plum-muted);">
+            Have a question about a personal app, want to set up an online store front or workflow for your business, or need your email removed from records? Send a note below.
+          </p>
+          <div class="card card-mint" style="padding: 0.95rem; margin-top: 1rem;">
+            <div style="font-size: 0.8rem; font-weight: 700; color: var(--plum-muted);">Direct Email</div>
+            <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; margin-top: 0.25rem;">
+              <strong id="leah-email-contact">doyenwilfred@gmail.com</strong>
+              <button type="button" id="btn-copy-email-contact" class="btn-soft" style="min-height: 34px; padding: 0.3rem 0.75rem; font-size: 0.82rem;">📋 Copy</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <form id="contact-form">
+            <div class="field-group">
+              <label for="contact-name">Your Name</label>
+              <input type="text" id="contact-name" placeholder="Your name" />
+            </div>
+            <div class="field-group">
+              <label for="contact-email">Your Email</label>
+              <input type="email" id="contact-email" required placeholder="you@example.com" />
+            </div>
+            <div class="field-group">
+              <label for="contact-subject">Topic</label>
+              <select id="contact-subject">
+                <option value="Business Setup / Online Store Front">Business Setup / Online Store Front</option>
+                <option value="Personal App Question">Personal App Question</option>
+                <option value="General Note">General Note</option>
+                <option value="Remove My Email">Remove My Email</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="contact-message">Message</label>
+              <textarea id="contact-message" rows="4" required placeholder="Tell me briefly what you need help with..."></textarea>
+            </div>
+            <button type="submit" id="btn-submit-contact" class="btn-plum">✉️ Send Message</button>
+          </form>
+          <p id="contact-status" class="hidden" style="margin: 0.75rem 0 0; font-weight: 700; color: var(--emerald-deep);"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Companion Trail Toast -->
+  <div id="companion-toast" class="companion-toast hidden" role="status" aria-live="polite">
+    <div id="companion-toast-avatar" style="font-size: 1.5rem;">🐕</div>
+    <div style="flex: 1; min-width: 0;">
+      <strong id="companion-toast-speaker" style="display: block; font-size: 0.8rem; color: var(--purple-deep);">Dave 🐕</strong>
+      <p id="companion-toast-text" style="margin: 0.2rem 0 0; font-size: 0.84rem;"></p>
+    </div>
+    <button type="button" id="btn-close-toast" class="btn-ghost" style="min-height: 28px; padding: 0.15rem 0.5rem; font-size: 0.78rem;" aria-label="Close notification">✕</button>
+  </div>
+
+  <!-- Sealed Lavender Envelope Modal -->
+  <div id="envelope-modal-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="envelope-modal-heading">
+    <div class="modal-card">
+      <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem;">
+        <span class="eyebrow eyebrow-plum" style="margin: 0;">💌 Mystery Reward</span>
+        <button type="button" id="btn-close-envelope-modal" class="btn-ghost" style="min-height: 34px; padding: 0.25rem 0.7rem;">✕ Close</button>
+      </div>
+      <h2 id="envelope-modal-heading" style="margin: 0.45rem 0;">Sealed Lavender Envelope</h2>
+      <p id="envelope-intro-copy" style="font-size: 0.9rem; color: var(--plum-muted);"></p>
+
+      <div class="scratch-stage">
+        <div id="scratch-underlay" class="scratch-underlay">
+          <span id="scratch-tier-badge" class="hud-pill">🥇 Gold Scratch Card</span>
+          <div id="scratch-discount-text" style="font-family: Georgia, serif; font-size: 2rem; font-weight: 700; margin: 0.35rem 0;">20% OFF</div>
+          <div id="scratch-scope-notice" style="font-size: 0.78rem; color: var(--plum-muted);"></div>
+        </div>
+        <canvas id="scratchCanvas" width="420" height="190" tabindex="0" aria-label="Scratch off lavender foil"></canvas>
+      </div>
+
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.85rem;">
+        <span id="scratch-progress-label" style="font-size: 0.82rem; font-weight: 700; color: var(--plum-muted);">Foil cleared: 0% (55% needed)</span>
+        <button type="button" id="btn-scratch-assist" class="btn-soft" style="min-height: 34px; padding: 0.3rem 0.75rem; font-size: 0.8rem;">✨ Quick Scratch</button>
+      </div>
+
+      <form id="reward-claim-form" class="hidden">
+        <div class="field-group">
+          <label for="reward-offering">Choose Eligible Offering</label>
+          <select id="reward-offering"></select>
+        </div>
+        <div class="field-group">
+          <label for="reward-email">Email Address</label>
+          <input type="email" id="reward-email" required placeholder="you@example.com" />
+        </div>
+        <div class="field-group">
+          <label for="reward-whatsapp">WhatsApp Number (with country code)</label>
+          <input type="tel" id="reward-whatsapp" required placeholder="+91 98765 43210" />
+        </div>
+        <p id="reward-claim-error" class="hidden" style="color: #a61b34; font-weight: 700; font-size: 0.84rem;"></p>
+        <button type="submit" id="btn-lock-reward" class="btn-plum" style="width: 100%;">🔒 Lock In My Reward</button>
+      </form>
+
+      <div id="reward-receipt-box" class="card card-mint hidden">
+        <h3 id="receipt-headline" style="margin-top: 0;">✅ Reward Locked In!</h3>
+        <p id="receipt-main-msg" style="font-size: 0.9rem;"></p>
+        <div id="receipt-meta" style="font-size: 0.86rem;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Legal Modal (Terms of Service & Privacy Policy) -->
+  <div id="legal-modal-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="legal-modal-title">
+    <div class="modal-card">
+      <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem;">
+        <span id="legal-modal-eyebrow" class="eyebrow eyebrow-plum" style="margin: 0;">📜 Terms of Service</span>
+        <button type="button" id="btn-close-legal-modal" class="btn-ghost" style="min-height: 34px; padding: 0.25rem 0.7rem;">✕ Close</button>
+      </div>
+      <h2 id="legal-modal-title" style="margin: 0.45rem 0 0.75rem;">LeahOS Terms of Service</h2>
+      <div id="legal-modal-body" style="font-size: 0.9rem;"></div>
+      <div class="cta-row" style="margin-top: 1.1rem; justify-content: space-between;">
+        <div class="cta-row">
+          <button type="button" id="btn-switch-tos" class="btn-soft" style="min-height: 34px; padding: 0.3rem 0.75rem; font-size: 0.82rem;">Terms of Service</button>
+          <button type="button" id="btn-switch-privacy" class="btn-soft" style="min-height: 34px; padding: 0.3rem 0.75rem; font-size: 0.82rem;">Privacy Policy</button>
+        </div>
+        <button type="button" id="btn-done-legal-modal" class="btn-plum" style="min-height: 36px; padding: 0.35rem 0.9rem;">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>🌿 <strong>LeahOS</strong> — Calm personal rhythms &amp; practical business setups.</span>
+      <div class="cta-row">
+        <button type="button" id="btn-open-tos" class="btn-ghost" style="min-height: 34px; padding: 0.25rem 0.75rem; font-size: 0.82rem;">Terms of Service</button>
+        <button type="button" id="btn-open-privacy" class="btn-ghost" style="min-height: 34px; padding: 0.25rem 0.75rem; font-size: 0.82rem;">Privacy Policy</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Firebase Compat SDKs for Live Testimonials & Blog Admin -->
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
