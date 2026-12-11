@@ -8,14 +8,17 @@
   <link rel="apple-touch-icon" href="DoyensLogo.png">
   <link rel="stylesheet" href="style.css" />
   <style>
-    /* High-contrast Voice Enable pill inside the Companion Guide Bar */
-    .guide-bar .guide-controls-bar {
+    /* Voice Enable row inside the Companion Guide Card */
+    .voice-controls-row {
       display: flex;
       justify-content: center;
       align-items: center;
-      margin-top: 0.85rem;
-      padding-top: 0.8rem;
+      margin-top: 0.8rem;
+      padding-top: 0.75rem;
       border-top: 1px solid rgba(255, 255, 255, 0.16);
+      position: relative;
+      z-index: 5;
+      pointer-events: auto;
     }
 
     #btn-toggle-voice {
@@ -23,6 +26,7 @@
       align-items: center;
       justify-content: center;
       gap: 0.4rem;
+      pointer-events: auto !important;
       background: #f6f0ff;
       color: #3c214e;
       border: 1.5px solid #dfd1f5;
@@ -65,7 +69,8 @@
             <span class="brand-name">LeahOS</span>
             <span class="ecosystem-pill">Personal &amp; Business</span>
           </div>
-          </div>
+          <p class="brand-sub">Gentle daily rhythms &amp; structured business clarity</p>
+        </div>
       </div>
 
       <nav class="main-nav" aria-label="Primary Navigation">
@@ -122,17 +127,19 @@
         </div>
       </div>
 
-      <!-- Visible Voice Enable Button -->
-      <div class="guide-controls-bar">
+      <!-- Visible, Clickable Voice Enable Button inside Card -->
+      <div class="voice-controls-row">
         <button type="button" class="btn-ghost" id="btn-toggle-voice" aria-pressed="false">
           🔇 Voice: Off (Tap for Sound)
         </button>
       </div>
 
-      <!-- Sticky Floating Tour Pill -->
-      <button type="button" class="btn-emerald tour-sticky-pill" id="btn-take-tour">
-        📍 Tour Stop 1 of 4 · Next →
-      </button>
+      <!-- Sticky Floating Tour Pill (uses .guide-controls-bar fixed bottom dock from style.css) -->
+      <div class="guide-controls-bar">
+        <button type="button" class="btn-emerald tour-sticky-pill" id="btn-take-tour">
+          📍 Tour Stop 1 of 4 · Next →
+        </button>
+      </div>
 
       <!-- Hidden compatibility nodes so existing app.js selectors never throw null errors -->
       <div class="hidden" aria-hidden="true">
@@ -662,7 +669,19 @@
           </div>
         </article>
 
-      
+        <article class="app-tile personal-tile">
+          <div>
+            <div class="tile-meta-row">
+              <span class="tile-category">🍪 Companion Treat Corner</span>
+              <span class="app-status-pill status-live">Interactive</span>
+            </div>
+            <h3>The Pantry</h3>
+            <p>Drop a crunchy oat biscuit for Dave 🐕 or a square of chocolate for Mr Plushie 🧸🎀 after your tour or study session.</p>
+          </div>
+          <div class="tile-action-row">
+            <a href="pantry.html" class="btn btn-mint">Visit The Pantry →</a>
+          </div>
+        </article>
 
         <article class="app-tile personal-tile">
           <div>
@@ -678,7 +697,20 @@
           </div>
         </article>
 
+        <article class="app-tile business-tile">
+          <div>
+            <div class="tile-meta-row">
+              <span class="tile-category">📩 Live Hangout</span>
+              <span class="app-status-pill status-live">Community</span>
             </div>
+            <h3>Leah’s Discord Server</h3>
+            <p>Join quiet co-working check-ins, share app feedback, or chat about study rhythms and calm digital setups.</p>
+          </div>
+          <div class="tile-action-row">
+            <a href="https://discord.gg/rE2TgwdazX" target="_blank" rel="noopener noreferrer" class="btn btn-emerald">Join Discord →</a>
+          </div>
+        </article>
+      </div>
     </section>
 
     <!-- =====================================================================
