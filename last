@@ -51,121 +51,144 @@
       color: #1d583a;
       border-color: #bde2ca;
     }
-/* Compact Stop Room Panel Overrides */
-.compact-room-panel {
-  padding: 1.05rem 1.2rem;
-  gap: 0.75rem;
-}
 
-.compact-room-panel .room-topbar {
-  align-items: center;
-  gap: 0.75rem;
-}
+    /* Map Top Navigation & App Link Bar (Above the Map) */
+    .map-top-nav-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      background: #ffffff;
+      border: 1px solid var(--lav-border);
+      border-radius: 20px;
+      padding: 0.85rem 1.1rem;
+      margin-bottom: 0.85rem;
+      box-shadow: 0 6px 18px rgba(60, 33, 78, 0.06);
+    }
 
-.room-title-group {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-}
+    .room-title-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
 
-.room-title-group .eyebrow {
-  margin-bottom: 0;
-  align-self: flex-start;
-}
+    .room-title-group .eyebrow {
+      margin-bottom: 0;
+      align-self: flex-start;
+    }
 
-.compact-room-panel #room-title {
-  margin: 0;
-  font-size: 1.28rem;
-}
+    .map-top-nav-bar #room-title {
+      margin: 0;
+      font-size: 1.22rem;
+      color: var(--plum-deep);
+    }
 
-.room-action-cluster {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.55rem;
-}
+    .room-action-cluster {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.55rem;
+    }
 
-#btn-room-launch {
-  min-height: 40px;
-  padding: 0.45rem 1.05rem;
-  font-size: 0.88rem;
-}
+    #btn-room-launch {
+      min-height: 40px;
+      padding: 0.45rem 1.05rem;
+      font-size: 0.88rem;
+    }
 
-#room-stop-counter {
-  font-size: 0.8rem;
-  font-weight: 800;
-  color: var(--plum-muted);
-  margin-right: 0.2rem;
-}
+    /* Hide the app link button on Stop 1 (Cozy Burrow) */
+    #btn-room-launch.is-home-stop {
+      display: none !important;
+    }
 
-#btn-room-prev,
-#btn-room-next {
-  min-height: 36px;
-  padding: 0.3rem 0.65rem;
-}
+    .room-nav-cluster {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
 
-/* Compact 1-line guide bar */
-.compact-host-box {
-  padding: 0.7rem 0.9rem;
-  align-items: center;
-  gap: 0.7rem;
-}
+    #room-stop-counter {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--plum-muted);
+      margin-right: 0.2rem;
+    }
 
-.compact-host-box .room-host-avatar {
-  width: 40px;
-  height: 40px;
-  font-size: 1.2rem;
-}
+    #btn-room-prev,
+    #btn-room-next {
+      min-height: 36px;
+      padding: 0.3rem 0.65rem;
+    }
 
-.room-host-copy {
-  display: flex;
-  flex-direction: column;
-  gap: 0.15rem;
-}
+    /* Compact Stop Room Panel (Below the Map) */
+    .compact-room-panel {
+      padding: 1rem 1.15rem;
+      gap: 0.7rem;
+    }
 
-#room-host-name {
-  font-size: 0.72rem;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--emerald);
-}
+    .compact-host-box {
+      display: flex;
+      padding: 0.7rem 0.9rem;
+      align-items: center;
+      gap: 0.7rem;
+    }
 
-#room-host-speech {
-  margin: 0;
-  font-size: 0.92rem;
-  font-weight: 700;
-  color: var(--plum-deep);
-}
+    .compact-host-box .room-host-avatar {
+      width: 40px;
+      height: 40px;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
 
-/* Compact check-in strip */
-.compact-checkin-box {
-  padding: 0.7rem 0.9rem;
-  gap: 0.45rem;
-}
+    .room-host-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
 
-.checkin-top-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.55rem;
-}
+    #room-host-name {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--emerald);
+    }
 
-#room-widget-title {
-  font-size: 0.86rem;
-  color: var(--plum-deep);
-}
+    #room-host-speech {
+      margin: 0;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--plum-deep);
+    }
 
-#room-widget-feedback {
-  margin: 0;
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: var(--emerald-dark);
-}
+    .compact-checkin-box {
+      padding: 0.7rem 0.9rem;
+      gap: 0.45rem;
+    }
 
-#room-widget-feedback:empty {
-  display: none;
-}
+    .checkin-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    #room-widget-title {
+      font-size: 0.86rem;
+      color: var(--plum-deep);
+    }
+
+    #room-widget-feedback {
+      margin: 0;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--emerald-dark);
+    }
+
+    #room-widget-feedback:empty {
+      display: none;
+    }
   </style>
 </head>
   
@@ -184,7 +207,6 @@
             <span class="brand-name">LeahOS</span> 
             <span class="ecosystem-pill">Personal &amp; Business</span>
           </div>
-        
         </div>
       </div>
 
@@ -513,43 +535,22 @@
         <p class="section-subcopy">More than an interactive map, there’s a real reward hidden along the trail. Explore 9 interactive stops, collect pocket trinkets, get wonder tokens to trigger  <strong>a rare Sealed Lavender Envelope</strong> to scratch open a hidden discount off LeahOS tools &amp; services. Tap any landmark to begin.</p>
       </div>
 
-<!-- Compact Stop Room Panel (Replaces #stop-room-panel in index.html) -->
-<article class="stop-room-panel compact-room-panel" id="stop-room-panel" aria-live="polite">
-  <div class="room-topbar">
-    <div class="room-title-group">
-      <span class="eyebrow eyebrow-plum" id="room-eyebrow">🧸 Personal Ecosystem Hub</span>
-      <h3 id="room-title">🏡 Cozy Burrow - Home Base &amp; Hub</h3>
-    </div>
+      <!-- Stop Title, App Link & Prev/Next Controls ABOVE the Map -->
+      <div class="map-top-nav-bar">
+        <div class="room-title-group">
+          <span class="eyebrow eyebrow-plum" id="room-eyebrow">🧸 Personal Ecosystem Hub</span>
+          <h3 id="room-title">🏡 Cozy Burrow - Home Base &amp; Hub</h3>
+        </div>
 
-    <div class="room-action-cluster">
-      <button type="button" class="btn-plum" id="btn-room-launch">✨ View All 7 Personal Apps</button>
-      <div class="room-nav-cluster">
-        <span id="room-stop-counter">Stop 1 of 9</span>
-        <button type="button" class="btn-soft" id="btn-room-prev" aria-label="Previous stop">←</button>
-        <button type="button" class="btn-soft" id="btn-room-next" aria-label="Next stop">→</button>
+        <div class="room-action-cluster">
+          <button type="button" class="btn-plum is-home-stop" id="btn-room-launch">✨ View All 7 Personal Apps</button>
+          <div class="room-nav-cluster">
+            <span id="room-stop-counter">Stop 1 of 9</span>
+            <button type="button" class="btn-soft" id="btn-room-prev" aria-label="Previous stop">←</button>
+            <button type="button" class="btn-soft" id="btn-room-next" aria-label="Next stop">→</button>
+          </div>
+        </div>
       </div>
-    </div>
-  </div>
-
-  <!-- Single-line Guide Whisper (extra description paragraph hidden) -->
-  <div class="room-host-box compact-host-box">
-    <div class="room-host-avatar" id="room-host-avatar">🧸🎀</div>
-    <div class="room-host-copy">
-      <span id="room-host-name">Mr Plushie 🧸🎀 · Personal Ecosystem Host</span>
-      <p id="room-host-speech"></p>
-      <p id="room-detail-desc" class="hidden" aria-hidden="true"></p>
-    </div>
-  </div>
-
-  <!-- Sleek Single-Row Interactive Check-In -->
-  <div class="room-interactive-box compact-checkin-box">
-    <div class="checkin-top-row">
-      <strong id="room-widget-title">✨ Cozy Burrow Check-In:</strong>
-      <div class="room-chip-row" id="room-widget-controls"></div>
-    </div>
-    <p id="room-widget-feedback"></p>
-  </div>
-</article>
 
       <div class="world-frame">
         <svg class="world-svg" viewBox="0 0 1040 410" role="img" aria-label="Interactive map of The Land of LeahOS with 9 stops">
@@ -646,42 +647,27 @@
         </svg>
       </div>
 
-      <!-- 1. Description under the map (Stop Room Panel) -->
-      <article class="stop-room-panel" id="stop-room-panel" aria-live="polite">
-        <div class="room-topbar">
-          <div>
-            <span class="eyebrow eyebrow-plum" id="room-eyebrow" style="margin-bottom:0.35rem;">🧸 Personal Ecosystem Hub</span>
-            <h3 id="room-title" style="margin:0; font-size:1.45rem;">🏡 Cozy Burrow  -  Home Base &amp; Hub</h3>
-          </div>
-          <div class="room-nav-cluster">
-            <span id="room-stop-counter" style="font-size:0.82rem; font-weight:800; color:var(--plum-muted); margin-right:0.35rem;">Stop 1 of 9</span>
-            <button type="button" class="btn-soft" id="btn-room-prev" style="min-height:38px; padding:0.4rem 0.75rem;">← Prev</button>
-            <button type="button" class="btn-soft" id="btn-room-next" style="min-height:38px; padding:0.4rem 0.75rem;">Next →</button>
-          </div>
-        </div>
-
-        <div class="room-host-box">
+      <!-- 1. Compact Guide & Check-In Panel under the map -->
+      <article class="stop-room-panel compact-room-panel" id="stop-room-panel" aria-live="polite">
+        <div class="room-host-box compact-host-box">
           <div class="room-host-avatar" id="room-host-avatar">🧸🎀</div>
-          <div>
-            <div id="room-host-name" style="font-size:0.78rem; font-weight:800; text-transform:uppercase; letter-spacing:0.06em; color:var(--emerald); margin-bottom:0.25rem;">
-              Mr Plushie 🧸🎀 · Personal Ecosystem Host
-            </div>
-            <p id="room-host-speech" style="font-weight:700; color:var(--plum-deep); margin-bottom:0.45rem;"></p>
-            <p id="room-detail-desc" style="font-size:0.95rem; color:var(--ink); margin:0;"></p>
+          <div class="room-host-copy">
+            <span id="room-host-name">Mr Plushie 🧸🎀 · Personal Ecosystem Host</span>
+            <p id="room-host-speech"></p>
+            <p id="room-detail-desc" class="hidden" aria-hidden="true"></p>
           </div>
         </div>
 
-        <div class="room-interactive-box">
-          <strong id="room-widget-title" style="font-size:0.9rem; color:var(--plum-deep);">✨ Cozy Burrow Room Check-In:</strong>
-          <div class="room-chip-row" id="room-widget-controls"></div>
-          <p id="room-widget-feedback" style="font-size:0.9rem; font-weight:600; color:var(--emerald-dark); margin:0;"></p>
-        </div>
-
-        <div style="display:flex; flex-wrap:wrap; justify-content:flex-end; gap:0.6rem;">
-          <button type="button" class="btn-plum" id="btn-room-launch">✨ View All 7 Personal Apps</button>
+        <div class="room-interactive-box compact-checkin-box">
+          <div class="checkin-top-row">
+            <strong id="room-widget-title">✨ Cozy Burrow Check-In:</strong>
+            <div class="room-chip-row" id="room-widget-controls"></div>
+          </div>
+          <p id="room-widget-feedback"></p>
         </div>
       </article>
-            <div class="map-stats-bar">
+
+      <div class="map-stats-bar">
         <div class="stat-pills">
           <span class="stat-pill">✨ Wonder Tokens: <strong id="map-tokens">0</strong></span>
           <span class="stat-pill">📍 Stops Explored: <strong id="map-visited">1</strong> / 9</span>
@@ -692,6 +678,7 @@
           <button type="button" class="btn-soft" id="btn-map-cuddle">🤗 Deploy Cuddle</button>
         </div>
       </div>
+
       <!-- 2. Trinkets & 3. Explorer's Pocket Log -->
       <div class="trinkets-log-deck">
         <div class="card">
@@ -806,10 +793,6 @@
       </div>
 
       <div class="three-card-grid">
-        
-
-       
-
         <article class="app-tile personal-tile">
           <div>
             <div class="tile-meta-row">
@@ -824,7 +807,7 @@
           </div>
         </article>
 
-       <article class="app-tile personal-tile">
+        <article class="app-tile personal-tile">
           <div>
             <div class="tile-meta-row">
               <span class="tile-category">📝 Short Notes &amp; Build Logs</span>
@@ -1021,5 +1004,32 @@
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
   <script src="app.js"></script>
+  <script>
+    /* Keep the app link button hidden on Stop 1 (Cozy Burrow) whenever app.js updates the room */
+    (function () {
+      const counterEl = document.getElementById('room-stop-counter');
+      const launchBtn = document.getElementById('btn-room-launch');
+      if (!counterEl || !launchBtn) return;
+
+      const syncLaunchButton = () => {
+        const isStartStop =
+          counterEl.textContent.trim().startsWith('Stop 1 ') ||
+          launchBtn.textContent.includes('All 7 Personal Apps');
+        launchBtn.classList.toggle('is-home-stop', isStartStop);
+      };
+
+      syncLaunchButton();
+      new MutationObserver(syncLaunchButton).observe(counterEl, {
+        childList: true,
+        characterData: true,
+        subtree: true
+      });
+      new MutationObserver(syncLaunchButton).observe(launchBtn, {
+        childList: true,
+        characterData: true,
+        subtree: true
+      });
+    })();
+  </script>
 </body>
 </html>
