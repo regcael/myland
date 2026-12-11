@@ -66,10 +66,10 @@
         </div>
         <div class="brand-title-wrap">
           <div class="brand-name-row">
-            <span class="brand-name">LeahOS</span>
+            <span class="brand-name">LeahOS</span> 
             <span class="ecosystem-pill">Personal &amp; Business</span>
           </div>
-          <p class="brand-sub">Gentle daily rhythms &amp; structured business clarity</p>
+        
         </div>
       </div>
 
@@ -398,17 +398,7 @@
         <p class="section-subcopy">More than an interactive map, there’s a real reward hidden along the trail. Explore 9 interactive stops, collect pocket trinkets, get wonder tokens to trigger  <strong>a rare Sealed Lavender Envelope</strong> to scratch open a hidden discount off LeahOS tools &amp; services. Tap any landmark to begin.</p>
       </div>
 
-      <div class="map-stats-bar">
-        <div class="stat-pills">
-          <span class="stat-pill">✨ Wonder Tokens: <strong id="map-tokens">0</strong></span>
-          <span class="stat-pill">📍 Stops Explored: <strong id="map-visited">1</strong> / 9</span>
-          <span class="stat-pill">🎒 Trinkets: <strong id="map-trinkets-count">0</strong></span>
-        </div>
-        <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
-          <button type="button" class="btn-mint" id="btn-map-trinket">🎁 Find a Trinket</button>
-          <button type="button" class="btn-soft" id="btn-map-cuddle">🤗 Deploy Cuddle</button>
-        </div>
-      </div>
+
 
       <div class="world-frame">
         <svg class="world-svg" viewBox="0 0 1040 410" role="img" aria-label="Interactive map of The Land of LeahOS with 9 stops">
@@ -540,7 +530,17 @@
           <button type="button" class="btn-plum" id="btn-room-launch">✨ View All 7 Personal Apps</button>
         </div>
       </article>
-
+            <div class="map-stats-bar">
+        <div class="stat-pills">
+          <span class="stat-pill">✨ Wonder Tokens: <strong id="map-tokens">0</strong></span>
+          <span class="stat-pill">📍 Stops Explored: <strong id="map-visited">1</strong> / 9</span>
+          <span class="stat-pill">🎒 Trinkets: <strong id="map-trinkets-count">0</strong></span>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+          <button type="button" class="btn-mint" id="btn-map-trinket">🎁 Find a Trinket</button>
+          <button type="button" class="btn-soft" id="btn-map-cuddle">🤗 Deploy Cuddle</button>
+        </div>
+      </div>
       <!-- 2. Trinkets & 3. Explorer's Pocket Log -->
       <div class="trinkets-log-deck">
         <div class="card">
@@ -655,33 +655,9 @@
       </div>
 
       <div class="three-card-grid">
-        <article class="app-tile personal-tile">
-          <div>
-            <div class="tile-meta-row">
-              <span class="tile-category">📝 Short Notes &amp; Build Logs</span>
-              <span class="app-status-pill status-live">Updated</span>
-            </div>
-            <h3>Tiny Blog</h3>
-            <p>Bite-sized reflections on calm pacing, neurodivergent-friendly workflows, and behind-the-scenes build notes from LeahOS.</p>
-          </div>
-          <div class="tile-action-row">
-            <a href="blog.html" class="btn btn-plum">Read Tiny Blog →</a>
-          </div>
-        </article>
+        
 
-        <article class="app-tile personal-tile">
-          <div>
-            <div class="tile-meta-row">
-              <span class="tile-category">🍪 Companion Treat Corner</span>
-              <span class="app-status-pill status-live">Interactive</span>
-            </div>
-            <h3>The Pantry</h3>
-            <p>Drop a crunchy oat biscuit for Dave 🐕 or a square of chocolate for Mr Plushie 🧸🎀 after your tour or study session.</p>
-          </div>
-          <div class="tile-action-row">
-            <a href="pantry.html" class="btn btn-mint">Visit The Pantry →</a>
-          </div>
-        </article>
+       
 
         <article class="app-tile personal-tile">
           <div>
@@ -697,17 +673,17 @@
           </div>
         </article>
 
-        <article class="app-tile business-tile">
+       <article class="app-tile personal-tile">
           <div>
             <div class="tile-meta-row">
-              <span class="tile-category">📩 Live Hangout</span>
-              <span class="app-status-pill status-live">Community</span>
+              <span class="tile-category">📝 Short Notes &amp; Build Logs</span>
+              <span class="app-status-pill status-live">Updated</span>
             </div>
-            <h3>Leah’s Discord Server</h3>
-            <p>Join quiet co-working check-ins, share app feedback, or chat about study rhythms and calm digital setups.</p>
+            <h3>Tiny Blog</h3>
+            <p>Bite-sized reflections on calm pacing, neurodivergent-friendly workflows, and behind-the-scenes build notes from LeahOS.</p>
           </div>
           <div class="tile-action-row">
-            <a href="https://discord.gg/rE2TgwdazX" target="_blank" rel="noopener noreferrer" class="btn btn-emerald">Join Discord →</a>
+            <a href="blog.html" class="btn btn-plum">Read Tiny Blog →</a>
           </div>
         </article>
       </div>
