@@ -51,6 +51,121 @@
       color: #1d583a;
       border-color: #bde2ca;
     }
+/* Compact Stop Room Panel Overrides */
+.compact-room-panel {
+  padding: 1.05rem 1.2rem;
+  gap: 0.75rem;
+}
+
+.compact-room-panel .room-topbar {
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.room-title-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.room-title-group .eyebrow {
+  margin-bottom: 0;
+  align-self: flex-start;
+}
+
+.compact-room-panel #room-title {
+  margin: 0;
+  font-size: 1.28rem;
+}
+
+.room-action-cluster {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+#btn-room-launch {
+  min-height: 40px;
+  padding: 0.45rem 1.05rem;
+  font-size: 0.88rem;
+}
+
+#room-stop-counter {
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--plum-muted);
+  margin-right: 0.2rem;
+}
+
+#btn-room-prev,
+#btn-room-next {
+  min-height: 36px;
+  padding: 0.3rem 0.65rem;
+}
+
+/* Compact 1-line guide bar */
+.compact-host-box {
+  padding: 0.7rem 0.9rem;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.compact-host-box .room-host-avatar {
+  width: 40px;
+  height: 40px;
+  font-size: 1.2rem;
+}
+
+.room-host-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+#room-host-name {
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--emerald);
+}
+
+#room-host-speech {
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--plum-deep);
+}
+
+/* Compact check-in strip */
+.compact-checkin-box {
+  padding: 0.7rem 0.9rem;
+  gap: 0.45rem;
+}
+
+.checkin-top-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+#room-widget-title {
+  font-size: 0.86rem;
+  color: var(--plum-deep);
+}
+
+#room-widget-feedback {
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--emerald-dark);
+}
+
+#room-widget-feedback:empty {
+  display: none;
+}
   </style>
 </head>
   
