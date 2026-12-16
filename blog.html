@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tiny Blog - LeahOS</title>
+      <link rel="icon" type="image/png" href="DoyensLogo.png">
+  <link rel="apple-touch-icon" href="DoyensLogo.png">
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .wp-post-excerpt {
+      color: var(--plum-rich);
+      font-size: 0.96rem;
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    .post-extras-wrap {
+      margin-top: 1.35rem;
+      padding-top: 1.15rem;
+      border-top: 1px dashed var(--lav-border);
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .related-posts-box {
+      background: var(--lav-bg);
+      border: 1px solid var(--lav-border);
+      border-radius: 18px;
+      padding: 1rem 1.1rem;
+    }
+
+    .related-posts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.65rem;
+      margin-top: 0.65rem;
+    }
+
+    .related-post-card {
+      background: #ffffff;
+      border: 1px solid var(--lav-border);
+      border-radius: 14px;
+      padding: 0.75rem 0.9rem;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.35rem;
+      min-height: auto;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .related-post-card:hover {
+      border-color: var(--emerald);
+      background: var(--mint-bg);
+    }
+
+    .comments-box {
+      background: var(--cream);
+      border: 1px solid var(--lav-border);
+      border-radius: 18px;
+      padding: 1.1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .comment-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .comment-item {
+      background: #ffffff;
+      border: 1px solid var(--lav-border);
+      border-left: 4px solid var(--plum-med);
+      border-radius: 14px;
+      padding: 0.75rem 0.95rem;
+    }
+
+    .comment-item.pending-comment {
+      border-left-color: #d99b26;
+      background: #fffdf7;
+    }
+
+    .comment-form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.65rem;
+    }
+
+    @media (max-width: 640px) {
+      .comment-form-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Keep WordPress images, figures, quotes & tables locked inside .blog-card */
+    .blog-card {
+      min-width: 0;
+      max-width: 100%;
+      overflow: hidden;
+    }
+
+    .blog-body-full {
+      min-width: 0;
+      max-width: 100%;
+      overflow-wrap: break-word;
+      word-wrap: break-word;
+    }
+
+    .blog-body-full img,
+    .blog-body-full figure,
+    .blog-body-full picture,
+    .blog-body-full video {
+      max-width: 100% !important;
+      height: auto !important;
+      box-sizing: border-box;
+    }
+
+    .blog-body-full img {
+      display: block;
+      width: auto;
+      border-radius: 14px;
+      margin: 0.75rem auto;
+    }
+
+    /* Kill default 40px browser indent on WP figures & turn quotes into lavender callouts */
+    .blog-body-full figure {
+      margin: 1rem 0 !important;
+    }
+
+    .blog-body-full figcaption {
+      font-size: 0.84rem;
+      color: var(--plum-muted);
+      text-align: center;
+      margin-top: 0.35rem;
+    }
+
+    .blog-body-full blockquote {
+      margin: 1rem 0 !important;
+      padding: 0.75rem 1rem;
+      border-left: 4px solid var(--plum-med);
+      background: var(--lav-bg);
+      border-radius: 0 12px 12px 0;
+    }
+
+    .blog-body-full blockquote p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Keep WordPress tables scrollable & styled in the LeahOS palette */
+    .blog-body-full .wp-block-table {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      max-width: 100%;
+    }
+
+    .blog-body-full table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+      border: 1px solid var(--lav-border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .blog-body-full th,
+    .blog-body-full td {
+      padding: 0.6rem 0.8rem;
+      border-bottom: 1px solid var(--lav-border);
+      text-align: left;
+    }
+
+    .blog-body-full th {
+      background: var(--lav-bg);
+      color: var(--plum-deep);
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <!-- =======================================================================
+       STICKY TOP HEADER & NAVIGATION
+       ======================================================================= -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand-cluster" style="text-decoration:none;" aria-label="Back to LeahOS Home">
+        <div class="logo-slot">
+          <img src="DoyensLogo.png" alt="LeahOS Logo" onerror="this.style.display='none'; this.parentElement.textContent='🌿';" />
+        </div>
+        <div class="brand-title-wrap">
+          <div class="brand-name-row">
+            <span class="brand-name">LeahOS</span>
+            <span class="ecosystem-pill">Tiny Blog</span>
+          </div>
+          <p class="brand-sub">Gentle daily rhythms &amp; structured business clarity</p>
+        </div>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a class="nav-tab" href="index.html">🏡 Hub Home</a>
+        <a class="nav-tab" href="testimonials.html">💬 Testimonials</a>
+        <a class="nav-tab active" href="blog.html" aria-current="page">📝 Tiny Blog</a>
+        <a class="nav-tab" href="./?view=map">🗺️ Treasure Hunt</a>
+        <a class="nav-tab" href="./?view=maze">🌀 Burrow Dash</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-wrap">
+    <section class="view-section" aria-labelledby="blog-page-heading">
+      <div class="section-header-block">
+        <span class="eyebrow eyebrow-plum">📝 Tiny Blog &amp; Notes</span>
+        <h1 id="blog-page-heading">Bite-sized reflections, build logs &amp; resources</h1>
+        <p class="section-subcopy">Quiet notes on sustainable pacing, gentle productivity, and building calm tools-synced live from Leah’s writing desk.</p>
+
+        <div class="tag-row" id="wp-tag-row" role="group" aria-label="Filter blog posts by category">
+          <button type="button" class="tag-btn active" data-wp-cat="all">✨ All Posts</button>
+        </div>
+      </div>
+
+      <div class="blog-grid" id="wp-blog-posts-container" aria-live="polite">
+        <div class="card">
+          <p style="color:var(--plum-rich); margin:0;">⏳ Loading posts from Leah’s Tiny Blog…</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =======================================================================
+       SITE FOOTER
+       ======================================================================= -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-top-row">
+        <div>
+          <strong style="color:#ffffff; font-family:var(--font-serif); font-size:1.15rem;">LeahOS</strong>
+          <span style="display:block; font-size:0.84rem; opacity:0.88;">Personal Ecosystem &amp; Business Suite</span>
+        </div>
+        <div class="footer-links">
+          <a href="https://discord.gg/rE2TgwdazX" target="_blank" class="btn" style="background:rgba(255,255,255,0.1); color:#ffffff; min-height:38px; padding:0.45rem 0.85rem; font-size:0.84rem; box-shadow:none;">📩 Say Hi on Discord</a>
+           <button type="button" data-go-view="contact">✉️ Contact</button>
+          <a href="./?view=map" class="btn" style="background:rgba(255,255,255,0.1); color:#ffffff; min-height:38px; padding:0.45rem 0.85rem; font-size:0.84rem; box-shadow:none;">🗺️ Treasure Hunt</a>
+          <a href="./?view=maze" class="btn" style="background:rgba(255,255,255,0.1); color:#ffffff; min-height:38px; padding:0.45rem 0.85rem; font-size:0.84rem; box-shadow:none;">🌀 Burrow Dash</a>
+          <a href="pantry.html">🍪 The Pantry</a>
+        </div>
+      </div>
+      <div class="footer-legal-row">
+        <span>© 2026 LeahOS · Built for calm clarity.</span>
+        <span>Private emails are never shown publicly.</span>
+      </div>
+    </div>
+    
+  </footer>
+
+  <!-- =======================================================================
+       HEADLESS WORDPRESS.COM + COMPACT PREVIEWS + RELATED + COMMENTS
+       ======================================================================= -->
+  <script>
+    (() => {
+      'use strict';
+
+      const WP_SITE = 'ardenleah.wordpress.com';
+      const WP_API_BASE = `https://public-api.wordpress.com/rest/v1.1/sites/${WP_SITE}/posts/?number=25`;
+      const DEFAULT_SHEET_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbyw3WM3fAmu-KQ3JhRrajVGOPaHVS0ra39RKuqF8hns4lSX8JhC4kiV3S8eaoAZJ72S/exec';
+
+      const STORAGE = {
+        COMMENTS_PENDING: 'leahos_blog_comments_pending_v1',
+        VISITOR_ID: 'leahos_visitor_id_v1',
+        DEVICE_FP: 'leahos_device_fp_v1',
+        VISITOR_EMAIL: 'leahos_visitor_email_v1',
+        SHEET_URL: 'leahos_sheet_webhook_url_v1',
+        SHEET_LOG: 'leahos_visitor_sheet_log_v1'
+      };
+
+      const $ = (id) => document.getElementById(id);
+      const escapeHTML = (str) =>
+        String(str ?? '').replace(/[&<>"']/g, (ch) => ({
+          '&': '&amp;',
+          '<': '&lt;',
+          '>': '&gt;',
+          '"': '&quot;',
+          "'": '&#39;'
+        }[ch]));
+
+      function readJSON(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (_) {
+          return fallback;
+        }
+      }
+
+      function writeJSON(key, val) {
+        try {
+          localStorage.setItem(key, JSON.stringify(val));
+        } catch (_) {}
+      }
+
+      function hashStringFNV1a(str) {
+        let h = 0x811c9dc5;
+        for (let i = 0; i < str.length; i++) {
+          h ^= str.charCodeAt(i);
+          h = Math.imul(h, 0x01000193);
+        }
+        return (h >>> 0).toString(16).padStart(8, '0');
+      }
+
+      function getDeviceFingerprint() {
+        const existing = readJSON(STORAGE.DEVICE_FP, '');
+        if (existing) return existing;
+        const signals = [
+          navigator.userAgent || '',
+          navigator.language || '',
+          navigator.platform || '',
+          `${screen.width}x${screen.height}x${screen.colorDepth}`,
+          Intl.DateTimeFormat().resolvedOptions().timeZone || ''
+        ].join('|');
+        const fp = 'fp_' + hashStringFNV1a(signals) + hashStringFNV1a(signals.split('').reverse().join(''));
+        writeJSON(STORAGE.DEVICE_FP, fp);
+        return fp;
+      }
+
+      function getOrCreateVisitorId() {
+        let vid = readJSON(STORAGE.VISITOR_ID, '');
+        if (!vid) {
+          const rand = (window.crypto && crypto.randomUUID)
+            ? crypto.randomUUID().replace(/-/g, '').slice(0, 12)
+            : (Math.random().toString(36).slice(2, 10) + Date.now().toString(36));
+          vid = 'vis_' + rand;
+          writeJSON(STORAGE.VISITOR_ID, vid);
+        }
+        return vid;
+      }
+
+      const VISITOR_ID = getOrCreateVisitorId();
+      const DEVICE_FINGERPRINT = getDeviceFingerprint();
+
+      function getSheetWebhookUrl() {
+        const saved = readJSON(STORAGE.SHEET_URL, '');
+        return (saved || DEFAULT_SHEET_WEBHOOK_URL || '').trim();
+      }
+
+      async function sendRowToGoogleSheet(row, webhookUrl) {
+        if (!webhookUrl) return false;
+        try {
+          const res = await fetch(webhookUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(row)
+          });
+          return Boolean(res && res.ok);
+        } catch (_) {
+          return false;
+        }
+      }
+
+      function decodeEntities(htmlStr) {
+        const txt = document.createElement('textarea');
+        txt.innerHTML = String(htmlStr ?? '');
+        return txt.value;
+      }
+
+      // Build a guaranteed compact ~180-char plain-text preview so long posts never stretch the list
+      function makeShortPreview(rawHtml, maxChars = 180) {
+        const doc = new DOMParser().parseFromString(String(rawHtml ?? ''), 'text/html');
+        doc.querySelectorAll('script, style, .more-link, .link-more').forEach((el) => el.remove());
+        const plain = (doc.body.textContent || '').replace(/\s+/g, ' ').trim();
+        if (plain.length <= maxChars) return plain;
+        const cut = plain.slice(0, maxChars);
+        const lastSpace = cut.lastIndexOf(' ');
+        return (lastSpace > 100 ? cut.slice(0, lastSpace) : cut).trim() + '…';
+      }
+
+      function estimateReadTime(rawHtml) {
+        const doc = new DOMParser().parseFromString(String(rawHtml ?? ''), 'text/html');
+        const words = (doc.body.textContent || '').trim().split(/\s+/).filter(Boolean).length;
+        const mins = Math.max(1, Math.round(words / 200));
+        return `${mins} min read`;
+      }
+
+      function sanitizeWpHtml(rawHtml) {
+        const doc = new DOMParser().parseFromString(String(rawHtml ?? ''), 'text/html');
+        doc.querySelectorAll('script, style, iframe, object, embed, form, input, meta, link').forEach((el) => el.remove());
+
+        doc.body.querySelectorAll('*').forEach((el) => {
+          Array.from(el.attributes).forEach((attr) => {
+            const name = attr.name.toLowerCase();
+            const val = attr.value.trim().toLowerCase();
+            if (
+              name.startsWith('on') ||
+              name === 'style' ||
+              name === 'srcset' ||
+              name === 'sizes' ||
+              (el.tagName === 'IMG' && (name === 'width' || name === 'height'))
+            ) {
+              el.removeAttribute(attr.name);
+            }
+            if ((name === 'href' || name === 'src') && (val.startsWith('javascript:') || val.startsWith('data:text/html'))) {
+              el.removeAttribute(attr.name);
+            }
+          });
+          if (el.tagName === 'A' && el.getAttribute('href')) {
+            el.setAttribute('target', '_blank');
+            el.setAttribute('rel', 'noopener noreferrer');
+          }
+          if (el.tagName === 'IMG') {
+            el.setAttribute('loading', 'lazy');
+          }
+        });
+
+        doc.body.querySelectorAll('table').forEach((tbl) => {
+          if (!tbl.closest('.wp-block-table')) {
+            const wrap = doc.createElement('div');
+            wrap.className = 'wp-block-table';
+            tbl.parentNode.insertBefore(wrap, tbl);
+            wrap.appendChild(tbl);
+          }
+        });
+
+        return doc.body.innerHTML;
+      }
+
+      let allPosts = [];
+      let activeCategory = 'all';
+      const expandedIds = new Set();
+
+      let approvedComments = [];
+      let pendingComments = readJSON(STORAGE.COMMENTS_PENDING, []);
+      if (!Array.isArray(pendingComments)) pendingComments = [];
+
+      async function loadApprovedCommentsFromSheet() {
+        const url = getSheetWebhookUrl();
+        if (!url) return;
+        try {
+          const sep = url.includes('?') ? '&' : '?';
+          const res = await fetch(`${url}${sep}action=comments`, { method: 'GET' });
+          if (!res.ok) return;
+          const data = await res.json();
+          if (data && Array.isArray(data.comments)) {
+            approvedComments = data.comments.map((c) => ({
+              id: String(c.id || ''),
+              postId: String(c.postId || ''),
+              name: c.name || 'Reader',
+              comment: c.comment || '',
+              date: c.date || '',
+              status: 'Approved'
+            }));
+            const approvedIds = new Set(approvedComments.map((c) => c.id));
+            const stillPending = pendingComments.filter((p) => !approvedIds.has(p.id));
+            if (stillPending.length !== pendingComments.length) {
+              pendingComments = stillPending;
+              writeJSON(STORAGE.COMMENTS_PENDING, pendingComments);
+            }
+            if (expandedIds.size > 0) renderPosts();
+          }
+        } catch (_) {}
+      }
+
+      function getCommentsForPost(postId) {
+        const pid = String(postId);
+        const ownPending = pendingComments.filter((c) => String(c.postId) === pid);
+        const live = approvedComments.filter((c) => String(c.postId) === pid);
+        return [...ownPending, ...live];
+      }
+
+      function getRelatedPosts(currentPost, limit = 3) {
+        const others = allPosts.filter((p) => p.id !== currentPost.id);
+        if (!others.length) return [];
+
+        const scored = others.map((candidate) => {
+          const sharedCats = candidate.categories.filter((c) => currentPost.categories.includes(c)).length;
+          const sharedTags = candidate.tags.filter((t) => currentPost.tags.includes(t)).length;
+          return { post: candidate, score: sharedCats * 3 + sharedTags * 2 };
+        });
+
+        scored.sort((a, b) => b.score - a.score);
+        return scored.slice(0, limit).map((s) => s.post);
+      }
+
+      function renderRelatedPostsHtml(post) {
+        const related = getRelatedPosts(post, 3);
+        if (!related.length) return '';
+
+        return `
+          <div class="related-posts-box">
+            <strong style="font-size:0.86rem; color:var(--plum-deep); display:block;">📚 Related Notes to Explore Next</strong>
+            <div class="related-posts-grid">
+              ${related.map((r) => `
+                <button type="button" class="related-post-card" data-jump-post="${escapeHTML(r.id)}">
+                  <span style="font-size:0.72rem; font-weight:800; color:var(--emerald); text-transform:uppercase; letter-spacing:0.05em;">
+                    ${escapeHTML(r.categories[0] || 'Tiny Blog')}
+                  </span>
+                  <span style="font-family:var(--font-serif); font-size:0.98rem; font-weight:700; color:var(--plum-deep); line-height:1.3;">
+                    ${escapeHTML(r.title)}
+                  </span>
+                  <span style="font-size:0.76rem; color:var(--plum-muted);">${escapeHTML(r.dateLabel)} · ${escapeHTML(r.readTime)} →</span>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      function renderCommentsSectionHtml(post) {
+        const postComments = getCommentsForPost(post.id);
+        const savedEmail = readJSON(STORAGE.VISITOR_EMAIL, '');
+
+        const listHtml = postComments.length
+          ? `<div class="comment-list">
+              ${postComments.map((c) => {
+                const isPending = c.status === 'Pending';
+                return `
+                  <div class="comment-item ${isPending ? 'pending-comment' : ''}">
+                    <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.4rem; margin-bottom:0.3rem;">
+                      <div style="display:flex; align-items:center; gap:0.4rem;">
+                        <strong style="font-size:0.88rem; color:var(--plum-deep);">${escapeHTML(c.name)}</strong>
+                        ${isPending ? '<span class="app-status-pill status-pending">⏳ Pending Spam-Check Approval</span>' : ''}
+                      </div>
+                      <span style="font-size:0.76rem; color:var(--plum-muted);">${escapeHTML(c.date)}</span>
+                    </div>
+                    <p style="font-size:0.9rem; margin:0; white-space:pre-wrap;">${escapeHTML(c.comment)}</p>
+                  </div>
+                `;
+              }).join('')}
+            </div>`
+          : `<p style="font-size:0.88rem; color:var(--plum-muted); margin:0;">No comments yet-share a thoughtful note below!</p>`;
+
+        return `
+          <div class="comments-box">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.4rem;">
+              <strong style="font-size:0.95rem; color:var(--plum-deep);">💬 Comments: Leave a reply (${postComments.length})</strong>
+              <span style="font-size:0.78rem; color:var(--plum-muted);">Moderated for spam · Emails stay private</span>
+            </div>
+
+            ${listHtml}
+
+            <form class="blog-comment-form" data-post-id="${escapeHTML(post.id)}" data-post-title="${escapeHTML(post.title)}">
+              <div class="comment-form-row">
+                <div class="form-group" style="margin-bottom:0.65rem;">
+                  <label for="comment-name-${escapeHTML(post.id)}">Your Name</label>
+                  <input type="text" id="comment-name-${escapeHTML(post.id)}" name="commentName" placeholder="e.g., Ananya" required />
+                </div>
+                <div class="form-group" style="margin-bottom:0.65rem;">
+                  <label for="comment-email-${escapeHTML(post.id)}">Email (private, optional)</label>
+                  <input type="email" id="comment-email-${escapeHTML(post.id)}" name="commentEmail" value="${escapeHTML(savedEmail)}" placeholder="you@example.com" />
+                </div>
+              </div>
+              <div class="form-group" style="margin-bottom:0.65rem;">
+                <label for="comment-body-${escapeHTML(post.id)}">Leave a Comment</label>
+                <textarea id="comment-body-${escapeHTML(post.id)}" name="commentBody" placeholder="Share a thought, takeaway, or question..." style="min-height:76px;" required></textarea>
+              </div>
+              <button type="submit" class="btn-emerald" style="min-height:40px; padding:0.45rem 1rem; font-size:0.86rem;">
+                💬 Post Comment
+              </button>
+              <div class="status-banner hidden" data-comment-status role="status"></div>
+            </form>
+          </div>
+        `;
+      }
+
+      function renderCategoryFilters() {
+        const tagRow = $('wp-tag-row');
+        if (!tagRow) return;
+
+        const categories = new Set();
+        allPosts.forEach((p) => p.categories.forEach((c) => categories.add(c)));
+
+        const buttons = [
+          `<button type="button" class="tag-btn ${activeCategory === 'all' ? 'active' : ''}" data-wp-cat="all">✨ All Posts (${allPosts.length})</button>`
+        ];
+
+        categories.forEach((cat) => {
+          const isActive = activeCategory === cat;
+          buttons.push(
+            `<button type="button" class="tag-btn ${isActive ? 'active' : ''}" data-wp-cat="${escapeHTML(cat)}">${escapeHTML(cat)}</button>`
+          );
+        });
+
+        tagRow.innerHTML = buttons.join('');
+      }
+
+      function renderPosts() {
+        const container = $('wp-blog-posts-container');
+        if (!container) return;
+
+        const filtered = activeCategory === 'all'
+          ? allPosts
+          : allPosts.filter((p) => p.categories.includes(activeCategory));
+
+        if (!filtered.length) {
+          container.innerHTML = `
+            <div class="card">
+              <p style="color:var(--plum-muted); margin:0;">No posts published under this category yet.</p>
+            </div>
+          `;
+          return;
+        }
+
+        container.innerHTML = filtered.map((post) => {
+          const isOpen = expandedIds.has(post.id);
+          const primaryCat = post.categories[0] || 'LeahOS Note';
+          const commentCount = getCommentsForPost(post.id).length;
+          return `
+            <article class="blog-card" id="wp-post-${escapeHTML(post.id)}">
+              <div class="blog-meta">
+                <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.45rem;">
+                  <span class="blog-tag-pill">${escapeHTML(primaryCat)}</span>
+                  <span style="font-size:0.78rem; color:var(--plum-muted);">⏱️ ${escapeHTML(post.readTime)}</span>
+                  <span style="font-size:0.78rem; color:var(--plum-muted);">💬 ${commentCount}</span>
+                </div>
+                <span style="color:var(--plum-muted); font-weight:700;">${escapeHTML(post.dateLabel)}</span>
+              </div>
+              <h2 style="margin: 0 0 0.45rem; font-size: 1.4rem;">${escapeHTML(post.title)}</h2>
+              ${!isOpen ? `<p class="wp-post-excerpt">${escapeHTML(post.shortPreview)}</p>` : ''}
+              ${isOpen ? `
+                <div class="blog-body-full">${post.contentHtml}</div>
+                <div class="post-extras-wrap">
+                  ${renderRelatedPostsHtml(post)}
+                  ${renderCommentsSectionHtml(post)}
+                </div>
+              ` : ''}
+              <div style="margin-top: 0.85rem; display:flex; flex-wrap:wrap; gap:0.5rem;">
+                <button type="button" class="btn-soft" data-toggle-wp-post="${escapeHTML(post.id)}" style="min-height: 36px; padding: 0.35rem 0.85rem; font-size: 0.84rem;">
+                  ${isOpen ? '▲ Collapse post' : '▼ Read full post & comment'}
+                </button>
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      $('wp-tag-row')?.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-wp-cat]');
+        if (!btn) return;
+        activeCategory = btn.dataset.wpCat || 'all';
+        renderCategoryFilters();
+        renderPosts();
+      });
+
+      $('wp-blog-posts-container')?.addEventListener('click', (e) => {
+        const toggleBtn = e.target.closest('[data-toggle-wp-post]');
+        if (toggleBtn) {
+          const id = toggleBtn.dataset.toggleWpPost;
+          if (expandedIds.has(id)) {
+            expandedIds.delete(id);
+            renderPosts();
+          } else {
+            expandedIds.add(id);
+            renderPosts();
+            document.getElementById(`wp-post-${id}`)?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }
+          return;
+        }
+
+        const jumpBtn = e.target.closest('[data-jump-post]');
+        if (jumpBtn) {
+          const targetId = jumpBtn.dataset.jumpPost;
+          activeCategory = 'all';
+          expandedIds.add(targetId);
+          renderCategoryFilters();
+          renderPosts();
+          setTimeout(() => {
+            document.getElementById(`wp-post-${targetId}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }, 60);
+        }
+      });
+
+      $('wp-blog-posts-container')?.addEventListener('submit', async (e) => {
+        const form = e.target.closest('.blog-comment-form');
+        if (!form) return;
+        e.preventDefault();
+
+        const postId = form.dataset.postId || '';
+        const postTitle = form.dataset.postTitle || '';
+        const name = (form.elements.commentName?.value || '').trim();
+        const email = (form.elements.commentEmail?.value || '').trim();
+        const comment = (form.elements.commentBody?.value || '').trim();
+        if (!name || !comment) return;
+
+        const submitBtn = form.querySelector('button[type="submit"]');
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = '⏳ Sending…';
+        }
+
+        if (email) writeJSON(STORAGE.VISITOR_EMAIL, email);
+        const effectiveEmail = email || readJSON(STORAGE.VISITOR_EMAIL, '') || '';
+        const commentId = 'cmt-' + Date.now();
+        const webhookUrl = getSheetWebhookUrl();
+
+        const row = {
+          id: 'row_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+          timestamp: new Date().toISOString(),
+          visitorId: VISITOR_ID,
+          deviceFingerprint: DEVICE_FINGERPRINT,
+          email: effectiveEmail,
+          eventType: 'blog_comment_submitted',
+          name,
+          details: `[${postTitle}] ${comment}`,
+          commentId,
+          postId,
+          postTitle,
+          comment,
+          timezone: Intl.DateTimeFormat().resolvedOptions().timeZone || '',
+          screen: `${screen.width}x${screen.height}`,
+          platform: navigator.platform || '',
+          synced: false
+        };
+
+        if (webhookUrl) {
+          row.synced = await sendRowToGoogleSheet(row, webhookUrl);
+        }
+
+        const logs = readJSON(STORAGE.SHEET_LOG, []);
+        if (Array.isArray(logs)) {
+          logs.unshift(row);
+          writeJSON(STORAGE.SHEET_LOG, logs.slice(0, 250));
+        }
+
+        const dateLabel = new Date().toLocaleDateString([], { month: 'short', day: 'numeric', year: 'numeric' });
+        pendingComments.unshift({
+          id: commentId,
+          postId,
+          name,
+          comment,
+          date: `Submitted · ${dateLabel}`,
+          status: 'Pending'
+        });
+        writeJSON(STORAGE.COMMENTS_PENDING, pendingComments);
+
+        renderPosts();
+        const updatedForm = document.querySelector(`.blog-comment-form[data-post-id="${CSS.escape(postId)}"]`);
+        const statusBanner = updatedForm?.querySelector('[data-comment-status]');
+        if (statusBanner) {
+          statusBanner.textContent = row.synced
+            ? '✨ Comment sent! It will appear publicly right after a quick spam check.'
+            : '✨ Saved locally! Your comment is queued for spam check.';
+          statusBanner.classList.remove('hidden');
+        }
+      });
+
+      function fetchWpViaJsonp(url) {
+        return new Promise((resolve, reject) => {
+          const cbName = 'wpJsonpCb_' + Date.now() + '_' + Math.floor(Math.random() * 10000);
+          const script = document.createElement('script');
+          const timer = setTimeout(() => {
+            cleanup();
+            reject(new Error('JSONP timeout'));
+          }, 8000);
+
+          function cleanup() {
+            clearTimeout(timer);
+            delete window[cbName];
+            script.remove();
+          }
+
+          window[cbName] = (data) => {
+            cleanup();
+            resolve(data);
+          };
+
+          script.onerror = () => {
+            cleanup();
+            reject(new Error('JSONP script blocked'));
+          };
+
+          const sep = url.includes('?') ? '&' : '?';
+          script.src = `${url}${sep}callback=${cbName}`;
+          document.body.appendChild(script);
+        });
+      }
+
+      async function loadWordPressPosts() {
+        const container = $('wp-blog-posts-container');
+        try {
+          let data;
+          try {
+            const res = await fetch(WP_API_BASE);
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            data = await res.json();
+          } catch (_) {
+            data = await fetchWpViaJsonp(WP_API_BASE);
+          }
+
+          const posts = Array.isArray(data?.posts) ? data.posts : [];
+
+          allPosts = posts.map((p) => {
+            const catNames = p.categories ? Object.keys(p.categories) : [];
+            const tagNames = p.tags ? Object.keys(p.tags) : [];
+            const d = p.date ? new Date(p.date) : null;
+            const dateLabel = d && !Number.isNaN(d.getTime())
+              ? d.toLocaleDateString([], { month: 'short', day: 'numeric', year: 'numeric' })
+              : '';
+
+            return {
+              id: String(p.ID),
+              title: decodeEntities(p.title || 'Untitled Note'),
+              dateLabel,
+              readTime: estimateReadTime(p.content || ''),
+              categories: catNames.length ? catNames : ['Tiny Blog'],
+              tags: tagNames,
+              shortPreview: makeShortPreview(p.excerpt || p.content || '', 180),
+              contentHtml: sanitizeWpHtml(p.content || '')
+            };
+          });
+
+          renderCategoryFilters();
+          renderPosts();
+          loadApprovedCommentsFromSheet();
+        } catch (err) {
+          if (container) {
+            container.innerHTML = `
+              <div class="card">
+                <h3 style="margin:0 0 0.4rem;">Unable to load posts right now</h3>
+                <p style="color:var(--plum-rich); margin:0 0 0.85rem;">Could not reach <code>${escapeHTML(WP_SITE)}</code>. You can read directly on WordPress or retry below.</p>
+                <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+                  <button type="button" class="btn-plum" id="btn-retry-wp">↻ Retry</button>
+                  <a href="https://${escapeHTML(WP_SITE)}" target="_blank" rel="noopener noreferrer" class="btn btn-soft">Open WordPress Blog →</a>
+                </div>
+              </div>
+            `;
+            $('btn-retry-wp')?.addEventListener('click', loadWordPressPosts);
+          }
+        }
+      }
+
+      loadWordPressPosts();
+    })();
+  </script>
+</body>
+</html>
