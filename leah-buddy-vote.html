@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Leah Buddy — Vote to Build (1,000-Vote Goal)</title>
+  <meta name="description" content="Help decide if Leah Buddy gets built. An AI-powered upgrade for messy, nuanced tasks — goes into build mode at 1,000 votes. Zero pressure, no payment today." />
+  <style>
+    /* =========================================================
+       LEAH LAND PALETTE
+       Light Theme: Lavender & Mint
+       Dark Theme:  True Deep Purple & Emerald (zero maroon!)
+       ========================================================= */
+    :root,
+    [data-theme="light"] {
+      --bg-page: #f6f3fc;
+      --bg-surface: #ffffff;
+      --bg-surface-alt: #efe9fa;
+      --bg-mint-soft: #e6f9f1;
+      --text-main: #231934;
+      --text-muted: #584b70;
+      --accent-primary: #7c5cff;
+      --accent-primary-hover: #6442eb;
+      --accent-secondary: #14b885;
+      --accent-secondary-text: #0b6e4f;
+      --border-soft: #dfd5f5;
+      --shadow-card: 0 12px 32px rgba(72, 48, 136, 0.08);
+      --progress-track: #e6def8;
+      --progress-fill: linear-gradient(90deg, #8b6eff 0%, #2dd4a0 100%);
+      --badge-bg: #e6f9f1;
+      --badge-text: #0d7a57;
+      --iframe-shell-bg: #ffffff;
+      --iframe-shell-border: #d8ccf2;
+    }
+
+    [data-theme="dark"] {
+      --bg-page: #130d21;
+      --bg-surface: #1d1433;
+      --bg-surface-alt: #261b42;
+      --bg-mint-soft: #10332b;
+      --text-main: #f3effc;
+      --text-muted: #bdb2d6;
+      --accent-primary: #a78bfa;
+      --accent-primary-hover: #c4b5fd;
+      --accent-secondary: #10b981;
+      --accent-secondary-text: #6ee7b7;
+      --border-soft: #352759;
+      --shadow-card: 0 14px 36px rgba(5, 2, 14, 0.55);
+      --progress-track: #2e204f;
+      --progress-fill: linear-gradient(90deg, #9366f9 0%, #10b981 100%);
+      --badge-bg: rgba(16, 185, 129, 0.16);
+      --badge-text: #6ee7b7;
+      /* Soft light frame for Brevo iframe so embedded form stays crisp & readable */
+      --iframe-shell-bg: #faf8ff;
+      --iframe-shell-border: #4a377a;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.65;
+      transition: background-color 0.25s ease, color 0.25s ease;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--accent-primary);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      background-color: color-mix(in srgb, var(--bg-page) 86%, transparent);
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .header-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 0.9rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--text-main);
+      text-decoration: none;
+    }
+
+    .brand:hover {
+      text-decoration: none;
+    }
+
+    .brand-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--progress-fill);
+      display: inline-block;
+      box-shadow: 0 0 0 4px var(--bg-surface-alt);
+    }
+
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.45rem 0.85rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-surface);
+      color: var(--text-main);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--accent-primary);
+      transform: translateY(-1px);
+    }
+
+    /* Main Layout */
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 2.5rem 1.25rem 4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 2.25rem;
+    }
+
+    /* Cards & Sections */
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-soft);
+      border-radius: 22px;
+      padding: 2.1rem 1.85rem;
+      box-shadow: var(--shadow-card);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      padding: 2.6rem 1.85rem;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      margin-bottom: 1.1rem;
+    }
+
+    .status-pulse {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-secondary);
+    }
+
+    .hero h1 {
+      font-size: clamp(1.9rem, 4.5vw, 2.75rem);
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.75rem;
+      color: var(--text-main);
+    }
+
+    .hero-tagline {
+      font-size: clamp(1.08rem, 2.4vw, 1.28rem);
+      font-weight: 600;
+      color: var(--accent-primary);
+      max-width: 620px;
+      margin: 0 auto 1.15rem;
+    }
+
+    .hero-copy {
+      color: var(--text-muted);
+      font-size: 1.02rem;
+      max-width: 620px;
+      margin: 0 auto 1.85rem;
+    }
+
+    /* Vote Progress Widget */
+    .progress-box {
+      background: var(--bg-surface-alt);
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 1.25rem 1.35rem;
+      max-width: 560px;
+      margin: 0 auto 1.8rem;
+      text-align: left;
+    }
+
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .progress-count {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .progress-count span {
+      color: var(--accent-secondary-text);
+    }
+
+    .progress-meta {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 14px;
+      border-radius: 999px;
+      background: var(--progress-track);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 15.4%;
+      border-radius: 999px;
+      background: var(--progress-fill);
+      transition: width 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .progress-sub {
+      margin-top: 0.55rem;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    /* CTA Button */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      background: var(--accent-primary);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 1.02rem;
+      padding: 0.92rem 1.75rem;
+      border-radius: 14px;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      box-shadow: 0 8px 20px rgba(124, 92, 255, 0.28);
+      transition: transform 0.15s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    [data-theme="dark"] .btn-primary {
+      color: #130d21;
+      box-shadow: 0 8px 22px rgba(167, 139, 250, 0.25);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-primary-hover);
+      transform: translateY(-2px);
+      text-decoration: none;
+    }
+
+    .cta-note {
+      margin-top: 0.8rem;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* Section Headings */
+    .section-eyebrow {
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent-secondary-text);
+      margin-bottom: 0.4rem;
+    }
+
+    h2 {
+      font-size: clamp(1.35rem, 3vw, 1.7rem);
+      line-height: 1.25;
+      margin-bottom: 0.75rem;
+      color: var(--text-main);
+    }
+
+    .section-intro {
+      color: var(--text-muted);
+      margin-bottom: 1.4rem;
+    }
+
+    /* Honest Pitch Grid */
+    .pitch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1rem;
+    }
+
+    .mini-card {
+      background: var(--bg-surface-alt);
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 1.2rem;
+    }
+
+    .mini-card h3 {
+      font-size: 1rem;
+      margin-bottom: 0.4rem;
+      color: var(--text-main);
+    }
+
+    .mini-card p {
+      font-size: 0.93rem;
+      color: var(--text-muted);
+    }
+
+    /* Numbered Steps */
+    .steps-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .step-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      padding: 1.05rem 1.15rem;
+      border-radius: 16px;
+      background: var(--bg-surface-alt);
+      border: 1px solid var(--border-soft);
+    }
+
+    .step-num {
+      flex-shrink: 0;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--accent-primary);
+      color: #ffffff;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      margin-top: 0.1rem;
+    }
+
+    [data-theme="dark"] .step-num {
+      color: #130d21;
+    }
+
+    .step-content h3 {
+      font-size: 1.02rem;
+      margin-bottom: 0.25rem;
+      color: var(--text-main);
+    }
+
+    .step-content p {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+    }
+
+    /* Transparency Box */
+    .transparency-card {
+      background: var(--bg-mint-soft);
+      border: 1px solid color-mix(in srgb, var(--accent-secondary) 35%, var(--border-soft));
+    }
+
+    .check-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+      margin-top: 0.75rem;
+    }
+
+    .check-list li {
+      position: relative;
+      padding-left: 1.75rem;
+      font-size: 0.96rem;
+      color: var(--text-main);
+    }
+
+    .check-list li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      top: 0;
+      font-weight: 800;
+      color: var(--accent-secondary-text);
+    }
+
+    .check-list strong {
+      color: var(--text-main);
+    }
+
+    /* Voting & Brevo Embed Card */
+    .vote-card {
+      text-align: center;
+      border: 2px solid var(--accent-primary);
+    }
+
+    .vote-card .section-intro {
+      max-width: 540px;
+      margin: 0 auto 1.35rem;
+    }
+
+    .iframe-shell {
+      background: var(--iframe-shell-bg);
+      border: 1px solid var(--iframe-shell-border);
+      border-radius: 16px;
+      padding: 1rem 0.75rem;
+      max-width: 440px;
+      margin: 0 auto 1.25rem;
+      overflow: hidden;
+      box-shadow: inset 0 1px 4px rgba(35, 25, 52, 0.05);
+    }
+
+    .vote-reassurance {
+      font-size: 0.87rem;
+      color: var(--text-muted);
+      max-width: 500px;
+      margin: 0 auto 1.5rem;
+    }
+
+    /* Share Strip */
+    .share-strip {
+      padding-top: 1.25rem;
+      border-top: 1px dashed var(--border-soft);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.7rem;
+    }
+
+    .share-strip p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      max-width: 480px;
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.55rem 1.15rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-surface-alt);
+      color: var(--text-main);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent-secondary);
+      transform: translateY(-1px);
+    }
+
+    /* Footer */
+    .site-footer {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 3rem;
+      border-top: 1px solid var(--border-soft);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.15rem;
+    }
+
+    .footer-links a {
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .footer-links a:hover {
+      color: var(--accent-primary);
+    }
+
+    @media (max-width: 540px) {
+      .card,
+      .hero {
+        padding: 1.55rem 1.2rem;
+        border-radius: 18px;
+      }
+
+      .step-item {
+        padding: 0.95rem;
+      }
+
+      .site-footer {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="https://doyenwilfred.com" class="brand" aria-label="Leah Land Home">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Leah Buddy</span>
+      </a>
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle light and dark theme">
+        <span id="themeIcon" aria-hidden="true">🌙</span>
+        <span id="themeLabel">Dark</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- 1. HERO SECTION -->
+    <section class="card hero">
+      <div class="status-pill">
+        <span class="status-pulse" aria-hidden="true"></span>
+        <span>Concept Phase &bull; Community-Decided</span>
+      </div>
+
+      <h1>Leah Buddy</h1>
+      <p class="hero-tagline">For the messy, nuanced tasks that make basic checklists give up.</p>
+      <p class="hero-copy">
+        You just tried the free task slicer—it stays simple, stays free, and occasionally makes silly mistakes.
+        <strong>Leah Buddy</strong> is the planned AI-powered upgrade built to untangle complex, multi-layered work into steps you can actually start.
+      </p>
+
+      <!-- Live Vote Counter Display -->
+      <div class="progress-box" aria-label="Community vote progress">
+        <div class="progress-header">
+          <div class="progress-count">
+            <span id="voteCountDisplay">154</span> / <span id="voteGoalDisplay">1,000</span> Votes
+          </div>
+          <div class="progress-meta" id="votePercentDisplay">15.4% there</div>
+        </div>
+        <div class="progress-track" role="progressbar" id="voteProgressBar" aria-valuenow="154" aria-valuemin="0" aria-valuemax="1000">
+          <div class="progress-fill" id="voteProgressFill"></div>
+        </div>
+        <div class="progress-sub">
+          <span id="votesRemainingDisplay">846 votes left to trigger the build</span>
+          <span>Updated periodically</span>
+        </div>
+      </div>
+
+      <a href="#vote" class="btn-primary">Cast Your Vote &amp; Reserve Early Access</a>
+      <p class="cta-note">Takes 10 seconds. No payment today, no spam, zero obligation.</p>
+    </section>
+
+    <!-- 2. THE HONEST PITCH -->
+    <section class="card">
+      <div class="section-eyebrow">Why This Isn't Built Yet</div>
+      <h2>I only want to build this if people actually want it.</h2>
+      <p class="section-intro">
+        Plenty of apps get built in a vacuum and collect digital dust. Instead of guessing, I am letting real demand decide.
+      </p>
+
+      <div class="pitch-grid">
+        <div class="mini-card">
+          <h3>The free tool stays free</h3>
+          <p>If the basic version already does what you need, keep using it—no hard feelings and zero pressure to upgrade.</p>
+        </div>
+        <div class="mini-card">
+          <h3>Handles the heavy lifting</h3>
+          <p>Built for vague projects, emotionally heavy chores, or complex study and work goals that need real context instead of rigid templates.</p>
+        </div>
+        <div class="mini-card">
+          <h3>Built at 1,000 votes</h3>
+          <p>Once 1,000 real humans say "yes, build this," development officially starts. Until then, it stays in the lab.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. HOW THE 1,000-VOTE RULE WORKS -->
+    <section class="card">
+      <div class="section-eyebrow">How It Works</div>
+      <h2>The 1,000-Vote Rule</h2>
+
+      <ol class="steps-list">
+        <li class="step-item">
+          <span class="step-num">1</span>
+          <div class="step-content">
+            <h3>Drop your vote below</h3>
+            <p>Leave your email so I can count you once and ping you if we cross the finish line.</p>
+          </div>
+        </li>
+        <li class="step-item">
+          <span class="step-num">2</span>
+          <div class="step-content">
+            <h3>Watch the counter climb</h3>
+            <p>If we hit 1,000 votes, I start building Leah Buddy. If we don't, I take the hint and move on.</p>
+          </div>
+        </li>
+        <li class="step-item">
+          <span class="step-num">3</span>
+          <div class="step-content">
+            <h3>Get first dibs—on your terms</h3>
+            <p>Pre-booking puts you at the front of the line when it launches. You still get to see the finished tool and decide later if it is worth your money.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- 4. STRAIGHT-UP TRANSPARENCY -->
+    <section class="card transparency-card">
+      <div class="section-eyebrow">No Fine Print</div>
+      <h2>Heads up before you vote</h2>
+      <ul class="check-list">
+        <li>
+          <strong>It will be a paid tool.</strong> Running solid AI under the hood costs real money per use, so Leah Buddy won't be free. Pricing will stay fair and transparent before you ever pull out a card.
+        </li>
+        <li>
+          <strong>Voting is not a contract.</strong> Pre-booking reserves your spot—it does not charge you today or lock you into buying anything later.
+        </li>
+        <li>
+          <strong>Your inbox stays peaceful.</strong> You will only hear from me about major Leah Buddy milestones (like hitting 1,000 votes or opening early access). Unsubscribe in one click anytime.
+        </li>
+      </ul>
+    </section>
+
+    <!-- 5. VOTING & PRE-BOOKING EMBED -->
+    <section class="card vote-card" id="vote">
+      <div class="section-eyebrow">Cast Your Vote</div>
+      <h2>Help decide if Leah Buddy gets built</h2>
+      <p class="section-intro">
+        Drop your email below to add your vote to the counter and reserve early access—no card charged, no weird marketing funnels incoming.
+      </p>
+
+      <div class="iframe-shell">
+        <iframe width="340" height="105" src="https://b0607ea4.sibforms.com/v2/serve/MUIFAKGMdLSoTddRPD7s2qgMgXftGeUXZ6VHzdKP2Eg114olL9opRlBBrcCDP-p_R0VtU_EpacTlRiGDchOjqWUdKdG9gKFVdFAWGrY6cHFdkiYqpSUxPm797mwLjDpach7XNyDn2CBeDt0Xz2GunXGMovEFPz5SrdGqUy7A91WgPGlHZgHpL9wH57ytFoe8BbCoprInYWXAnS7gWw==" frameborder="0" scrolling="auto" allowfullscreen style="display: block;margin-left: auto;margin-right: auto;max-width: 100%;"></iframe>
+      </div>
+
+      <p class="vote-reassurance">
+        Once submitted, your vote is locked in and you're officially on the list. I'll send a note the moment we hit 1,000 votes or open early access doors.
+      </p>
+
+      <div class="share-strip">
+        <p>Want to speed up the counter? Share this page with one friend whose to-do list currently looks like a crime scene.</p>
+        <button type="button" class="btn-secondary" id="copyLinkBtn">
+          <span aria-hidden="true">🔗</span>
+          <span id="copyLinkText">Copy Voting Page Link</span>
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div>&copy; 2026&ndash;27 Leah Land &bull; Built with honest intentions</div>
+    <nav class="footer-links" aria-label="Footer navigation">
+      <a href="https://doyenwilfred.com">Leah Land</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+    </nav>
+  </footer>
+
+  <script>
+    /* =========================================================
+       EASY VOTE COUNTER UPDATE
+       Change CURRENT_VOTES whenever your Brevo list grows!
+       ========================================================= */
+    const CURRENT_VOTES = 154;
+    const GOAL_VOTES = 1000;
+
+    (function syncVoteCounter() {
+      const clamped = Math.max(0, Math.min(CURRENT_VOTES, GOAL_VOTES));
+      const pct = ((clamped / GOAL_VOTES) * 100).toFixed(1);
+      const remaining = Math.max(0, GOAL_VOTES - CURRENT_VOTES);
+
+      const countEl = document.getElementById("voteCountDisplay");
+      const goalEl = document.getElementById("voteGoalDisplay");
+      const pctEl = document.getElementById("votePercentDisplay");
+      const remEl = document.getElementById("votesRemainingDisplay");
+      const barEl = document.getElementById("voteProgressBar");
+      const fillEl = document.getElementById("voteProgressFill");
+
+      if (countEl) countEl.textContent = CURRENT_VOTES.toLocaleString();
+      if (goalEl) goalEl.textContent = GOAL_VOTES.toLocaleString();
+      if (pctEl) pctEl.textContent = `${pct}% there`;
+      if (remEl) {
+        remEl.textContent = remaining === 0
+          ? "Goal reached! Build mode unlocked"
+          : `${remaining.toLocaleString()} votes left to trigger the build`;
+      }
+      if (barEl) {
+        barEl.setAttribute("aria-valuenow", String(CURRENT_VOTES));
+        barEl.setAttribute("aria-valuemax", String(GOAL_VOTES));
+      }
+      if (fillEl) {
+        fillEl.style.width = `${pct}%`;
+      }
+    })();
+
+    /* =========================================================
+       LIGHT (LAVENDER/MINT) & DARK (PURPLE/EMERALD) THEME TOGGLE
+       ========================================================= */
+    (function initTheme() {
+      const root = document.documentElement;
+      const toggleBtn = document.getElementById("themeToggle");
+      const iconEl = document.getElementById("themeIcon");
+      const labelEl = document.getElementById("themeLabel");
+
+      const savedTheme = localStorage.getItem("leahBuddyTheme");
+      const initialTheme = savedTheme || "light";
+
+      function applyTheme(theme) {
+        root.setAttribute("data-theme", theme);
+        if (theme === "dark") {
+          iconEl.textContent = "☀️";
+          labelEl.textContent = "Light";
+        } else {
+          iconEl.textContent = "🌙";
+          labelEl.textContent = "Dark";
+        }
+      }
+
+      applyTheme(initialTheme);
+
+      toggleBtn.addEventListener("click", () => {
+        const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        localStorage.setItem("leahBuddyTheme", next);
+        applyTheme(next);
+      });
+    })();
+
+    /* =========================================================
+       ONE-CLICK SHARE LINK COPY
+       ========================================================= */
+    (function initShareCopy() {
+      const btn = document.getElementById("copyLinkBtn");
+      const textEl = document.getElementById("copyLinkText");
+      if (!btn || !textEl) return;
+
+      btn.addEventListener("click", async () => {
+        const shareUrl = window.location.href.split("#")[0];
+        try {
+          await navigator.clipboard.writeText(shareUrl);
+          textEl.textContent = "Link copied! Go recruit a friend";
+          setTimeout(() => {
+            textEl.textContent = "Copy Voting Page Link";
+          }, 2600);
+        } catch {
+          textEl.textContent = "Copy from your browser bar";
+          setTimeout(() => {
+            textEl.textContent = "Copy Voting Page Link";
+          }, 2600);
+        }
+      });
+    })();
+  </script>
+
+</body>
+</html>
